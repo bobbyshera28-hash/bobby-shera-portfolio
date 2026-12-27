@@ -1,0 +1,1022 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#770B16">
+  <title>Merakki — The Wellness Co. | Skin, Hair &amp; Aesthetics</title>
+  <meta name="description" content="Merakki The Wellness Co. — Dermatologist-led skin, hair, aesthetics, laser and luxury salon care in Faridabad.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Great+Vibes&family=Manrope:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="styles.css">
+
+  <script defer src="https://unpkg.com/lucide@latest"></script>
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <!-- Subtle Top Scroll Progress Line -->
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+  <!-- Refined Luxury Cursor (Desktop fine pointer only) -->
+  <div class="cursor-dot" id="cursorDot" aria-hidden="true"></div>
+  <div class="cursor-ring" id="cursorRing" aria-hidden="true">
+    <span class="cursor-label" id="cursorLabel"></span>
+  </div>
+
+  <!-- Top Maroon Utility Bar -->
+  <div class="top-bar" id="topBar">
+    <div class="container-wide top-bar-inner">
+      <div class="top-bar-left">
+        <span class="top-info">
+          <i data-lucide="clock" width="14" height="14"></i>
+          <span>Mon to Sun &middot; 10:00 AM &ndash; 8:00 PM</span>
+        </span>
+        <a class="top-pill" href="tel:+918800044255">
+          <i data-lucide="phone" width="13" height="13"></i>
+          <span>+91 8800044255</span>
+        </a>
+        <button type="button" class="top-pill top-pill-cta" data-open-booking>
+          Book Appointment
+        </button>
+      </div>
+      <a
+        class="top-bar-right"
+        href="https://www.google.com/maps/search/?api=1&query=Merakki+The+Wellness+Co+Sector+21C+Faridabad"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        <i data-lucide="map-pin" width="14" height="14"></i>
+        <span>Sector 21C &amp; Sector 14, Faridabad</span>
+      </a>
+    </div>
+  </div>
+
+  <!-- Sticky Glassmorphic Navigation -->
+  <header class="site-header" id="navbar">
+    <div class="container-wide header-inner">
+      <a href="#home" class="brand-lockup" aria-label="Merakki The Wellness Co. Home">
+        <span class="brand-crest" aria-hidden="true">
+          <svg viewBox="0 0 64 64" width="38" height="38" fill="none">
+            <path d="M18 20L24 10L32 17L40 10L46 20H18Z" fill="#FCC241"/>
+            <circle cx="18" cy="18" r="2" fill="#FCC241"/>
+            <circle cx="32" cy="14" r="2.2" fill="#FCC241"/>
+            <circle cx="46" cy="18" r="2" fill="#FCC241"/>
+            <path d="M14 23H50V39C50 48.5 32 56 32 56C32 56 14 48.5 14 39V23Z" fill="#770B16" stroke="#FCC241" stroke-width="2"/>
+            <text x="32" y="42" text-anchor="middle" fill="#FCF0E4" font-family="Playfair Display, serif" font-size="20" font-weight="700">M</text>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-word">Merakki<sup>&trade;</sup></span>
+          <small>THE WELLNESS CO.</small>
+        </span>
+      </a>
+
+      <nav class="navlinks" id="navlinks" aria-label="Main navigation">
+        <div class="nav-item has-dropdown">
+          <a href="#treatments" class="nav-trigger">HAIR <i data-lucide="chevron-down" width="12" height="12"></i></a>
+          <ul class="dropdown-menu">
+            <li><a href="https://merakki.in/hair-patch-faridabad/" target="_blank" rel="noopener noreferrer">Hair Patch</a></li>
+            <li><a href="https://merakki.in/hair-transplant/" target="_blank" rel="noopener noreferrer">Hair Transplant</a></li>
+            <li><a href="https://merakki.in/advanced-hair-restoration-therapies/" target="_blank" rel="noopener noreferrer">Advanced Hair Restoration Therapies</a></li>
+            <li><a href="https://merakki.in/laser-hair-removal/" target="_blank" rel="noopener noreferrer">Laser Hair Removal</a></li>
+          </ul>
+        </div>
+
+        <div class="nav-item has-dropdown">
+          <a href="#treatments" class="nav-trigger">SKIN <i data-lucide="chevron-down" width="12" height="12"></i></a>
+          <ul class="dropdown-menu">
+            <li><a href="https://www.merakki.in/hydrafacial-md-elite-machine/" target="_blank" rel="noopener noreferrer">HydraFacial MD Elite</a></li>
+            <li><a href="https://www.merakki.in/chemical-peels/" target="_blank" rel="noopener noreferrer">Chemical Peels</a></li>
+            <li><a href="https://www.merakki.in/acne-hyperpigmentation-melasma/" target="_blank" rel="noopener noreferrer">Acne &amp; Pigmentation</a></li>
+            <li><a href="https://www.merakki.in/nano-needling/" target="_blank" rel="noopener noreferrer">Nano Needling</a></li>
+            <li><a href="https://www.merakki.in/dermatologist-in-faridabad/" target="_blank" rel="noopener noreferrer">Dermatologist Consultation</a></li>
+          </ul>
+        </div>
+
+        <div class="nav-item has-dropdown">
+          <a href="#treatments" class="nav-trigger">AESTHETICS <i data-lucide="chevron-down" width="12" height="12"></i></a>
+          <ul class="dropdown-menu">
+            <li><a href="https://www.merakki.in/botox/" target="_blank" rel="noopener noreferrer">Botox &amp; Brow Smoothing</a></li>
+            <li><a href="https://www.merakki.in/dermal-fillers/" target="_blank" rel="noopener noreferrer">Dermal Fillers</a></li>
+            <li><a href="https://www.merakki.in/vampire-lift-face-prp/" target="_blank" rel="noopener noreferrer">Vampire Lift / Face PRP</a></li>
+            <li><a href="https://www.merakki.in/semi-permanent-make-up/" target="_blank" rel="noopener noreferrer">Semi-Permanent Makeup</a></li>
+          </ul>
+        </div>
+
+        <div class="nav-item has-dropdown">
+          <a href="#treatments" class="nav-trigger">WELLNESS &amp; SALON <i data-lucide="chevron-down" width="12" height="12"></i></a>
+          <ul class="dropdown-menu">
+            <li><a href="https://www.merakki.in/iv-therapy/" target="_blank" rel="noopener noreferrer">IV Drip Therapy</a></li>
+            <li><a href="https://www.merakki.in/medi-spa/" target="_blank" rel="noopener noreferrer">Medi Spa</a></li>
+            <li><a href="https://www.merakki.in/hair-salon-in-faridabad/" target="_blank" rel="noopener noreferrer">Hair Salon</a></li>
+            <li><a href="https://www.merakki.in/nail-salon-faridabad/" target="_blank" rel="noopener noreferrer">Nail Art &amp; Extensions</a></li>
+          </ul>
+        </div>
+
+        <div class="nav-item"><a href="#about" class="nav-trigger">OUR STORY</a></div>
+        <div class="nav-item"><a href="#results" class="nav-trigger">RESULTS</a></div>
+        <div class="nav-item"><a href="#faq" class="nav-trigger">FAQ</a></div>
+        <div class="nav-item"><a href="#contact" class="nav-trigger">CONTACT</a></div>
+      </nav>
+
+      <button
+        class="mobile-toggle"
+        id="mobileToggle"
+        type="button"
+        aria-label="Open navigation menu"
+        aria-expanded="false"
+        aria-controls="navlinks"
+      >
+        <i data-lucide="menu" width="22" height="22"></i>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <!-- 1. Hero Slideshow -->
+    <section class="hero-slider" id="home" aria-label="Featured treatments slideshow">
+      <div class="hero-slides">
+        <div class="hero-slide is-active">
+          <img
+            src="https://www.merakki.in/wp-content/uploads/2024/08/banner3edi.jpeg"
+            alt="Beauty, Artfully Enhanced — Aesthetics treatment"
+            fetchpriority="high"
+          >
+        </div>
+        <div class="hero-slide">
+          <img
+            src="https://www.merakki.in/wp-content/uploads/2024/07/merakki-banner-1.png"
+            alt="Radiant Skin, Guaranteed — Skin care"
+          >
+        </div>
+        <div class="hero-slide">
+          <img
+            src="https://www.merakki.in/wp-content/uploads/2024/08/mainbannerimage.jpeg"
+            alt="Lustrous Hair, Naturally — Hair care"
+          >
+        </div>
+      </div>
+
+      <div class="hero-overlay-card" data-cursor="view" data-cursor-text="Explore">
+        <p class="hero-subtitle" id="heroSubtitle">BEAUTY, ARTFULLY ENHANCED</p>
+        <h1 class="hero-title" id="heroTitle">AESTHETICS</h1>
+        <p class="hero-lead" id="heroLead">
+          Dermatologist-led skin, hair, and aesthetic care crafted around natural, lasting confidence.
+        </p>
+        <div class="hero-cta-row">
+          <button
+            type="button"
+            class="btn-maroon"
+            id="heroCta"
+            data-explore="aesthetics"
+          >
+            <span>Discover More</span>
+            <i data-lucide="arrow-up-right" width="14" height="14"></i>
+          </button>
+          <button type="button" class="btn-outline-maroon" data-open-booking>
+            Book Consultation
+          </button>
+        </div>
+      </div>
+
+      <button type="button" class="hero-arrow hero-prev" id="heroPrev" aria-label="Previous slide">
+        <i data-lucide="chevron-left" width="20" height="20"></i>
+      </button>
+      <button type="button" class="hero-arrow hero-next" id="heroNext" aria-label="Next slide">
+        <i data-lucide="chevron-right" width="20" height="20"></i>
+      </button>
+
+      <div class="hero-controls">
+        <div class="hero-dots" role="tablist" aria-label="Slide selector">
+          <button type="button" class="hero-dot is-active" data-slide="0" aria-label="Slide 1: Aesthetics"></button>
+          <button type="button" class="hero-dot" data-slide="1" aria-label="Slide 2: Skin"></button>
+          <button type="button" class="hero-dot" data-slide="2" aria-label="Slide 3: Hair"></button>
+        </div>
+        <button type="button" class="hero-pause-btn" id="heroPauseBtn" aria-label="Pause hero slideshow">
+          <i data-lucide="pause" width="12" height="12"></i>
+          <span>Pause</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- 2. Clinical Trust & Standards Strip -->
+    <section class="trust-strip" aria-label="Merakki clinical standards">
+      <div class="container trust-grid">
+        <div class="trust-item">
+          <strong class="trust-number" data-count-to="12000" data-suffix="+">12,000+</strong>
+          <span>Skin &amp; Hair Treatments</span>
+        </div>
+        <div class="trust-item">
+          <strong>US-FDA</strong>
+          <span>HydraFacial MD &amp; Soprano ICE</span>
+        </div>
+        <div class="trust-item">
+          <strong>MD DVL</strong>
+          <span>Dermatologist-Led Protocols</span>
+        </div>
+        <div class="trust-item">
+          <strong>4.9 &#9733;</strong>
+          <span>Verified Google Rating</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Curated Signature Treatments + Concern Filter (Replaces redundant repeated blocks) -->
+    <section class="treatments-section" id="treatments">
+      <div class="container">
+        <div class="section-head reveal-up">
+          <div class="eyebrow">Tailored Clinical &amp; Salon Care</div>
+          <h2 class="section-heading">A SIMPLE CHANGE CAN MAKE ALL THE DIFFERENCE.</h2>
+          <p>Filter by your primary goal to explore our core treatments and book directly.</p>
+        </div>
+
+        <div class="filter-bar reveal-up" role="tablist" aria-label="Filter treatments by category">
+          <button type="button" class="filter-pill is-active" role="tab" aria-selected="true" data-filter="all">All Treatments</button>
+          <button type="button" class="filter-pill" role="tab" aria-selected="false" data-filter="skin">Skin &amp; Glow</button>
+          <button type="button" class="filter-pill" role="tab" aria-selected="false" data-filter="hair">Hair &amp; Laser</button>
+          <button type="button" class="filter-pill" role="tab" aria-selected="false" data-filter="aesthetics">Aesthetics &amp; Anti-Ageing</button>
+          <button type="button" class="filter-pill" role="tab" aria-selected="false" data-filter="salon">Medi-Spa &amp; Salon</button>
+        </div>
+
+        <div class="treatments-grid" id="treatmentsGrid">
+          <article class="treatment-card spotlight-card reveal-card" data-category="skin">
+            <div class="treatment-media" data-cursor="view" data-cursor-text="Skin">
+              <span class="treatment-tag">01 / Skin Rejuvenation</span>
+              <img src="https://www.merakki.in/wp-content/uploads/2024/07/hydra-facial.png" alt="HydraFacial MD Elite treatment" loading="lazy">
+            </div>
+            <div class="treatment-body">
+              <h3>HydraFacial MD Elite</h3>
+              <p>Deep vortex cleansing, gentle extraction, and antioxidant infusion for instant glass-skin radiance with zero downtime.</p>
+              <div class="treatment-meta">45&ndash;60 Mins &middot; Zero Downtime</div>
+              <div class="treatment-actions">
+                <button type="button" class="text-link link-btn" data-explore="skin">Details &#8599;</button>
+                <button type="button" class="quick-book" data-book-service="Skin & HydraFacial" data-book-note="HydraFacial MD Elite">Book Now</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="treatment-card spotlight-card reveal-card" data-category="hair">
+            <div class="treatment-media" data-cursor="view" data-cursor-text="Laser">
+              <span class="treatment-tag">02 / Painless Laser</span>
+              <img src="https://www.merakki.in/wp-content/uploads/2024/07/new-location-banner-2.png" alt="Soprano ICE Platinum laser hair removal" loading="lazy">
+            </div>
+            <div class="treatment-body">
+              <h3>Soprano ICE Laser Removal</h3>
+              <p>Triple-wavelength cooled diode technology for comfortable, long-term hair reduction suited to Indian skin tones.</p>
+              <div class="treatment-meta">6&ndash;8 Sessions &middot; Ice-Cooled</div>
+              <div class="treatment-actions">
+                <button type="button" class="text-link link-btn" data-explore="hair">Details &#8599;</button>
+                <button type="button" class="quick-book" data-book-service="Laser Hair Removal" data-book-note="Soprano ICE Platinum Laser">Book Now</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="treatment-card spotlight-card reveal-card" data-category="hair">
+            <div class="treatment-media" data-cursor="view" data-cursor-text="Hair">
+              <span class="treatment-tag">03 / Follicle Care</span>
+              <img src="https://www.merakki.in/wp-content/uploads/2024/07/card-1.png" alt="PRP, GFC and Hair Restoration" loading="lazy">
+            </div>
+            <div class="treatment-body">
+              <h3>Hair Restoration (PRP &amp; GFC)</h3>
+              <p>Concentrated growth-factor therapies and clinical transplant guidance to reduce thinning and restore natural density.</p>
+              <div class="treatment-meta">45 Mins &middot; Dermatologist Guided</div>
+              <div class="treatment-actions">
+                <button type="button" class="text-link link-btn" data-explore="hair">Details &#8599;</button>
+                <button type="button" class="quick-book" data-book-service="Hair & Restoration" data-book-note="PRP & GFC Hair Restoration">Book Now</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="treatment-card spotlight-card reveal-card" data-category="aesthetics">
+            <div class="treatment-media" data-cursor="view" data-cursor-text="Aesthetics">
+              <span class="treatment-tag">04 / Facial Contouring</span>
+              <img src="https://www.merakki.in/wp-content/uploads/2024/07/injectables-3.png" alt="Precision injectables and fillers" loading="lazy">
+            </div>
+            <div class="treatment-body">
+              <h3>Precision Injectables &amp; Fillers</h3>
+              <p>Subtle brow smoothing, natural lip hydration, and non-surgical jawline refinement designed for balanced proportions.</p>
+              <div class="treatment-meta">30&ndash;45 Mins &middot; MD Performed</div>
+              <div class="treatment-actions">
+                <button type="button" class="text-link link-btn" data-explore="aesthetics">Details &#8599;</button>
+                <button type="button" class="quick-book" data-book-service="Aesthetics & Injectables" data-book-note="Injectables & Dermal Fillers">Book Now</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="treatment-card spotlight-card reveal-card" data-category="skin aesthetics">
+            <div class="treatment-media" data-cursor="view" data-cursor-text="Collagen">
+              <span class="treatment-tag">05 / Anti-Ageing</span>
+              <img src="https://www.merakki.in/wp-content/uploads/2024/07/back-img-2.jpg" alt="PRP Facial collagen renewal" loading="lazy">
+            </div>
+            <div class="treatment-body">
+              <h3>PRP Vampire Facial &amp; Peels</h3>
+              <p>Autologous plasma and targeted medical peels that refine texture, soften scars, and stimulate fresh dermal collagen.</p>
+              <div class="treatment-meta">45 Mins &middot; Personalised Plan</div>
+              <div class="treatment-actions">
+                <button type="button" class="text-link link-btn" data-explore="skin">Details &#8599;</button>
+                <button type="button" class="quick-book" data-book-service="PRP Facial / Anti-Ageing" data-book-note="PRP Facial & Medical Peels">Book Now</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="treatment-card spotlight-card reveal-card" data-category="salon skin">
+            <div class="treatment-media" data-cursor="view" data-cursor-text="Salon">
+              <span class="treatment-tag">06 / Wellness &amp; Salon</span>
+              <img src="https://images.unsplash.com/photo-1610992015762-45dca7fa3a85?auto=format&fit=crop&w=900&q=85" alt="Luxury salon and manicure care" loading="lazy">
+            </div>
+            <div class="treatment-body">
+              <h3>Medi-Spa, Nails &amp; Hair Salon</h3>
+              <p>Aromatherapy wellness, IV hydration drips, bespoke nail extensions, and bridal hair styling in one serene sanctuary.</p>
+              <div class="treatment-meta">Sector 21C &amp; Sector 14</div>
+              <div class="treatment-actions">
+                <button type="button" class="text-link link-btn" data-explore="salon">Details &#8599;</button>
+                <button type="button" class="quick-book" data-book-service="Medi Spa & Salon" data-book-note="Medi-Spa & Salon Care">Book Now</button>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Interactive Treatment Comparison + Precision Aesthetics Strip -->
+    <section class="results-compare-section" id="results">
+      <div class="container">
+        <div class="section-head reveal-up">
+          <div class="eyebrow">Visible Transformations</div>
+          <h2 class="section-heading">INTERACTIVE TREATMENT PREVIEW</h2>
+          <p>Slide across to compare pre-assessment care with post-ritual skin clarity and hair finish.</p>
+        </div>
+
+        <div class="compare-tabs reveal-up" role="tablist" aria-label="Select transformation preview">
+          <button type="button" class="compare-tab is-active" role="tab" aria-selected="true" data-compare="skin">
+            HydraFacial Radiance
+          </button>
+          <button type="button" class="compare-tab" role="tab" aria-selected="false" data-compare="hair">
+            Hair Therapy &amp; Styling
+          </button>
+        </div>
+
+        <div class="compare-layout reveal-up">
+          <div class="compare-stage" id="compareStage" style="--pos: 52%;" data-cursor="view" data-cursor-text="Drag">
+            <img
+              class="compare-img compare-after"
+              id="compareAfterImg"
+              src="https://images.unsplash.com/photo-1761718209708-9ab9ba1c7252?auto=format&fit=crop&w=1000&q=85"
+              alt="Post-ritual glowing hydrated facial skin"
+              loading="lazy"
+            >
+            <div class="compare-before-clip" id="compareBeforeClip">
+              <img
+                class="compare-img compare-before"
+                id="compareBeforeImg"
+                src="https://images.unsplash.com/photo-1552693673-1bf958298935?auto=format&fit=crop&w=1000&q=85"
+                alt="Initial skin consultation and cleansing phase"
+                loading="lazy"
+              >
+            </div>
+            <span class="compare-badge compare-badge-left">Consultation Phase</span>
+            <span class="compare-badge compare-badge-right">Post-Ritual Finish</span>
+            <div class="compare-divider" aria-hidden="true">
+              <span class="compare-handle"><i data-lucide="move-horizontal" width="16" height="16"></i></span>
+            </div>
+            <label for="compareRange" class="visually-hidden">Adjust comparison slider</label>
+            <input
+              id="compareRange"
+              class="compare-range"
+              type="range"
+              min="5"
+              max="95"
+              value="52"
+              aria-label="Before and after comparison slider"
+            >
+          </div>
+
+          <div class="compare-notes cream-card">
+            <span class="card-kicker" id="compareTag">Skin Rejuvenation</span>
+            <h3 class="green-heading-lg" id="compareHeading">HydraFacial MD Elite Finish</h3>
+            <p id="compareCopy">
+              Every protocol begins with a clinical skin diagnosis so serums, peels, and laser settings match your exact
+              barrier sensitivity and tone.
+            </p>
+            <ul class="compare-points" id="comparePoints">
+              <li>Personalised serum infusion based on skin sensitivity</li>
+              <li>Visible luminosity immediately after your session</li>
+              <li>Safe for Indian skin tones across all seasons</li>
+            </ul>
+            <button type="button" class="btn-maroon" data-open-booking>
+              Book Assessment
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Unified Story, Clinical Leadership & Certifications -->
+    <section class="about-leadership" id="about">
+      <div class="container">
+        <div class="section-head reveal-up">
+          <div class="eyebrow">Our Story &amp; Leadership</div>
+          <h2 class="section-heading">FOUNDED ON CARE. GUIDED BY DERMATOLOGY.</h2>
+        </div>
+
+        <div class="leadership-grid">
+          <article class="leader-card spotlight-card reveal-card">
+            <div class="leader-photo" data-cursor="view" data-cursor-text="Founder">
+              <img src="https://www.merakki.in/wp-content/uploads/2024/08/founder-img.jpg" alt="Ms. Rima Narula, Founder of Merakki" loading="lazy">
+            </div>
+            <div class="leader-body">
+              <span class="card-kicker">Founder &amp; Visionary</span>
+              <h3 class="green-heading">Ms. Rima Narula</h3>
+              <p>
+                Growing from House of Nails into Merakki The Wellness Co., Rima merged clinical aesthetics with
+                sustainable holistic care&mdash;creating a sanctuary focused on self-love, skin health, and genuine
+                personal attention.
+              </p>
+              <div class="mv-inline">
+                <div>
+                  <strong>Our Mission</strong>
+                  <span>Innovate beauty &amp; wellness with sustainable, expert-led care.</span>
+                </div>
+                <div>
+                  <strong>Our Vision</strong>
+                  <span>Empower every guest to embrace confidence and holistic vitality.</span>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="leader-card spotlight-card reveal-card">
+            <div class="leader-photo" data-cursor="view" data-cursor-text="Doctor">
+              <img src="https://www.merakki.in/wp-content/uploads/2024/07/markki-doctor.jpg" alt="Dr. Farheen Khan, Dermatologist at Merakki" loading="lazy">
+            </div>
+            <div class="leader-body">
+              <span class="card-kicker">Lead Dermatologist &middot; MBBS, MD DVL</span>
+              <h3 class="green-heading">Dr. Farheen Khan</h3>
+              <p>
+                Fellowship-trained in Aesthetic Dermatology, life member of IADVL and MEIDAM Association Dubai, and
+                former youngest NLEP medical officer trainer in Uttarakhand&mdash;leading evidence-based skin &amp;
+                hair protocols.
+              </p>
+              <div class="doctor-credentials">
+                <img src="https://www.merakki.in/wp-content/uploads/2024/07/images-_1_.jpg" alt="IADVL Life Member credential" loading="lazy">
+                <img src="https://www.merakki.in/wp-content/uploads/2024/07/MEIDAM-Assoc-Logo-100x90-1.png" alt="MEIDAM Association Dubai credential" loading="lazy">
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <!-- Compact Verified Certifications Strip -->
+        <div class="cert-strip reveal-up">
+          <div class="cert-strip-head">
+            <span class="card-kicker">Verified Clinical Accreditations</span>
+            <p>Click any certificate to inspect full training &amp; authenticity credentials.</p>
+          </div>
+          <div class="cert-row">
+            <button type="button" class="cert-thumb" data-cursor="view" data-cursor-text="Inspect" data-caption="Alma Soprano ICE Platinum — Certificate of Training" aria-label="Inspect Alma Soprano ICE Platinum Certificate">
+              <img src="https://www.merakki.in/wp-content/uploads/2024/08/merakki_page-0001-1.jpg" alt="Alma Soprano ICE Platinum Certificate" loading="lazy">
+              <span>Alma Soprano ICE</span>
+            </button>
+            <button type="button" class="cert-thumb" data-cursor="view" data-cursor-text="Inspect" data-caption="Merakki Wellness Co. — Team Achievement Award" aria-label="Inspect Merakki Team Achievement Award">
+              <img src="https://www.merakki.in/wp-content/uploads/2024/08/merakki-03.jpg" alt="Merakki Team Achievement Award" loading="lazy">
+              <span>Excellence Award</span>
+            </button>
+            <button type="button" class="cert-thumb" data-cursor="view" data-cursor-text="Inspect" data-caption="HydraFacial — 2023 Verified Provider Certificate" aria-label="Inspect HydraFacial Verified Provider Certificate">
+              <img src="https://www.merakki.in/wp-content/uploads/2024/08/merakki-02.jpg" alt="HydraFacial 2023 Verified Provider Certificate" loading="lazy">
+              <span>HydraFacial Verified</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Client Stories (Clean Editorial Google Reviews Carousel) -->
+    <section class="reviews-section" id="reviews">
+      <div class="container">
+        <div class="reviews-top-bar reveal-up">
+          <div>
+            <div class="eyebrow">Patient Experiences</div>
+            <h2 class="section-heading">WORDS FROM OUR CLIENTS</h2>
+          </div>
+          <div class="reviews-arrows">
+            <button type="button" class="reviews-nav" id="reviewsPrev" aria-label="Previous reviews">
+              <i data-lucide="chevron-left" width="18" height="18"></i>
+            </button>
+            <button type="button" class="reviews-nav" id="reviewsNext" aria-label="Next reviews">
+              <i data-lucide="chevron-right" width="18" height="18"></i>
+            </button>
+          </div>
+        </div>
+
+        <div class="reviews-viewport reveal-up">
+          <div class="reviews-track" id="reviewsTrack">
+            <article class="google-review-card spotlight-card">
+              <div class="review-header">
+                <div class="review-author">
+                  <span class="review-avatar">M</span>
+                  <div>
+                    <strong>Manita Sharma</strong>
+                    <span>Google Review</span>
+                  </div>
+                </div>
+                <span class="google-g" aria-hidden="true">G</span>
+              </div>
+              <div class="review-stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+              <p>Awesome experience! Loved my hair colour! The shade is beautiful, the finish is amazing, and the overall experience was wonderful.</p>
+            </article>
+
+            <article class="google-review-card spotlight-card">
+              <div class="review-header">
+                <div class="review-author">
+                  <span class="review-avatar">A</span>
+                  <div>
+                    <strong>Aaki Arora</strong>
+                    <span>Google Review</span>
+                  </div>
+                </div>
+                <span class="google-g" aria-hidden="true">G</span>
+              </div>
+              <div class="review-stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+              <p>The place is amazing and the experience was just so refreshing and hygienic to be precise. Overall I liked it.</p>
+            </article>
+
+            <article class="google-review-card spotlight-card">
+              <div class="review-header">
+                <div class="review-author">
+                  <span class="review-avatar">J</span>
+                  <div>
+                    <strong>Jyoshita Malhotra</strong>
+                    <span>Google Review</span>
+                  </div>
+                </div>
+                <span class="google-g" aria-hidden="true">G</span>
+              </div>
+              <div class="review-stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+              <p>The foot spa was very relaxing and had a wonderful time. Looking forward to our next visit! The staff is courteous.</p>
+            </article>
+
+            <article class="google-review-card spotlight-card">
+              <div class="review-header">
+                <div class="review-author">
+                  <span class="review-avatar">M</span>
+                  <div>
+                    <strong>Monika Kapur</strong>
+                    <span>Google Review</span>
+                  </div>
+                </div>
+                <span class="google-g" aria-hidden="true">G</span>
+              </div>
+              <div class="review-stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+              <p>Everything is very nice, relaxing and comfortable. Truly feels like a luxury sanctuary in Faridabad.</p>
+            </article>
+
+            <article class="google-review-card spotlight-card">
+              <div class="review-header">
+                <div class="review-author">
+                  <span class="review-avatar">A</span>
+                  <div>
+                    <strong>Ankita Singh</strong>
+                    <span>Google Review</span>
+                  </div>
+                </div>
+                <span class="google-g" aria-hidden="true">G</span>
+              </div>
+              <div class="review-stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+              <p>Consultation with the dermatologist was very detailed and reassuring. Saw visible radiance right after HydraFacial.</p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. Journal + Patient FAQ -->
+    <section class="journal-faq-section" id="blog">
+      <div class="container">
+        <div class="section-head reveal-up">
+          <div class="eyebrow">Insights &amp; Clarity</div>
+          <h2 class="section-heading">OUR JOURNAL</h2>
+        </div>
+
+        <div class="blog-grid">
+          <article class="blog-card spotlight-card reveal-card">
+            <div class="blog-media" data-cursor="view" data-cursor-text="Read">
+              <span class="blog-date">19 Aug</span>
+              <img src="https://www.merakki.in/wp-content/uploads/2024/07/laser-blog.jpg" alt="Laser Hair Removal for Every Skin Type" loading="lazy">
+            </div>
+            <div class="blog-body">
+              <h3>
+                <a href="https://www.merakki.in/flawless-skin-laser-hair-removal-for-every-skin-type/" target="_blank" rel="noopener noreferrer">
+                  FLAWLESS SKIN: LASER HAIR REMOVAL FOR EVERY SKIN TYPE
+                </a>
+              </h3>
+              <p>Experience smooth, lasting hair reduction with Soprano ICE Platinum, tailored safely for every skin type&hellip;</p>
+            </div>
+          </article>
+
+          <article class="blog-card spotlight-card reveal-card">
+            <div class="blog-media" data-cursor="view" data-cursor-text="Read">
+              <span class="blog-date">12 Aug</span>
+              <img src="https://www.merakki.in/wp-content/uploads/2024/08/Hydrafacial-blog-banner.jpg" alt="HydraFacial Magic for Indian Complexions" loading="lazy">
+            </div>
+            <div class="blog-body">
+              <h3>
+                <a href="https://www.merakki.in/hydrafacial-magic-perfect-for-all-indian-complexions/" target="_blank" rel="noopener noreferrer">
+                  HYDRAFACIAL MAGIC: PERFECT FOR ALL INDIAN COMPLEXIONS
+                </a>
+              </h3>
+              <p>Your skin is a reflection of your body and mind&rsquo;s balance&mdash;discover how gentle vortex hydration restores glow&hellip;</p>
+            </div>
+          </article>
+
+          <article class="blog-card spotlight-card reveal-card">
+            <div class="blog-media" data-cursor="view" data-cursor-text="Read">
+              <span class="blog-date">05 Aug</span>
+              <img src="https://www.merakki.in/wp-content/uploads/2024/08/PRP-hair-blog-banner.jpg" alt="PRP and GFC Hair Loss Therapy" loading="lazy">
+            </div>
+            <div class="blog-body">
+              <h3>
+                <a href="https://www.merakki.in/say-goodbye-to-hair-loss-with-prp-and-gfc-therapy-2/" target="_blank" rel="noopener noreferrer">
+                  SAY GOODBYE TO HAIR LOSS WITH PRP AND GFC THERAPY
+                </a>
+              </h3>
+              <p>Understanding follicular nourishment, clinical timelines, and when growth-factor sessions work best&hellip;</p>
+            </div>
+          </article>
+        </div>
+
+        <!-- Patient FAQ Accordion -->
+        <div class="faq-block" id="faq">
+          <div class="faq-head reveal-up">
+            <span class="card-kicker">Before Your Visit</span>
+            <h3 class="green-heading-lg">Frequently Asked Questions</h3>
+          </div>
+
+          <div class="faq-list reveal-up">
+            <details class="faq-item" open>
+              <summary>Is a dermatologist consultation required before peels, laser, or injectables?</summary>
+              <div class="faq-answer">
+                <p>Yes. All clinical skin, laser, and aesthetic injectable treatments begin with a skin or hair assessment led by Dr. Farheen Khan (MBBS, MD DVL) so your protocol matches your exact skin type and goals.</p>
+              </div>
+            </details>
+
+            <details class="faq-item">
+              <summary>Is Soprano ICE Platinum laser hair removal painful?</summary>
+              <div class="faq-answer">
+                <p>Soprano ICE Platinum combines three wavelengths with integrated cooling, making sessions virtually painless and comfortable across Indian skin tones over 6 to 8 guided visits.</p>
+              </div>
+            </details>
+
+            <details class="faq-item">
+              <summary>How soon before a wedding or event should I book HydraFacial or bridal care?</summary>
+              <div class="faq-answer">
+                <p>HydraFacial MD Elite has zero downtime and works best 2 to 4 days before an event. For deeper pigmentation, acne, or hair restoration plans, start 6 to 12 weeks in advance.</p>
+              </div>
+            </details>
+
+            <details class="faq-item">
+              <summary>What is the difference between your Sector 21C and Sector 14 centres?</summary>
+              <div class="faq-answer">
+                <p>Sector 21C (Clinic Site 04) houses Merakki Dermatology, Aesthetics, Laser, and Clinical Skin &amp; Hair Care, while Sector 14 (SCF 7) specialises in luxury hair, nails, and salon artistry.</p>
+              </div>
+            </details>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. Contact Us Today with Dual-Clinic Switcher -->
+    <section class="contact-cta-section" id="contact">
+      <div class="container contact-split">
+        <div class="contact-info-box reveal-up">
+          <span class="card-kicker">Visit Merakki Faridabad</span>
+          <h2 class="green-heading-lg">CONTACT US TODAY</h2>
+
+          <div class="clinic-tabs" role="tablist" aria-label="Select Merakki Faridabad location">
+            <button type="button" class="clinic-tab is-active" role="tab" aria-selected="true" data-branch="21c">
+              Sector 21C Clinic
+            </button>
+            <button type="button" class="clinic-tab" role="tab" aria-selected="false" data-branch="14">
+              Sector 14 Salon
+            </button>
+          </div>
+
+          <p class="clinic-role" id="clinicRole">Dermatology, Aesthetics &amp; Laser Flagship</p>
+
+          <div class="contact-phones" id="clinicPhones">
+            <a href="tel:+918800044255">+91 8800044255</a>
+            <a href="tel:+918800044233">+91 8800044233</a>
+          </div>
+          <p class="contact-address" id="clinicAddress">
+            Clinic Site 04, Near Sant Nirankari Bhawan, Sector 21C Huda Market, Faridabad 121001
+          </p>
+          <div class="contact-actions">
+            <button type="button" class="btn-maroon" data-open-booking>
+              Book an Appointment
+            </button>
+            <a
+              class="clinic-directions"
+              id="clinicMapLink"
+              href="https://www.google.com/maps/search/?api=1&query=Merakki+The+Wellness+Co+Sector+21C+Faridabad"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Open in Google Maps &#8599;
+            </a>
+          </div>
+        </div>
+
+        <div class="contact-map-wrap reveal-curtain">
+          <iframe
+            id="clinicMapFrame"
+            class="contact-map-frame"
+            title="Google Map showing Merakki The Wellness Co. Sector 21C Faridabad"
+            src="https://www.google.com/maps?q=Merakki+The+Wellness+Co+Sector+21C+Faridabad&output=embed"
+            allowfullscreen
+            referrerpolicy="no-referrer-when-downgrade"
+          ></iframe>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 9. Maroon Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <h4>Contact</h4>
+          <a href="tel:+918800044255">+91 8800044255</a>
+          <a href="tel:+918800044233">+91 8800044233</a>
+          <a href="mailto:info@merakki.in">Info@merakki.in</a>
+
+          <form class="newsletter-form" id="newsletterForm" novalidate>
+            <label for="newsletterEmail" class="visually-hidden">Newsletter email address</label>
+            <input id="newsletterEmail" type="email" required placeholder="Email address" autocomplete="email">
+            <button type="submit" aria-label="Subscribe to newsletter">
+              <i data-lucide="mail" width="16" height="16"></i>
+            </button>
+          </form>
+          <div id="newsletter-error" class="newsletter-feedback" role="status" aria-live="polite"></div>
+        </div>
+
+        <div class="footer-col">
+          <h4>Explore</h4>
+          <a href="#treatments">Treatments</a>
+          <a href="#results">Treatment Preview</a>
+          <a href="#about">Our Story &amp; Doctor</a>
+          <a href="#blog">Journal</a>
+          <a href="#faq">FAQ</a>
+          <a href="#contact">Locations</a>
+        </div>
+
+        <div class="footer-col">
+          <h4>Timing</h4>
+          <p class="footer-timing">Monday to Sunday<br>10:00 AM &ndash; 8:00 PM</p>
+        </div>
+
+        <div class="footer-col">
+          <h4>Connect</h4>
+          <div class="social-row">
+            <a href="https://www.linkedin.com/company/merakkiofficialfbd" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true"><path d="M6.94 8.5H3.56V19.5H6.94V8.5ZM5.25 3.5C4.14 3.5 3.25 4.39 3.25 5.5C3.25 6.6 4.14 7.5 5.25 7.5C6.35 7.5 7.25 6.6 7.25 5.5C7.25 4.39 6.35 3.5 5.25 3.5ZM20.44 13.02C20.44 9.88 18.76 8.22 16.16 8.22C14.37 8.22 13.48 9.2 13.02 9.93V8.5H9.65C9.7 9.48 9.65 19.5 9.65 19.5H13.02V13.36C13.02 13.02 13.05 12.69 13.15 12.45C13.42 11.78 14.03 11.09 15.07 11.09C16.41 11.09 17.06 12.11 17.06 13.6V19.5H20.44V13.02Z"/></svg>
+            </a>
+            <a href="https://www.facebook.com/merakkiofficialfbd" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true"><path d="M13.5 21V12.8H16.25L16.66 9.6H13.5V7.55C13.5 6.62 13.76 5.99 15.09 5.99H16.78V3.13C16.49 3.09 15.49 3 14.32 3C11.89 3 10.22 4.48 10.22 7.21V9.6H7.46V12.8H10.22V21H13.5Z"/></svg>
+            </a>
+            <a href="https://www.pinterest.com/merakkiofficial_fbd/" target="_blank" rel="noopener noreferrer" aria-label="Pinterest">
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true"><path d="M12.2 3C7.13 3 4.5 6.4 4.5 9.75C4.5 11.67 5.47 13.45 7.05 14.09C7.31 14.2 7.51 14.08 7.57 13.84C7.62 13.66 7.73 13.21 7.78 13.02C7.85 12.76 7.82 12.66 7.62 12.42C7.13 11.84 6.84 11.09 6.84 10.02C6.84 6.99 9.1 4.94 12.01 4.94C14.54 4.94 16.17 6.53 16.17 8.95C16.17 11.96 14.84 14.26 13.11 14.26C12.16 14.26 11.45 13.48 11.68 12.51C11.95 11.37 12.48 10.14 12.48 9.32C12.48 8.58 12.08 7.97 11.27 7.97C10.31 7.97 9.54 8.96 9.54 10.29C9.54 11.14 9.83 11.71 9.83 11.71L8.68 16.57C8.4 17.76 8.56 19.22 8.63 19.56C8.66 19.71 8.85 19.75 8.94 19.63C9.09 19.44 10.13 18.08 10.46 16.92C10.58 16.49 11.05 14.64 11.05 14.64C11.37 15.25 12.29 15.77 13.27 15.77C16.2 15.77 18.35 13.1 18.35 9.48C18.35 6.13 15.69 3 12.2 3Z"/></svg>
+            </a>
+            <a href="https://www.instagram.com/merakkithewellnessco/" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+            </a>
+          </div>
+          <p class="footer-addr">Clinic Site 04, Sector 21C Huda Market, Faridabad 121001</p>
+          <p class="footer-addr">SCF 7, Huda Market, Sector 14, Faridabad 121007</p>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>&copy; 2026 Merakki The Wellness Co.</span>
+        <span>Faridabad &middot; Skin, Hair, Aesthetics &amp; Salon</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Bottom-Left Floating WhatsApp Concierge -->
+  <a
+    class="whatsapp-fab"
+    href="https://wa.me/918800044255"
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label="Chat with Merakki on WhatsApp"
+  >
+    <i data-lucide="message-circle" width="23" height="23"></i>
+  </a>
+
+  <!-- Bottom-Right Curated Offers Launcher -->
+  <div class="offers-launcher" id="offersLauncher">
+    <div class="offers-popover" id="offersPopover" hidden>
+      <div class="offers-popover-head">
+        <strong>Curated Clinic Offers</strong>
+        <button type="button" id="closeOffersPopover" aria-label="Close offers panel">
+          <i data-lucide="x" width="14" height="14"></i>
+        </button>
+      </div>
+      <div class="offer-card-mini">
+        <span>01 &middot; Skin Ritual</span>
+        <h4>Complimentary Digital Skin Analysis</h4>
+        <p>Included with any HydraFacial MD Elite consultation at Sector 21C.</p>
+        <button type="button" class="offer-claim-btn" data-claim-offer="HydraFacial MD Elite + Complimentary Skin Analysis" data-claim-service="Skin & HydraFacial">
+          Claim &amp; Book &#8599;
+        </button>
+      </div>
+      <div class="offer-card-mini">
+        <span>02 &middot; Laser &amp; Hair</span>
+        <h4>Soprano ICE Platinum Consultation Pass</h4>
+        <p>Patch test &amp; personalised session plan with our clinical team.</p>
+        <button type="button" class="offer-claim-btn" data-claim-offer="Soprano ICE Platinum Laser Consultation Pass" data-claim-service="Laser Hair Removal">
+          Claim &amp; Book &#8599;
+        </button>
+      </div>
+    </div>
+
+    <button
+      type="button"
+      class="offers-bubble"
+      id="offersToggleBtn"
+      aria-expanded="false"
+      aria-controls="offersPopover"
+    >
+      <span class="offers-text">Clinic Offers</span>
+      <span class="offers-icon">
+        <i data-lucide="sparkles" width="17" height="17"></i>
+        <span class="offers-badge">2</span>
+      </span>
+    </button>
+  </div>
+
+  <!-- Interactive Editorial Treatment Suite View (Replaces boring external pages on Discover More) -->
+  <dialog id="exploreModal" class="explore-dialog" closedby="any" aria-labelledby="exploreTitle">
+    <div class="explore-shell">
+      <div class="explore-topbar">
+        <button type="button" class="explore-back" id="closeExploreModal">
+          <i data-lucide="arrow-left" width="16" height="16"></i>
+          <span>Back to Home</span>
+        </button>
+
+        <div class="explore-switcher" role="tablist" aria-label="Switch treatment category">
+          <button type="button" class="explore-tab" role="tab" data-explore-tab="aesthetics">Aesthetics</button>
+          <button type="button" class="explore-tab" role="tab" data-explore-tab="skin">Skin</button>
+          <button type="button" class="explore-tab" role="tab" data-explore-tab="hair">Hair</button>
+          <button type="button" class="explore-tab" role="tab" data-explore-tab="salon">Wellness &amp; Salon</button>
+        </div>
+
+        <button type="button" class="btn-maroon explore-top-cta" id="exploreBookAllBtn">
+          Book Consultation
+        </button>
+      </div>
+
+      <div class="explore-body">
+        <div class="explore-hero">
+          <div class="explore-hero-copy">
+            <span class="eyebrow" id="exploreEyebrow">Beauty, Artfully Enhanced</span>
+            <h2 id="exploreTitle" class="explore-title">AESTHETICS SUITE</h2>
+            <p id="exploreIntro" class="explore-intro"></p>
+            <div class="explore-highlights" id="exploreHighlights"></div>
+          </div>
+          <div class="explore-hero-media">
+            <img src="" alt="" id="exploreHeroImg">
+          </div>
+        </div>
+
+        <div class="explore-section-head">
+          <span class="card-kicker">Signature Procedures</span>
+          <h3 class="green-heading-lg" id="exploreListHeading">Curated Clinical Protocols</h3>
+        </div>
+
+        <div class="explore-grid" id="exploreGrid"></div>
+
+        <div class="explore-journey">
+          <div class="journey-step">
+            <span>01</span>
+            <div>
+              <strong>Diagnostic Assessment</strong>
+              <p>Every visit begins with a dermatologist evaluation of skin barrier, hair density, or facial symmetry.</p>
+            </div>
+          </div>
+          <div class="journey-step">
+            <span>02</span>
+            <div>
+              <strong>Bespoke Protocol</strong>
+              <p>US-FDA approved technologies and clinical formulations calibrated specifically to Indian skin &amp; hair.</p>
+            </div>
+          </div>
+          <div class="journey-step">
+            <span>03</span>
+            <div>
+              <strong>Guided Aftercare</strong>
+              <p>Clear post-session care plan and follow-up support directly with our Faridabad clinical team.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="explore-footer-cta">
+          <div>
+            <span class="card-kicker">Personalised Appointment</span>
+            <h4 id="exploreCtaLine">Ready to explore your personalised treatment plan?</h4>
+          </div>
+          <div class="explore-footer-actions">
+            <a href="https://www.merakki.in/" target="_blank" rel="noopener noreferrer" class="text-link" id="exploreOfficialLink">
+              Official Reference &#8599;
+            </a>
+            <button type="button" class="btn-maroon" id="exploreBottomBookBtn">
+              Book Consultation
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Native Appointment Modal -->
+  <dialog id="bookingModal" class="modal-dialog" closedby="any" aria-labelledby="bookingTitle">
+    <div class="modal-card">
+      <button type="button" class="modal-close" id="closeBookingModal" aria-label="Close appointment form">
+        <i data-lucide="x" width="20" height="20"></i>
+      </button>
+      <div class="eyebrow">Merakki Concierge</div>
+      <h2 id="bookingTitle" class="green-heading-lg">Book an Appointment</h2>
+      <p class="modal-sub">Share your preferred treatment &amp; our Faridabad clinic team will confirm on WhatsApp.</p>
+
+      <form id="bookingForm" novalidate>
+        <div class="form-grid">
+          <div class="field">
+            <label for="name">Your name *</label>
+            <input id="name" name="name" type="text" required minlength="2" autocomplete="name" placeholder="Full name">
+            <div class="error-msg">Please enter your full name.</div>
+          </div>
+
+          <div class="field">
+            <label for="phone">Phone number *</label>
+            <input id="phone" name="phone" type="tel" required inputmode="tel" autocomplete="tel" pattern="[0-9+() -]{8,16}" placeholder="+91 88XXX XXXXX">
+            <div class="error-msg">Enter a valid 8&ndash;16 digit phone number.</div>
+          </div>
+
+          <div class="field">
+            <label for="service">Interested in *</label>
+            <select id="service" name="service" required>
+              <option value="">Select a treatment</option>
+              <option>Skin &amp; HydraFacial</option>
+              <option>Hair &amp; Restoration</option>
+              <option>Aesthetics &amp; Injectables</option>
+              <option>Laser Hair Removal</option>
+              <option>PRP Facial / Anti-Ageing</option>
+              <option>Medi Spa &amp; Salon</option>
+            </select>
+            <div class="error-msg">Please select a treatment.</div>
+          </div>
+
+          <div class="field">
+            <label for="date">Preferred date</label>
+            <input id="date" name="date" type="date">
+          </div>
+
+          <div class="field full">
+            <label for="message">Message / Offer Enquiry</label>
+            <textarea id="message" name="message" placeholder="Ask about consultation slots or treatments..."></textarea>
+          </div>
+        </div>
+
+        <button class="btn-maroon btn-full" type="submit">
+          <span>Send Enquiry on WhatsApp</span>
+          <i data-lucide="arrow-up-right" width="15" height="15"></i>
+        </button>
+        <div id="formStatus" class="form-status" role="status" aria-live="polite"></div>
+      </form>
+    </div>
+  </dialog>
+
+  <!-- Native Certificate Lightbox -->
+  <dialog id="lightbox" class="lightbox" closedby="any" aria-labelledby="lightboxCaption">
+    <div class="lightbox-frame">
+      <button type="button" class="lightbox-close" id="closeLightbox" aria-label="Close certificate preview">
+        <i data-lucide="x" width="22" height="22"></i>
+      </button>
+      <button type="button" class="lightbox-nav lightbox-prev" id="prevLightbox" aria-label="Previous certificate">
+        <i data-lucide="chevron-left" width="22" height="22"></i>
+      </button>
+      <figure class="lightbox-figure">
+        <img src="" alt="" id="lightboxImg">
+        <figcaption id="lightboxCaption"></figcaption>
+      </figure>
+      <button type="button" class="lightbox-nav lightbox-next" id="nextLightbox" aria-label="Next certificate">
+        <i data-lucide="chevron-right" width="22" height="22"></i>
+      </button>
+    </div>
+  </dialog>
+</body>
+</html>

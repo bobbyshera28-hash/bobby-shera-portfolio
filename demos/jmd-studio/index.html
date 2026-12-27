@@ -1,0 +1,3875 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>COREFIX STUDIO — Precision Smartphone Repair Studio</title>
+  <meta name="description" content="CoreFix Studio — A premium smartphone repair studio combining expert craftsmanship, advanced diagnostics, quality replacement components and curated mobile accessories." />
+
+  <!-- Favicon (precision microchip monogram) -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2307090D'/%3E%3Crect x='3' y='3' width='26' height='26' rx='5' fill='none' stroke='%23D9E0E8' stroke-opacity='0.5' stroke-width='1.2'/%3E%3Crect x='9.5' y='9.5' width='13' height='13' rx='2.5' fill='none' stroke='%2300E5FF' stroke-width='1.6'/%3E%3Ccircle cx='16' cy='16' r='2.3' fill='%23F5F7FA'/%3E%3Cpath d='M16 3v3.5M16 25.5V29M3 16h3.5M25.5 16H29' stroke='%2300E5FF' stroke-width='1.2'/%3E%3C/svg%3E" />
+
+  <!-- Social / Open Graph Meta -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="COREFIX STUDIO — Precision Smartphone Repair Studio" />
+  <meta property="og:description" content="Expert smartphone repair, board-level diagnostics, quality replacement components and everyday mobile accessories." />
+  <meta property="og:image" content="./assets/hero-exploded.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="COREFIX STUDIO — Precision Smartphone Repair Studio" />
+  <meta name="twitter:description" content="From cracked displays to complex motherboard repairs — precision smartphone care." />
+  <meta name="theme-color" content="#07090D" />
+
+  <!-- Local SEO Schema (replace bracketed placeholders before publishing) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "MobilePhoneStore",
+    "name": "COREFIX STUDIO",
+    "description": "Precision smartphone repair studio offering display, battery, charging, camera, motherboard and software solutions plus mobile accessories.",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "[Insert verified shop address]"
+    },
+    "telephone": "[Insert actual phone number]",
+    "openingHours": "[Insert actual business timings]"
+  }
+  </script>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Sora:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Preload critical cinema photography -->
+  <link rel="preload" as="image" href="./assets/hero-exploded.jpg" />
+  <link rel="preload" as="image" href="./assets/service-display.jpg" />
+  <link rel="preload" as="image" href="./assets/service-motherboard.jpg" />
+  <link rel="preload" as="image" href="./assets/repair-film.jpg" />
+  <link rel="preload" as="image" href="./assets/service-software.jpg" />
+
+  <!-- Optional progressive enhancement libraries (site stays 100% functional even offline) -->
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js" defer></script>
+
+  <style>
+    :root {
+      --black: #07090D;
+      --surface: #10141C;
+      --surface-light: #181E28;
+      --cyan: #00E5FF;
+      --cyan-soft: rgba(0, 229, 255, 0.14);
+      --cyan-glow: rgba(0, 229, 255, 0.32);
+      --silver: #D9E0E8;
+      --white: #F5F7FA;
+      --muted: #8995A5;
+      --border: rgba(255, 255, 255, 0.10);
+      --border-strong: rgba(255, 255, 255, 0.18);
+      --font-display: 'Space Grotesk', 'Sora', system-ui, sans-serif;
+      --font-body: 'Inter', system-ui, -apple-system, sans-serif;
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      background-color: var(--black);
+      color: var(--white);
+      font-family: var(--font-body);
+      font-size: 16px;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      overflow-x: clip;
+    }
+
+    body {
+      background-color: var(--black);
+      color: var(--white);
+      overflow-x: clip;
+      line-height: 1.55;
+      min-height: 100vh;
+    }
+
+    body.modal-open,
+    body.menu-open {
+      overflow: hidden;
+    }
+
+    img, svg, canvas {
+      display: block;
+      max-width: 100%;
+    }
+
+    button, input, select, textarea, a {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    button {
+      cursor: pointer;
+      background: none;
+      border: none;
+    }
+
+    a {
+      text-decoration: none;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--cyan);
+      outline-offset: 3px;
+    }
+
+    /* Subtle noise film grain texture */
+    .film-grain {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 900;
+      opacity: 0.025;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+      background-repeat: repeat;
+      background-size: 200px 200px;
+    }
+
+    /* Top scroll progress hairline */
+    .scroll-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 2px;
+      z-index: 1000;
+      background: rgba(255, 255, 255, 0.04);
+      pointer-events: none;
+    }
+    .scroll-progress-bar {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, rgba(0, 229, 255, 0.45), var(--cyan));
+      box-shadow: 0 0 12px var(--cyan-glow);
+      transform-origin: left center;
+    }
+
+    /* Fast snappy preloader */
+    .preloader {
+      position: fixed;
+      inset: 0;
+      z-index: 1200;
+      background: var(--black);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 1.3rem;
+      transition: opacity 0.45s var(--ease-out), visibility 0.45s var(--ease-out);
+    }
+    .preloader.is-hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+    .preloader-mark {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+      font-family: var(--font-display);
+      font-size: 0.9rem;
+      font-weight: 600;
+      letter-spacing: 0.24em;
+      color: var(--white);
+      text-transform: uppercase;
+    }
+    .preloader-track {
+      width: min(240px, 62vw);
+      height: 1px;
+      background: rgba(255, 255, 255, 0.12);
+      overflow: hidden;
+      position: relative;
+    }
+    .preloader-fill {
+      position: absolute;
+      inset: 0;
+      background: var(--cyan);
+      box-shadow: 0 0 16px var(--cyan);
+      transform-origin: left center;
+      transform: scaleX(0);
+      transition: transform 0.35s var(--ease-out);
+    }
+
+    /* Custom precision cursor (desktop pointer only) */
+    .cursor-dot,
+    .cursor-ring {
+      position: fixed;
+      top: 0;
+      left: 0;
+      pointer-events: none;
+      z-index: 1100;
+      transform: translate(-50%, -50%);
+      opacity: 0;
+      transition: opacity 0.25s ease;
+    }
+    .cursor-dot {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--cyan);
+      box-shadow: 0 0 10px var(--cyan);
+    }
+    .cursor-ring {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid rgba(217, 224, 232, 0.34);
+      transition: width 0.28s var(--ease-out), height 0.28s var(--ease-out), border-color 0.28s ease, background 0.28s ease, opacity 0.25s ease;
+    }
+    .cursor-ring.is-hover {
+      width: 54px;
+      height: 54px;
+      border-color: var(--cyan);
+      background: rgba(0, 229, 255, 0.06);
+    }
+    @media (hover: none), (pointer: coarse) {
+      .cursor-dot, .cursor-ring { display: none !important; }
+    }
+
+    /* Reusable container & typography */
+    .container {
+      width: min(1380px, calc(100% - clamp(2rem, 6vw, 5.5rem)));
+      margin-inline: auto;
+    }
+
+    .display-xl {
+      font-family: var(--font-display);
+      font-weight: 700;
+      letter-spacing: -0.04em;
+      line-height: 0.94;
+      text-transform: uppercase;
+      color: var(--white);
+    }
+
+    .display-lg {
+      font-family: var(--font-display);
+      font-weight: 700;
+      letter-spacing: -0.035em;
+      line-height: 0.98;
+      text-transform: uppercase;
+      color: var(--white);
+    }
+
+    .eyebrow {
+      font-family: var(--font-display);
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: var(--silver);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+    .eyebrow::before {
+      content: '';
+      width: 24px;
+      height: 1px;
+      background: var(--cyan);
+      display: inline-block;
+      box-shadow: 0 0 8px var(--cyan-glow);
+    }
+
+    /* Buttons */
+    .btn {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.65rem;
+      padding: 0.96rem 1.8rem;
+      font-family: var(--font-display);
+      font-size: 0.74rem;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      border-radius: 2px;
+      transition: transform 0.35s var(--ease-out), background 0.3s ease, border-color 0.3s ease, color 0.3s ease, box-shadow 0.3s ease;
+      white-space: nowrap;
+      will-change: transform;
+    }
+    .btn-primary {
+      background: var(--white);
+      color: var(--black);
+      border: 1px solid var(--white);
+    }
+    .btn-primary:hover {
+      background: var(--cyan);
+      border-color: var(--cyan);
+      color: var(--black);
+      box-shadow: 0 0 28px rgba(0, 229, 255, 0.28);
+    }
+    .btn-secondary {
+      background: rgba(16, 20, 28, 0.58);
+      color: var(--white);
+      border: 1px solid var(--border-strong);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+    .btn-secondary:hover {
+      border-color: var(--cyan);
+      color: var(--cyan);
+      background: rgba(0, 229, 255, 0.07);
+    }
+    .btn-ghost {
+      padding: 0.7rem 0;
+      color: var(--silver);
+      border-bottom: 1px solid rgba(217, 224, 232, 0.3);
+      border-radius: 0;
+      letter-spacing: 0.16em;
+    }
+    .btn-ghost:hover {
+      color: var(--cyan);
+      border-bottom-color: var(--cyan);
+    }
+    .btn-sm {
+      padding: 0.72rem 1.3rem;
+      font-size: 0.68rem;
+    }
+
+    /* =====================================================================
+       NAVIGATION (Stays visible down to 820px!)
+    ===================================================================== */
+    .site-header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 800;
+      padding: 1.2rem 0;
+      transition: background 0.4s var(--ease-out), border-color 0.4s var(--ease-out), padding 0.4s var(--ease-out);
+      border-bottom: 1px solid transparent;
+    }
+    section[id] {
+      scroll-margin-top: 78px;
+    }
+
+    .site-header.is-scrolled {
+      padding: 0.82rem 0;
+      background: rgba(7, 9, 13, 0.94);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-bottom-color: var(--border);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+    }
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.25rem;
+    }
+    .brand-logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.7rem;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 0.84rem;
+      letter-spacing: 0.17em;
+      text-transform: uppercase;
+      color: var(--white);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .brand-logo svg {
+      width: 25px;
+      height: 25px;
+      flex-shrink: 0;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: clamp(1rem, 2vw, 2.2rem);
+      list-style: none;
+    }
+    .nav-links a {
+      font-family: var(--font-display);
+      font-size: 0.69rem;
+      font-weight: 500;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--muted);
+      position: relative;
+      padding: 0.35rem 0;
+      transition: color 0.25s ease;
+    }
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 1px;
+      background: var(--cyan);
+      transform: scaleX(0);
+      transform-origin: left center;
+      transition: transform 0.3s var(--ease-out);
+    }
+    .nav-links a:hover,
+    .nav-links a.is-active {
+      color: var(--white);
+    }
+    .nav-links a:hover::after,
+    .nav-links a.is-active::after {
+      transform: scaleX(1);
+    }
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.9rem;
+      flex-shrink: 0;
+    }
+    .menu-toggle {
+      display: none;
+      width: 42px;
+      height: 42px;
+      border: 1px solid var(--border);
+      border-radius: 2px;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      gap: 5px;
+      background: rgba(16, 20, 28, 0.72);
+      backdrop-filter: blur(12px);
+    }
+    .menu-toggle span {
+      display: block;
+      width: 18px;
+      height: 1.5px;
+      background: var(--white);
+      transition: transform 0.35s var(--ease-out), opacity 0.25s ease;
+    }
+    .menu-toggle.is-open span:nth-child(1) { transform: translateY(3.25px) rotate(45deg); }
+    .menu-toggle.is-open span:nth-child(2) { transform: translateY(-3.25px) rotate(-45deg); }
+
+    /* Mobile drawer */
+    .mobile-drawer {
+      position: fixed;
+      inset: 0;
+      z-index: 790;
+      background: rgba(7, 9, 13, 0.97);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 6rem 2rem 3rem;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 0.38s var(--ease-out), visibility 0.38s var(--ease-out);
+    }
+    .mobile-drawer.is-open {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+    }
+    .mobile-nav-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 1.15rem;
+      margin-bottom: 2.25rem;
+    }
+    .mobile-nav-list a {
+      font-family: var(--font-display);
+      font-size: clamp(1.85rem, 8vw, 2.6rem);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      text-transform: uppercase;
+      color: var(--silver);
+      display: inline-block;
+      transition: color 0.25s ease, transform 0.35s var(--ease-out);
+    }
+    .mobile-nav-list a:hover {
+      color: var(--cyan);
+      transform: translateX(8px);
+    }
+
+    @media (max-width: 820px) {
+      .nav-links,
+      .nav-actions .btn-desktop-book {
+        display: none;
+      }
+      .menu-toggle {
+        display: flex;
+      }
+    }
+
+    /* =====================================================================
+       PHOTOREALISTIC CINEMA SCROLL FILM (460vh tighter pacing)
+    ===================================================================== */
+    .film-track {
+      position: relative;
+      height: 460vh;
+      background: var(--black);
+    }
+
+    .film-sticky {
+      position: sticky;
+      top: 0;
+      width: 100%;
+      height: 100vh;
+      height: 100svh;
+      overflow: hidden;
+      background: #07090D;
+      perspective: 1400px;
+    }
+
+    /* Photographic Cinema Layers (Zero boxy CAD primitives!) */
+    .cinema-stage {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      overflow: hidden;
+      background: #05070B;
+    }
+
+    .cinema-frame {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      will-change: opacity, transform;
+      pointer-events: none;
+    }
+    .cinema-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      will-change: transform;
+      user-select: none;
+      -webkit-user-drag: none;
+    }
+
+    /* Hero / Scene 02: Photorealistic Exploded Flagship Smartphone */
+    #frameHero {
+      opacity: 1;
+    }
+    #frameHero img {
+      object-position: 56% center;
+      filter: contrast(1.06) brightness(0.96);
+    }
+
+    /* Scene 01: Display Glass Macro */
+    #frameDevice img {
+      object-position: center 48%;
+      filter: contrast(1.08) brightness(0.88);
+    }
+
+    /* Scene 03: Logic Board & SoC Tweezers Macro */
+    #frameDiagnosis img {
+      object-position: center 48%;
+      filter: contrast(1.08) brightness(0.82);
+    }
+
+    /* Scene 04: Microscope Repair Workstation */
+    #frameRepair img {
+      object-position: center 46%;
+      filter: contrast(1.06) brightness(0.78);
+    }
+
+    /* Scene 05: Illuminated Restored Flagship Smartphone */
+    #frameRebirth {
+      background: radial-gradient(ellipse 58% 68% at 50% 50%, #101927 0%, #06080D 62%, #05070A 100%);
+    }
+    #frameRebirth img {
+      object-fit: contain;
+      padding: 4.5rem 2rem 6.5rem;
+      filter: contrast(1.06) brightness(1.04);
+      mask-image: radial-gradient(ellipse 68% 78% at 50% 50%, #000 48%, transparent 94%);
+      -webkit-mask-image: radial-gradient(ellipse 68% 78% at 50% 50%, #000 48%, transparent 94%);
+    }
+
+    /* Subtle cyan lab glow + vignette over cinema frames */
+    .stage-vignette {
+      position: absolute;
+      inset: 0;
+      z-index: 3;
+      pointer-events: none;
+      background:
+        radial-gradient(ellipse 82% 76% at 54% 50%, transparent 32%, rgba(7, 9, 13, 0.72) 100%),
+        linear-gradient(180deg, rgba(7, 9, 13, 0.62) 0%, transparent 20%, transparent 78%, rgba(7, 9, 13, 0.90) 100%);
+    }
+
+    /* Optical Diagnostic Scanning HUD (Scene 03 & subtle Scene 04) */
+    .diagnostic-hud {
+      position: absolute;
+      inset: 0;
+      z-index: 5;
+      pointer-events: none;
+      opacity: 0;
+    }
+    .diag-scan-bar {
+      position: absolute;
+      left: 10%;
+      right: 10%;
+      height: 1px;
+      top: 50%;
+      background: linear-gradient(90deg, transparent 0%, rgba(0, 229, 255, 0.85) 22%, #FFFFFF 50%, rgba(0, 229, 255, 0.85) 78%, transparent 100%);
+      box-shadow: 0 0 18px rgba(0, 229, 255, 0.85), 0 0 38px rgba(0, 229, 255, 0.35);
+      will-change: transform;
+    }
+    .diag-scan-glow {
+      position: absolute;
+      left: 10%;
+      right: 10%;
+      height: 100px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: linear-gradient(180deg, transparent 0%, rgba(0, 229, 255, 0.085) 50%, transparent 100%);
+      will-change: transform;
+    }
+    .hud-bracket {
+      position: absolute;
+      width: 24px;
+      height: 24px;
+      border-color: rgba(0, 229, 255, 0.52);
+      border-style: solid;
+      border-width: 0;
+    }
+    .hud-tl { top: 14%; left: 8%; border-top-width: 1px; border-left-width: 1px; }
+    .hud-tr { top: 14%; right: 8%; border-top-width: 1px; border-right-width: 1px; }
+    .hud-bl { bottom: 16%; left: 8%; border-bottom-width: 1px; border-left-width: 1px; }
+    .hud-br { bottom: 16%; right: 8%; border-bottom-width: 1px; border-right-width: 1px; }
+
+    /* Calibrated Exploded-Photo Callout Pins (Scene 02 Desktop >1100px) */
+    .callouts-layer {
+      position: absolute;
+      inset: 0;
+      z-index: 6;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+    .callout-pin {
+      position: absolute;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      transform: translate(-4px, -50%);
+      white-space: nowrap;
+    }
+    .callout-pin.align-left {
+      flex-direction: row-reverse;
+      transform: translate(calc(-100% + 4px), -50%);
+    }
+    .callout-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--cyan);
+      box-shadow: 0 0 12px var(--cyan);
+      flex-shrink: 0;
+    }
+    .callout-line {
+      width: 30px;
+      height: 1px;
+      background: rgba(0, 229, 255, 0.6);
+    }
+    .callout-label {
+      font-family: var(--font-display);
+      font-size: 0.62rem;
+      font-weight: 500;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--white);
+      background: rgba(7, 9, 13, 0.78);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      padding: 0.28rem 0.62rem;
+      border-radius: 2px;
+      backdrop-filter: blur(8px);
+    }
+    @media (max-width: 1100px) {
+      .callouts-layer { display: none; }
+    }
+
+    /* Hero Opening Content Overlay */
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 8;
+      display: flex;
+      align-items: center;
+      padding: 5.5rem 0 4.5rem;
+      will-change: opacity, transform;
+    }
+    .hero-overlay.is-inert {
+      pointer-events: none;
+    }
+    .hero-scrim {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: linear-gradient(90deg, rgba(7, 9, 13, 0.96) 0%, rgba(7, 9, 13, 0.80) 34%, rgba(7, 9, 13, 0.28) 58%, transparent 78%);
+      z-index: 1;
+    }
+    .hero-content {
+      max-width: 680px;
+      width: 100%;
+      min-width: 0;
+      position: relative;
+      z-index: 2;
+    }
+    .hero-availability {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.58rem;
+      margin-bottom: 1.35rem;
+      padding: 0.42rem 0.88rem;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.13);
+      background: rgba(16, 20, 28, 0.72);
+      backdrop-filter: blur(12px);
+      font-family: var(--font-display);
+      font-size: 0.63rem;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--silver);
+    }
+    .pulse-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--cyan);
+      box-shadow: 0 0 10px var(--cyan);
+      animation: statusPulse 2.2s ease-in-out infinite;
+    }
+    @keyframes statusPulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(0.82); }
+    }
+    .hero-eyebrow {
+      display: block;
+      font-family: var(--font-display);
+      font-size: 0.71rem;
+      font-weight: 500;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: var(--cyan);
+      margin-bottom: 0.9rem;
+    }
+    .hero-heading {
+      font-size: clamp(2.65rem, 5.4vw, 5.15rem);
+      line-height: 0.94;
+      letter-spacing: -0.04em;
+      margin-bottom: 1.45rem;
+    }
+    @media (min-width: 901px) {
+      .hero-heading { white-space: nowrap; }
+    }
+    .hero-copy {
+      font-size: clamp(0.96rem, 1.15vw, 1.07rem);
+      line-height: 1.65;
+      color: var(--silver);
+      opacity: 0.85;
+      max-width: 460px;
+      margin-bottom: 2.1rem;
+    }
+    .hero-ctas {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.9rem;
+    }
+
+    /* Clean Corner Scroll Cue & Skip Link (never overlaps phone!) */
+    .hero-footer-bar {
+      position: absolute;
+      left: clamp(1.25rem, 4vw, 3rem);
+      right: clamp(1.25rem, 4vw, 3rem);
+      bottom: 1.65rem;
+      z-index: 9;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      transition: opacity 0.35s ease;
+    }
+    .scroll-cue {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.75rem;
+      pointer-events: none;
+    }
+    .scroll-cue span {
+      font-family: var(--font-display);
+      font-size: 0.62rem;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .scroll-cue-line {
+      width: 32px;
+      height: 1px;
+      background: linear-gradient(90deg, var(--cyan), transparent);
+      animation: cueSlideX 2s var(--ease-in-out) infinite;
+      transform-origin: left center;
+    }
+    @keyframes cueSlideX {
+      0% { transform: scaleX(0.2); opacity: 0.3; }
+      50% { transform: scaleX(1); opacity: 1; }
+      100% { transform: scaleX(0.2); opacity: 0.3; }
+    }
+    .skip-film-btn {
+      font-family: var(--font-display);
+      font-size: 0.62rem;
+      font-weight: 500;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--silver);
+      padding: 0.45rem 0.85rem;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(7, 9, 13, 0.66);
+      backdrop-filter: blur(8px);
+      border-radius: 2px;
+      transition: border-color 0.25s ease, color 0.25s ease;
+    }
+    .skip-film-btn:hover {
+      border-color: var(--cyan);
+      color: var(--cyan);
+    }
+
+    /* Cinematic Text Beats Layer (pure transform/opacity on mobile for 60fps) */
+    .beats-layer {
+      position: absolute;
+      inset: 0;
+      z-index: 7;
+      pointer-events: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem;
+    }
+    .cinema-beat {
+      position: absolute;
+      text-align: center;
+      opacity: 0;
+      transform: translate3d(0, 30px, 0);
+      will-change: opacity, transform;
+      width: min(1140px, 92vw);
+    }
+    .cinema-beat h2 {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: clamp(2.4rem, 7.6vw, 6.8rem);
+      line-height: 0.90;
+      letter-spacing: -0.045em;
+      text-transform: uppercase;
+      color: var(--white);
+      text-shadow: 0 12px 48px rgba(5, 7, 11, 0.92);
+    }
+    .cinema-beat .beat-sub {
+      margin-top: 1.15rem;
+      font-family: var(--font-display);
+      font-size: clamp(0.66rem, 0.92vw, 0.78rem);
+      letter-spacing: 0.26em;
+      text-transform: uppercase;
+      color: var(--cyan);
+      text-shadow: 0 2px 16px rgba(5, 7, 11, 0.9);
+    }
+    .cinema-beat.beat-left {
+      text-align: left;
+      left: clamp(1.5rem, 6vw, 5.5rem);
+      width: min(620px, 84vw);
+    }
+    .cinema-beat.beat-bottom {
+      top: auto;
+      bottom: clamp(5rem, 11vh, 7.5rem);
+    }
+
+    /* Scene 05 Rebirth Final Message */
+    .rebirth-overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 8;
+      pointer-events: none;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      padding-bottom: clamp(4.75rem, 10.5vh, 6.8rem);
+      text-align: center;
+      opacity: 0;
+      transform: translate3d(0, 22px, 0);
+      will-change: opacity, transform;
+    }
+    .rebirth-overlay h3 {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: clamp(1.8rem, 4.2vw, 3.6rem);
+      line-height: 0.98;
+      letter-spacing: -0.035em;
+      text-transform: uppercase;
+      color: var(--white);
+      text-shadow: 0 10px 40px rgba(5, 7, 11, 0.95);
+      margin-top: 0.65rem;
+    }
+
+    /* Persistent Film Telemetry Strip */
+    .film-telemetry {
+      position: absolute;
+      left: clamp(1.25rem, 4vw, 3rem);
+      right: clamp(1.25rem, 4vw, 3rem);
+      bottom: 1.5rem;
+      z-index: 9;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.35s ease;
+    }
+    .film-telemetry.is-visible {
+      opacity: 1;
+    }
+    .film-telemetry .skip-film-btn {
+      pointer-events: auto;
+    }
+    .telemetry-scene {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      font-family: var(--font-display);
+      font-size: 0.65rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--silver);
+    }
+    .telemetry-num {
+      color: var(--cyan);
+      font-weight: 600;
+    }
+    .scene-dots {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+    .scene-dot {
+      width: 18px;
+      height: 2px;
+      background: rgba(255, 255, 255, 0.2);
+      transition: background 0.35s ease, width 0.35s var(--ease-out);
+    }
+    .scene-dot.is-active {
+      width: 34px;
+      background: var(--cyan);
+      box-shadow: 0 0 10px var(--cyan-glow);
+    }
+
+    @media (max-width: 900px) {
+      #frameHero img {
+        object-fit: contain;
+        object-position: center 17%;
+        padding: 4.5rem 0.25rem 0;
+      }
+      .hero-overlay {
+        align-items: flex-end;
+        padding: 5.5rem 0 5.2rem;
+      }
+      .hero-scrim {
+        background: linear-gradient(0deg, rgba(7, 9, 13, 0.96) 0%, rgba(7, 9, 13, 0.78) 46%, rgba(7, 9, 13, 0.16) 100%);
+      }
+      .hero-content { max-width: 100%; }
+      .hero-heading { font-size: clamp(2.05rem, 9.6vw, 3.1rem); line-height: 0.96; }
+      .hero-copy { margin-bottom: 1.4rem; font-size: 0.93rem; }
+      .hero-ctas { flex-direction: column; align-items: stretch; gap: 0.7rem; width: 100%; }
+      .hero-ctas .btn { width: 100%; }
+      .site-header .container { width: calc(100% - 2rem); }
+      .brand-logo { font-size: 0.74rem; letter-spacing: 0.13em; gap: 0.52rem; }
+      .brand-logo svg { width: 22px; height: 22px; }
+      .hero-availability { font-size: 0.58rem; letter-spacing: 0.13em; }
+      .hero-eyebrow { font-size: 0.64rem; letter-spacing: 0.18em; }
+      .cinema-beat.beat-left { left: 50%; transform: translate3d(-50%, 30px, 0); text-align: center; }
+      .scene-dots { display: none; }
+      .scroll-cue { display: none; }
+    }
+
+    /* =====================================================================
+       SUPPORTED BRANDS STRIP
+    ===================================================================== */
+    .brands-strip {
+      position: relative;
+      z-index: 10;
+      background: #0B0F16;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      padding: 1.5rem 0;
+    }
+    .brands-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem 2rem;
+    }
+    .brands-label {
+      font-family: var(--font-display);
+      font-size: 0.64rem;
+      font-weight: 600;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--cyan);
+      white-space: nowrap;
+    }
+    .brands-list {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.9rem clamp(1.2rem, 2.8vw, 2.6rem);
+      list-style: none;
+    }
+    .brands-list li {
+      font-family: var(--font-display);
+      font-size: 0.82rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: rgba(217, 224, 232, 0.62);
+      transition: color 0.25s ease;
+    }
+    .brands-list li:hover {
+      color: var(--white);
+    }
+
+    /* =====================================================================
+       SERVICES SECTION — CLEAN ARCHITECTURAL ALIGNMENT
+    ===================================================================== */
+    .services-section {
+      position: relative;
+      background: linear-gradient(180deg, #07090D 0%, #0C1017 10%, #0F141C 55%, #090C12 100%);
+      padding: clamp(4.2rem, 7vw, 6.2rem) 0 clamp(4.8rem, 8vw, 7rem);
+    }
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 1.75rem;
+      padding-bottom: clamp(2.2rem, 4vw, 3.2rem);
+      margin-bottom: clamp(2.5rem, 4.5vw, 3.8rem);
+      border-bottom: 1px solid var(--border);
+    }
+    .section-head-left { max-width: 680px; }
+    .section-head h2 { font-size: clamp(2.4rem, 5.2vw, 4.6rem); }
+    .section-head p {
+      max-width: 390px;
+      color: #9AA6B5;
+      font-size: 0.98rem;
+      line-height: 1.65;
+    }
+
+    .services-editorial {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+    .service-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+      gap: clamp(2rem, 4.5vw, 4.2rem);
+      align-items: center;
+      position: relative;
+      padding: clamp(2.4rem, 4.2vw, 3.5rem) 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .service-row:first-child { padding-top: 0.75rem; }
+    .service-row:last-child { border-bottom: none; padding-bottom: 0; }
+    .service-media {
+      position: relative;
+      overflow: hidden;
+      border-radius: 3px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      aspect-ratio: 16 / 10;
+      grid-column: auto;
+      transition: border-color 0.4s ease;
+    }
+    .service-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.85s var(--ease-out), filter 0.5s ease;
+      filter: contrast(1.04) brightness(0.95);
+    }
+    /* Individual image character & subtle lighting identity */
+    .service-row[data-svc="display"] .service-media img { object-position: center 52%; filter: contrast(1.08) brightness(1.02) saturate(1.06); }
+    .service-row[data-svc="battery"] .service-media img { object-position: center 50%; filter: contrast(1.06) brightness(0.96) saturate(0.96); }
+    .service-row[data-svc="charging"] .service-media img { object-position: center 48%; filter: contrast(1.1) brightness(1.0) saturate(1.04); }
+    .service-row[data-svc="camera"] .service-media img { object-position: center 45%; filter: contrast(1.08) brightness(1.02) saturate(1.12); }
+    .service-row[data-svc="motherboard"] .service-media img { object-position: center 46%; filter: contrast(1.12) brightness(0.98) saturate(1.08); }
+    .service-row[data-svc="software"] .service-media img { object-position: center 34%; filter: contrast(1.06) brightness(1.04) saturate(1.08); }
+
+    .service-media::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      background: linear-gradient(180deg, transparent 62%, rgba(7, 9, 13, 0.42) 100%);
+    }
+    .service-media::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 0;
+      height: 2px;
+      z-index: 3;
+      background: linear-gradient(90deg, var(--cyan), rgba(0, 229, 255, 0.2));
+      box-shadow: 0 0 12px var(--cyan-glow);
+      transition: width 0.55s var(--ease-out);
+      pointer-events: none;
+    }
+    .service-row:hover .service-media::after {
+      width: 100%;
+    }
+    .service-row:hover .service-media img {
+      transform: scale(1.04) translateY(-2px);
+      filter: contrast(1.1) brightness(1.06) saturate(1.1);
+    }
+    .service-row:hover .service-media {
+      border-color: rgba(0, 229, 255, 0.34);
+    }
+    .service-info {
+      grid-column: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 0.9rem;
+      padding: 0.25rem 0;
+    }
+    .service-row.is-reverse {
+      grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+    }
+    .service-row.is-reverse .service-media { order: 2; grid-column: auto; }
+    .service-row.is-reverse .service-info { order: 1; grid-column: auto; }
+    .service-row.is-wide .service-media { grid-column: auto; aspect-ratio: 16 / 10; }
+    .service-row.is-wide .service-info { grid-column: auto; }
+    .service-row.is-narrow-left {
+      grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+    }
+    .service-row.is-narrow-left .service-media { order: 2; grid-column: auto; aspect-ratio: 16 / 10; }
+    .service-row.is-narrow-left .service-info { order: 1; grid-column: auto; }
+
+    /* Targeted per-row editorial rhythm (placed after base modifiers so each ratio wins) */
+    .service-row.is-rhythm-a { grid-template-columns: minmax(0, 1.32fr) minmax(0, 0.68fr); }
+    .service-row.is-rhythm-a .service-media { aspect-ratio: 16 / 9; }
+    .service-row.is-rhythm-b { grid-template-columns: minmax(0, 0.78fr) minmax(0, 1.22fr); }
+    .service-row.is-rhythm-b .service-media { aspect-ratio: 4 / 3; }
+    .service-row.is-rhythm-c { grid-template-columns: minmax(0, 1.18fr) minmax(0, 0.82fr); }
+    .service-row.is-rhythm-c .service-media { aspect-ratio: 16 / 10; }
+    .service-row.is-rhythm-d { grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr); }
+    .service-row.is-rhythm-d .service-media { aspect-ratio: 4 / 3; }
+    .service-row.is-rhythm-e { grid-template-columns: minmax(0, 1.36fr) minmax(0, 0.64fr); }
+    .service-row.is-rhythm-e .service-media { aspect-ratio: 16 / 9; }
+    .service-row.is-rhythm-f { grid-template-columns: minmax(0, 0.86fr) minmax(0, 1.14fr); }
+    .service-row.is-rhythm-f .service-media { aspect-ratio: 5 / 4; }
+
+    .service-num {
+      font-family: var(--font-display);
+      font-size: clamp(2.8rem, 4.4vw, 4.2rem);
+      font-weight: 700;
+      line-height: 0.9;
+      letter-spacing: -0.04em;
+      color: transparent;
+      -webkit-text-stroke: 1px rgba(217, 224, 232, 0.38);
+      transition: -webkit-text-stroke-color 0.4s ease, color 0.4s ease;
+      user-select: none;
+    }
+    .service-row:hover .service-num {
+      -webkit-text-stroke-color: var(--cyan);
+      color: rgba(0, 229, 255, 0.08);
+    }
+    .service-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.5rem, 2.4vw, 2.15rem);
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      line-height: 1.08;
+      text-transform: uppercase;
+      color: var(--white);
+    }
+    .service-rule {
+      width: 44px;
+      height: 1.5px;
+      background: var(--cyan);
+      box-shadow: 0 0 10px var(--cyan-glow);
+      transition: width 0.45s var(--ease-out);
+    }
+    .service-row:hover .service-rule { width: 82px; }
+    .service-desc {
+      font-size: 0.98rem;
+      line-height: 1.6;
+      color: var(--silver);
+      opacity: 0.9;
+      max-width: 400px;
+    }
+    .service-checks {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+      margin: 0.15rem 0 0.35rem;
+    }
+    .service-checks li {
+      font-size: 0.87rem;
+      color: #9AA6B5;
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+    }
+    .service-checks li::before {
+      content: '';
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: rgba(0, 229, 255, 0.65);
+      flex-shrink: 0;
+    }
+    .service-action { align-self: flex-start; margin-top: 0.25rem; }
+    .service-meta-tag {
+      position: absolute;
+      top: 1.1rem;
+      left: 1.1rem;
+      z-index: 2;
+      font-family: var(--font-display);
+      font-size: 0.62rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--silver);
+      padding: 0.34rem 0.68rem;
+      background: rgba(7, 9, 13, 0.78);
+      border: 1px solid var(--border);
+      backdrop-filter: blur(8px);
+      border-radius: 2px;
+    }
+
+    @media (max-width: 960px) {
+      .service-row,
+      .service-row.is-reverse,
+      .service-row.is-wide,
+      .service-row.is-narrow-left,
+      .service-row.is-rhythm-a,
+      .service-row.is-rhythm-b,
+      .service-row.is-rhythm-c,
+      .service-row.is-rhythm-d,
+      .service-row.is-rhythm-e,
+      .service-row.is-rhythm-f {
+        grid-template-columns: 1fr;
+        gap: 1.35rem;
+      }
+      .service-row .service-media,
+      .service-row .service-info,
+      .service-row.is-reverse .service-media,
+      .service-row.is-reverse .service-info,
+      .service-row.is-wide .service-media,
+      .service-row.is-wide .service-info,
+      .service-row.is-narrow-left .service-media,
+      .service-row.is-narrow-left .service-info {
+        grid-column: 1 / -1;
+        order: unset;
+      }
+      .service-row .service-media,
+      .service-row.is-wide .service-media,
+      .service-row.is-rhythm-a .service-media,
+      .service-row.is-rhythm-b .service-media,
+      .service-row.is-rhythm-c .service-media,
+      .service-row.is-rhythm-d .service-media,
+      .service-row.is-rhythm-e .service-media,
+      .service-row.is-rhythm-f .service-media { aspect-ratio: 4 / 3; }
+    }
+
+    /* =====================================================================
+       INTERACTIVE BEFORE / AFTER DISPLAY RESTORATION SLIDER
+    ===================================================================== */
+    .compare-section {
+      position: relative;
+      background:
+        radial-gradient(ellipse 52% 62% at 68% 52%, rgba(0, 229, 255, 0.085) 0%, transparent 66%),
+        #080B10;
+      border-top: 1px solid var(--border);
+      padding: clamp(5rem, 9.5vw, 8.2rem) 0;
+      overflow: hidden;
+    }
+    .compare-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 0.72fr) minmax(0, 1.48fr);
+      gap: clamp(2.2rem, 5vw, 4.5rem);
+      align-items: center;
+    }
+    .compare-copy h2 {
+      font-size: clamp(2.1rem, 4.1vw, 3.5rem);
+      line-height: 0.96;
+      margin-bottom: 1.15rem;
+    }
+    .compare-copy p {
+      color: #9AA6B5;
+      font-size: 0.97rem;
+      line-height: 1.65;
+      max-width: 370px;
+      margin-bottom: 1.7rem;
+    }
+    .compare-hint {
+      font-family: var(--font-display);
+      font-size: 0.65rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--cyan);
+      margin-bottom: 1.55rem;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+    .compare-wrap {
+      position: relative;
+      aspect-ratio: 16 / 10;
+      border-radius: 4px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: #05070A;
+      user-select: none;
+      touch-action: pan-y;
+      cursor: ew-resize;
+      box-shadow:
+        0 38px 96px rgba(0, 0, 0, 0.7),
+        0 0 0 1px rgba(0, 229, 255, 0.08);
+      transition: border-color 0.35s ease, box-shadow 0.35s ease;
+    }
+    .compare-wrap:hover,
+    .compare-wrap:focus-visible {
+      border-color: rgba(0, 229, 255, 0.38);
+      box-shadow:
+        0 40px 100px rgba(0, 0, 0, 0.75),
+        0 0 42px rgba(0, 229, 255, 0.12);
+    }
+    .compare-layer {
+      position: absolute;
+      inset: 0;
+    }
+    .compare-layer img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      pointer-events: none;
+    }
+    .compare-after-img {
+      filter: contrast(1.08) brightness(1.06) saturate(1.08);
+    }
+    .compare-before {
+      clip-path: inset(0 50% 0 0);
+      will-change: clip-path;
+    }
+    .compare-before img {
+      filter: contrast(0.9) brightness(0.68) saturate(0.35);
+    }
+    .compare-damage-tint {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at 42% 52%, rgba(215, 230, 245, 0.14) 0%, rgba(12, 16, 22, 0.25) 38%, rgba(5, 7, 11, 0.44) 100%);
+      pointer-events: none;
+    }
+    .crack-overlay {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+    .compare-handle {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      width: 2px;
+      background: linear-gradient(180deg, rgba(0, 229, 255, 0.2) 0%, var(--cyan) 30%, var(--cyan) 70%, rgba(0, 229, 255, 0.2) 100%);
+      box-shadow: 0 0 18px var(--cyan-glow);
+      transform: translateX(-50%);
+      pointer-events: none;
+    }
+    .compare-knob {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      background: rgba(7, 9, 13, 0.92);
+      border: 1.5px solid var(--cyan);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--white);
+      box-shadow: 0 0 26px rgba(0, 229, 255, 0.4);
+    }
+    .compare-badge {
+      position: absolute;
+      top: 1.1rem;
+      z-index: 4;
+      font-family: var(--font-display);
+      font-size: 0.62rem;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      padding: 0.36rem 0.78rem;
+      background: rgba(7, 9, 13, 0.84);
+      border: 1px solid var(--border-strong);
+      border-radius: 2px;
+      backdrop-filter: blur(8px);
+      pointer-events: none;
+    }
+    .compare-badge-left { left: 1.1rem; color: var(--silver); }
+    .compare-badge-right { right: 1.1rem; color: var(--cyan); border-color: rgba(0, 229, 255, 0.42); }
+    @media (max-width: 960px) {
+      .compare-grid { grid-template-columns: 1fr; }
+      .compare-wrap { aspect-ratio: 4 / 3; }
+    }
+
+    /* =====================================================================
+       4-STAGE CONNECTED REPAIR PROCESS TIMELINE
+    ===================================================================== */
+    .process-section {
+      background: var(--black);
+      border-top: 1px solid var(--border);
+      padding: clamp(5rem, 9vw, 8rem) 0;
+    }
+    .process-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 1.5rem;
+      margin-bottom: clamp(3rem, 5.5vw, 4.6rem);
+    }
+    .process-head h2 {
+      font-size: clamp(2.2rem, 4.6vw, 4rem);
+    }
+    .process-head p {
+      color: #9AA6B5;
+      max-width: 390px;
+      font-size: 0.96rem;
+    }
+    .process-track {
+      position: relative;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: clamp(1.5rem, 3vw, 2.6rem);
+      padding-top: 2.2rem;
+    }
+    .process-track::before {
+      content: '';
+      position: absolute;
+      top: 7px;
+      left: 0;
+      right: 0;
+      height: 1px;
+      background: linear-gradient(90deg, rgba(0, 229, 255, 0.55) 0%, rgba(255, 255, 255, 0.14) 68%, rgba(255, 255, 255, 0.08) 100%);
+    }
+    .process-step {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 0.72rem;
+      padding: 0.4rem 0.6rem 0.6rem 0;
+      transition: transform 0.4s var(--ease-out);
+    }
+    .process-step::before {
+      content: '';
+      position: absolute;
+      top: -2.2rem;
+      left: 0;
+      width: 15px;
+      height: 15px;
+      border-radius: 50%;
+      background: var(--black);
+      border: 1.5px solid rgba(0, 229, 255, 0.65);
+      box-shadow: 0 0 0 5px rgba(7, 9, 13, 0.9), 0 0 14px rgba(0, 229, 255, 0.25);
+      transition: background 0.3s ease, transform 0.35s var(--ease-out), box-shadow 0.35s ease;
+    }
+    .process-step::after {
+      content: '';
+      position: absolute;
+      top: calc(-2.2rem + 5px);
+      left: 5px;
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--cyan);
+    }
+    .process-step:hover {
+      transform: translateY(-4px);
+    }
+    .process-step:hover::before {
+      border-color: var(--cyan);
+      box-shadow: 0 0 0 5px rgba(7, 9, 13, 0.9), 0 0 22px rgba(0, 229, 255, 0.6);
+      transform: scale(1.12);
+    }
+    .process-step:nth-child(2) { transition-delay: 0.06s; }
+    .process-step:nth-child(3) { transition-delay: 0.12s; }
+    .process-step:nth-child(4) { transition-delay: 0.18s; }
+    .process-num {
+      font-family: var(--font-display);
+      font-size: clamp(1.9rem, 3vw, 2.55rem);
+      font-weight: 700;
+      line-height: 0.95;
+      letter-spacing: -0.04em;
+      color: transparent;
+      -webkit-text-stroke: 1px rgba(0, 229, 255, 0.62);
+      margin-bottom: 0.15rem;
+    }
+    .process-title {
+      font-family: var(--font-display);
+      font-size: 1.06rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      color: var(--white);
+      line-height: 1.25;
+    }
+    .process-desc {
+      font-size: 0.9rem;
+      color: #9AA6B5;
+      line-height: 1.6;
+      max-width: 260px;
+    }
+    @media (max-width: 960px) {
+      .process-track {
+        grid-template-columns: 1fr;
+        gap: 2.1rem;
+        padding-top: 0;
+        padding-left: 2.4rem;
+      }
+      .process-track::before {
+        top: 6px;
+        bottom: 6px;
+        left: 7px;
+        right: auto;
+        width: 1px;
+        height: auto;
+        background: linear-gradient(180deg, rgba(0, 229, 255, 0.6) 0%, rgba(255, 255, 255, 0.14) 100%);
+      }
+      .process-step::before {
+        top: 0.35rem;
+        left: -2.4rem;
+      }
+      .process-step::after {
+        top: calc(0.35rem + 5px);
+        left: calc(-2.4rem + 5px);
+      }
+      .process-desc { max-width: 480px; }
+    }
+
+    /* =====================================================================
+       THE REPAIR LAB — FULL-WIDTH IMMERSIVE FEATURE
+    ===================================================================== */
+    .lab-section {
+      position: relative;
+      min-height: 82vh;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+      background: var(--black);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+    .lab-bg {
+      position: absolute;
+      inset: -8% 0;
+      width: 100%;
+      height: 116%;
+      object-fit: cover;
+      object-position: 62% 40%;
+      filter: contrast(1.07) brightness(0.84);
+      will-change: transform;
+    }
+    .lab-scrim {
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(90deg, rgba(7, 9, 13, 0.92) 0%, rgba(7, 9, 13, 0.68) 44%, rgba(7, 9, 13, 0.14) 76%, rgba(7, 9, 13, 0.24) 100%),
+        linear-gradient(180deg, rgba(7, 9, 13, 0.5) 0%, transparent 25%, transparent 78%, rgba(7, 9, 13, 0.88) 100%);
+    }
+    .lab-content {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      padding: clamp(4.5rem, 8.5vw, 7rem) 0;
+    }
+    .lab-panel {
+      position: relative;
+      max-width: 600px;
+      background: rgba(12, 16, 23, 0.72);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-top: 2px solid var(--cyan);
+      border-radius: 3px;
+      padding: clamp(2.1rem, 4.2vw, 3.25rem);
+      box-shadow: 0 34px 90px rgba(0, 0, 0, 0.6);
+    }
+    .lab-panel .eyebrow { margin-bottom: 1rem; }
+    .lab-panel h2 { font-size: clamp(2.2rem, 4.4vw, 3.65rem); line-height: 0.96; margin-bottom: 1.15rem; }
+    .lab-panel p {
+      color: var(--silver);
+      opacity: 0.88;
+      font-size: 0.98rem;
+      line-height: 1.65;
+      margin-bottom: 2rem;
+    }
+    .lab-highlights {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.2rem;
+      padding-top: 1.6rem;
+      border-top: 1px solid var(--border);
+    }
+    .lab-highlight-num {
+      font-family: var(--font-display);
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      color: var(--cyan);
+      margin-bottom: 0.4rem;
+    }
+    .lab-highlight-label {
+      font-family: var(--font-display);
+      font-size: 0.76rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--white);
+      line-height: 1.35;
+    }
+    @media (max-width: 720px) {
+      .lab-highlights { grid-template-columns: 1fr; gap: 0.9rem; }
+      .lab-scrim { background: linear-gradient(180deg, rgba(7, 9, 13, 0.4) 0%, rgba(7, 9, 13, 0.88) 54%, rgba(7, 9, 13, 0.96) 100%); }
+    }
+
+    /* =====================================================================
+       WHY CHOOSE US — COMPACT ARCHITECTURAL OPEN LIST (NO GENERIC CARDS)
+    ===================================================================== */
+    .trust-section {
+      background: var(--black);
+      padding: clamp(4.5rem, 8.5vw, 7.2rem) 0;
+    }
+    .trust-section .section-head {
+      margin-bottom: 0;
+      padding-bottom: clamp(2rem, 3.6vw, 2.8rem);
+      border-bottom: none;
+    }
+    .trust-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0 clamp(2.5rem, 5vw, 5.5rem);
+      border-top: 1px solid var(--border);
+    }
+    .trust-item {
+      padding: clamp(1.65rem, 2.8vw, 2.25rem) 0;
+      border-bottom: 1px solid var(--border);
+      position: relative;
+      display: grid;
+      grid-template-columns: 52px 1fr;
+      gap: 1.1rem;
+      align-items: start;
+      transition: padding-left 0.35s var(--ease-out);
+    }
+    .trust-item::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      background: var(--cyan);
+      box-shadow: 0 0 10px var(--cyan-glow);
+      transform: scaleY(0);
+      transform-origin: top center;
+      transition: transform 0.38s var(--ease-out);
+    }
+    .trust-item:hover {
+      padding-left: 1rem;
+    }
+    .trust-item:hover::before {
+      transform: scaleY(1);
+    }
+    .trust-icon {
+      width: 40px;
+      height: 40px;
+      color: var(--cyan);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 2px;
+      border: 1px solid rgba(0, 229, 255, 0.25);
+      background: rgba(0, 229, 255, 0.04);
+    }
+    .trust-content {
+      display: flex;
+      flex-direction: column;
+      gap: 0.42rem;
+    }
+    .trust-index {
+      font-family: var(--font-display);
+      font-size: 0.62rem;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      color: var(--cyan);
+    }
+    .trust-title {
+      font-family: var(--font-display);
+      font-size: 1.12rem;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      color: var(--white);
+      line-height: 1.25;
+    }
+    .trust-desc { font-size: 0.94rem; line-height: 1.58; color: #9AA6B5; max-width: 420px; }
+    @media (max-width: 820px) {
+      .trust-grid { grid-template-columns: 1fr; }
+    }
+
+    /* =====================================================================
+       MOBILE ACCESSORIES — COHESIVE DARK STUDIO GALLERY
+    ===================================================================== */
+    .accessories-section {
+      background: linear-gradient(180deg, #07090D 0%, #0E131B 100%);
+      padding: clamp(5rem, 9.5vw, 8rem) 0;
+      border-top: 1px solid var(--border);
+      overflow: hidden;
+    }
+    .acc-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 2rem;
+      margin-bottom: 2.8rem;
+    }
+    .acc-header h2 {
+      font-size: clamp(2.5rem, 5.8vw, 5.1rem);
+    }
+    .acc-controls { display: flex; align-items: center; gap: 0.75rem; }
+    .acc-arrow {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      border: 1px solid var(--border-strong);
+      background: rgba(16, 20, 28, 0.72);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--white);
+      transition: border-color 0.3s ease, color 0.3s ease, background 0.3s ease, transform 0.3s var(--ease-out);
+    }
+    .acc-arrow:hover:not(:disabled) {
+      border-color: var(--cyan);
+      color: var(--cyan);
+      background: rgba(0, 229, 255, 0.08);
+      transform: scale(1.05);
+    }
+    .acc-arrow:disabled {
+      opacity: 0.35;
+      cursor: default;
+    }
+    .acc-scroller {
+      display: flex;
+      gap: 1.5rem;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scrollbar-width: none;
+      padding: 0.5rem clamp(1rem, 4vw, 3.5rem) 1.5rem;
+      padding-left: max(1rem, calc((100vw - 1380px) / 2 + 2rem));
+      cursor: grab;
+      -webkit-overflow-scrolling: touch;
+    }
+    .acc-scroller:active { cursor: grabbing; }
+    .acc-scroller::-webkit-scrollbar { display: none; }
+
+    .acc-card {
+      flex: 0 0 clamp(268px, 24.5vw, 338px);
+      scroll-snap-align: start;
+      display: flex;
+      flex-direction: column;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      overflow: hidden;
+      transition: border-color 0.4s ease, transform 0.45s var(--ease-out), box-shadow 0.45s var(--ease-out);
+    }
+    .acc-card:hover {
+      border-color: rgba(0, 229, 255, 0.38);
+      transform: translateY(-6px);
+      box-shadow: 0 22px 48px rgba(0, 0, 0, 0.45);
+    }
+    .acc-media {
+      position: relative;
+      aspect-ratio: 4 / 5;
+      background: radial-gradient(ellipse 80% 70% at 50% 42%, #151D2B 0%, #07090D 100%);
+      overflow: hidden;
+      border-bottom: 1px solid var(--border);
+    }
+    .acc-media::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: linear-gradient(180deg, transparent 68%, rgba(7, 9, 13, 0.48) 100%);
+    }
+    .acc-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: contrast(1.05) brightness(0.98);
+      transition: transform 0.75s var(--ease-out), filter 0.45s ease;
+    }
+    .acc-card:hover .acc-media img {
+      transform: scale(1.05);
+      filter: contrast(1.08) brightness(1.04);
+    }
+    .acc-body {
+      padding: 1.4rem 1.45rem 1.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+      flex: 1;
+    }
+    .acc-name {
+      font-family: var(--font-display);
+      font-size: 1.08rem;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+      text-transform: uppercase;
+      color: var(--white);
+    }
+    .acc-desc { font-size: 0.88rem; line-height: 1.56; color: #9AA6B5; margin-bottom: 0.9rem; flex: 1; }
+    .acc-progress-track {
+      width: min(1380px, calc(100% - clamp(2rem, 6vw, 5.5rem)));
+      margin: 1.4rem auto 0;
+      height: 1px;
+      background: rgba(255, 255, 255, 0.10);
+      position: relative;
+    }
+    .acc-progress-fill {
+      position: absolute;
+      left: 0;
+      top: 0;
+      height: 1px;
+      width: 22%;
+      background: var(--cyan);
+      box-shadow: 0 0 10px var(--cyan-glow);
+    }
+
+    /* =====================================================================
+       VISIT OUR STORE
+    ===================================================================== */
+    .store-section {
+      position: relative;
+      padding: clamp(5rem, 10vw, 8.8rem) 0;
+      background:
+        radial-gradient(ellipse 60% 70% at 15% 40%, rgba(0, 229, 255, 0.06) 0%, transparent 60%),
+        linear-gradient(135deg, #0D1119 0%, #07090D 62%, #0E141E 100%);
+      border-top: 1px solid var(--border);
+    }
+    .store-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.18fr);
+      gap: clamp(2.5rem, 6vw, 5.2rem);
+      align-items: center;
+    }
+    .store-left .eyebrow { margin-bottom: 1rem; }
+    .store-left h2 { font-size: clamp(2.3rem, 4.9vw, 4.2rem); margin-bottom: 1rem; }
+    .store-brand {
+      font-family: var(--font-display);
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: var(--cyan);
+      margin-bottom: 0.85rem;
+    }
+    .store-desc {
+      color: var(--silver);
+      opacity: 0.82;
+      font-size: 1rem;
+      line-height: 1.65;
+      max-width: 470px;
+      margin-bottom: 2.15rem;
+    }
+    .store-details {
+      display: grid;
+      gap: 1.25rem;
+      border-top: 1px solid var(--border);
+      padding-top: 1.75rem;
+      margin-bottom: 2.25rem;
+    }
+    .store-detail-row {
+      display: grid;
+      grid-template-columns: 150px 1fr;
+      gap: 1rem;
+      align-items: baseline;
+    }
+    .store-label {
+      font-family: var(--font-display);
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .store-value { font-size: 0.96rem; color: var(--silver); }
+    .store-placeholder {
+      display: inline-block;
+      color: var(--silver);
+      border-bottom: 1px dashed rgba(0, 229, 255, 0.45);
+      padding-bottom: 2px;
+    }
+    .store-ctas { display: flex; flex-wrap: wrap; gap: 0.9rem; }
+    .store-visual {
+      position: relative;
+      border-radius: 3px;
+      overflow: hidden;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      aspect-ratio: 16 / 10;
+      box-shadow: 0 36px 90px rgba(0, 0, 0, 0.55);
+    }
+    .store-visual img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 1s var(--ease-out);
+    }
+    .store-visual:hover img { transform: scale(1.04); }
+    .store-visual::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: linear-gradient(180deg, transparent 58%, rgba(7, 9, 13, 0.72) 100%);
+    }
+    .store-caption {
+      position: absolute;
+      bottom: 1.25rem;
+      left: 1.35rem;
+      z-index: 2;
+      font-family: var(--font-display);
+      font-size: 0.65rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--silver);
+    }
+    @media (max-width: 960px) {
+      .store-grid { grid-template-columns: 1fr; }
+      .store-detail-row { grid-template-columns: 1fr; gap: 0.35rem; }
+    }
+
+    /* =====================================================================
+       FINAL CTA
+    ===================================================================== */
+    .final-cta {
+      position: relative;
+      min-height: 78vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      overflow: hidden;
+      background: radial-gradient(ellipse 68% 68% at 50% 48%, #131B29 0%, #090C12 52%, #07090D 100%);
+      border-top: 1px solid var(--border);
+      padding: clamp(5rem, 10vw, 8rem) 0;
+    }
+    .final-cta-bg {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0.42;
+    }
+    .final-cta-phone {
+      width: min(820px, 92vw);
+      height: auto;
+      object-fit: contain;
+      mask-image: radial-gradient(ellipse 62% 62% at 50% 50%, #000 35%, transparent 82%);
+      -webkit-mask-image: radial-gradient(ellipse 62% 62% at 50% 50%, #000 35%, transparent 82%);
+      animation: gentleFloat 7s ease-in-out infinite;
+    }
+    @keyframes gentleFloat {
+      0%, 100% { transform: translateY(0px) scale(1); }
+      50% { transform: translateY(-14px) scale(1.02); }
+    }
+    .final-cta-inner {
+      position: relative;
+      z-index: 2;
+      max-width: 960px;
+      margin-inline: auto;
+    }
+    .final-cta-inner h2 {
+      font-size: clamp(2.55rem, 6.2vw, 5.3rem);
+      line-height: 0.94;
+      margin-bottom: 1.4rem;
+    }
+    .final-cta-inner p {
+      font-size: clamp(0.98rem, 1.25vw, 1.12rem);
+      color: var(--silver);
+      opacity: 0.84;
+      max-width: 500px;
+      margin: 0 auto 2.35rem;
+    }
+    .final-cta-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 1rem;
+    }
+
+    /* =====================================================================
+       FOOTER (Stronger, crisp metallic wordmark contrast!)
+    ===================================================================== */
+    .site-footer {
+      background: #05070A;
+      border-top: 1px solid var(--border);
+      padding: clamp(4rem, 8vw, 6rem) 0 2.25rem;
+    }
+    .footer-top {
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) repeat(3, minmax(0, 0.7fr));
+      gap: clamp(2rem, 4.5vw, 4rem);
+      margin-bottom: clamp(3rem, 5.5vw, 5rem);
+    }
+    .footer-tagline {
+      font-family: var(--font-display);
+      font-size: 1.15rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--white);
+      line-height: 1.25;
+      margin-bottom: 1rem;
+    }
+    .footer-note { font-size: 0.88rem; color: var(--muted); max-width: 300px; line-height: 1.6; }
+    .footer-col h4 {
+      font-family: var(--font-display);
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 1.15rem;
+    }
+    .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 0.7rem; }
+    .footer-col a, .footer-col button {
+      font-size: 0.92rem;
+      color: var(--silver);
+      opacity: 0.84;
+      transition: color 0.25s ease, opacity 0.25s ease;
+      text-align: left;
+    }
+    .footer-col a:hover, .footer-col button:hover { color: var(--cyan); opacity: 1; }
+    .footer-wordmark {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: clamp(1.85rem, 6.8vw, 6.6rem);
+      line-height: 0.92;
+      letter-spacing: -0.025em;
+      text-transform: uppercase;
+      color: transparent;
+      -webkit-text-stroke: 1px rgba(217, 224, 232, 0.34);
+      background: linear-gradient(180deg, rgba(245, 247, 250, 0.26) 0%, rgba(245, 247, 250, 0.06) 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      user-select: none;
+      padding: 1.75rem 0 2.4rem;
+      border-top: 1px solid var(--border);
+      text-align: center;
+      white-space: nowrap;
+      transition: -webkit-text-stroke-color 0.5s ease;
+    }
+    .footer-wordmark:hover {
+      -webkit-text-stroke-color: rgba(0, 229, 255, 0.55);
+    }
+    .footer-bottom {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--border);
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+    @media (max-width: 900px) {
+      .footer-top { grid-template-columns: repeat(2, 1fr); }
+      .footer-wordmark { white-space: normal; font-size: clamp(2rem, 10.5vw, 3.5rem); line-height: 0.94; }
+    }
+    @media (max-width: 520px) {
+      .footer-top { grid-template-columns: 1fr; }
+      .site-footer { padding-bottom: 5.5rem; }
+    }
+
+    /* =====================================================================
+       MOBILE STICKY QUICK-ACTION BAR (Call | WhatsApp | Book)
+    ===================================================================== */
+    .mobile-sticky-bar {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 750;
+      display: none;
+      grid-template-columns: 1fr 1fr 1.25fr;
+      background: rgba(7, 9, 13, 0.92);
+      border-top: 1px solid var(--border-strong);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      transform: translateY(110%);
+      transition: transform 0.35s var(--ease-out);
+      padding-bottom: env(safe-area-inset-bottom, 0);
+    }
+    .mobile-sticky-bar.is-visible {
+      transform: translateY(0);
+    }
+    .msb-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      padding: 0.92rem 0.5rem;
+      font-family: var(--font-display);
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--silver);
+      border-right: 1px solid var(--border);
+    }
+    .msb-btn-book {
+      background: var(--cyan);
+      color: var(--black);
+      border-right: none;
+    }
+    @media (max-width: 768px) {
+      .mobile-sticky-bar { display: grid; }
+    }
+
+    /* =====================================================================
+       ENHANCED BOOKING & ENQUIRY MODAL (Quick Chips + Time Slot)
+    ===================================================================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 1050;
+      background: rgba(5, 7, 10, 0.86);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.2rem;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 0.3s var(--ease-out), visibility 0.3s var(--ease-out);
+    }
+    .modal-backdrop.is-open { opacity: 1; visibility: visible; pointer-events: auto; }
+    .modal-panel {
+      width: min(580px, 100%);
+      max-height: 92vh;
+      overflow-y: auto;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 3px;
+      padding: clamp(1.65rem, 4vw, 2.6rem);
+      position: relative;
+      transform: translateY(16px) scale(0.98);
+      transition: transform 0.35s var(--ease-out);
+      box-shadow: 0 36px 90px rgba(0, 0, 0, 0.72);
+    }
+    .modal-backdrop.is-open .modal-panel { transform: translateY(0) scale(1); }
+    .modal-close {
+      position: absolute;
+      top: 1.1rem;
+      right: 1.1rem;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--silver);
+      transition: border-color 0.25s ease, color 0.25s ease;
+    }
+    .modal-close:hover { border-color: var(--cyan); color: var(--cyan); }
+    .modal-title {
+      font-family: var(--font-display);
+      font-size: 1.6rem;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      text-transform: uppercase;
+      margin: 0.7rem 0 0.4rem;
+    }
+    .modal-sub { font-size: 0.89rem; color: var(--muted); margin-bottom: 1.3rem; }
+    .quick-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin-bottom: 1.25rem;
+    }
+    .chip-btn {
+      font-family: var(--font-display);
+      font-size: 0.63rem;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 0.42rem 0.72rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      color: var(--silver);
+      background: rgba(7, 9, 13, 0.65);
+      transition: border-color 0.2s ease, background 0.2s ease, color 0.2s ease;
+    }
+    .chip-btn:hover,
+    .chip-btn.is-selected {
+      border-color: var(--cyan);
+      background: rgba(0, 229, 255, 0.12);
+      color: var(--cyan);
+    }
+    .form-grid { display: grid; gap: 1rem; }
+    .form-row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 0.95rem; }
+    .field label {
+      display: block;
+      font-family: var(--font-display);
+      font-size: 0.64rem;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--silver);
+      margin-bottom: 0.4rem;
+    }
+    .field input, .field select, .field textarea {
+      width: 100%;
+      background: var(--black);
+      border: 1px solid var(--border);
+      border-radius: 2px;
+      padding: 0.78rem 0.9rem;
+      font-size: 0.91rem;
+      color: var(--white);
+      transition: border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+    .field textarea { resize: vertical; min-height: 76px; }
+    .field input:focus, .field select:focus, .field textarea:focus {
+      outline: none;
+      border-color: var(--cyan);
+      box-shadow: 0 0 0 1px rgba(0, 229, 255, 0.28);
+    }
+    .modal-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.3rem; }
+    .modal-feedback {
+      margin-top: 1rem;
+      padding: 0.9rem 1rem;
+      border-radius: 2px;
+      border: 1px solid rgba(0, 229, 255, 0.35);
+      background: rgba(0, 229, 255, 0.08);
+      font-size: 0.86rem;
+      color: var(--silver);
+      display: none;
+    }
+    .modal-feedback.is-visible { display: block; }
+    @media (max-width: 520px) { .form-row-2 { grid-template-columns: 1fr; } }
+
+    /* Toast notification */
+    .toast {
+      position: fixed;
+      bottom: 4.5rem;
+      left: 50%;
+      transform: translate(-50%, 24px);
+      z-index: 1150;
+      background: rgba(16, 20, 28, 0.96);
+      border: 1px solid rgba(0, 229, 255, 0.42);
+      border-radius: 2px;
+      padding: 0.82rem 1.35rem;
+      font-family: var(--font-display);
+      font-size: 0.7rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--white);
+      backdrop-filter: blur(12px);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease, transform 0.3s var(--ease-out);
+      max-width: calc(100vw - 2rem);
+      text-align: center;
+    }
+    .toast.is-open { opacity: 1; transform: translate(-50%, 0); }
+
+    /* Scroll reveal utility */
+    [data-reveal] {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.75s var(--ease-out), transform 0.75s var(--ease-out);
+    }
+    [data-reveal].is-revealed { opacity: 1; transform: translateY(0); }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      [data-reveal] { opacity: 1 !important; transform: none !important; }
+      .film-track { height: 100vh; }
+      .cinema-beat, .rebirth-overlay, .film-telemetry, .diagnostic-hud, .callouts-layer { display: none !important; }
+      #frameHero { opacity: 1 !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="film-grain" aria-hidden="true"></div>
+  <div class="scroll-progress" aria-hidden="true">
+    <div class="scroll-progress-bar" id="scrollProgressBar"></div>
+  </div>
+
+  <!-- Fast Minimal Preloader -->
+  <div class="preloader" id="preloader" aria-label="Loading experience">
+    <div class="preloader-mark">
+      <svg width="26" height="26" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+        <rect x="3" y="3" width="26" height="26" rx="5" stroke="#D9E0E8" stroke-width="1.25" stroke-opacity="0.45"/>
+        <rect x="9.5" y="9.5" width="13" height="13" rx="2.5" stroke="#00E5FF" stroke-width="1.5"/>
+        <circle cx="16" cy="16" r="2.2" fill="#F5F7FA"/>
+        <path d="M16 3v3.5M16 25.5V29M3 16h3.5M25.5 16H29" stroke="#00E5FF" stroke-width="1.2" stroke-opacity="0.75"/>
+      </svg>
+      <span>COREFIX STUDIO</span>
+    </div>
+    <div class="preloader-track"><div class="preloader-fill" id="preloaderFill"></div></div>
+  </div>
+
+  <!-- Custom cursor -->
+  <div class="cursor-dot" id="cursorDot" aria-hidden="true"></div>
+  <div class="cursor-ring" id="cursorRing" aria-hidden="true"></div>
+
+  <!-- Navigation -->
+  <header class="site-header" id="siteHeader">
+    <div class="container nav-inner">
+      <a href="#home" class="brand-logo" aria-label="CoreFix Studio Home">
+        <svg viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <rect x="3" y="3" width="26" height="26" rx="5" stroke="#D9E0E8" stroke-width="1.25" stroke-opacity="0.5"/>
+          <rect x="9.5" y="9.5" width="13" height="13" rx="2.5" stroke="#00E5FF" stroke-width="1.5"/>
+          <circle cx="16" cy="16" r="2.2" fill="#F5F7FA"/>
+          <path d="M16 3v3.5M16 25.5V29M3 16h3.5M25.5 16H29" stroke="#00E5FF" stroke-width="1.2" stroke-opacity="0.75"/>
+        </svg>
+        <span>COREFIX STUDIO</span>
+      </a>
+
+      <nav aria-label="Primary navigation">
+        <ul class="nav-links">
+          <li><a href="#home" data-nav="home">Home</a></li>
+          <li><a href="#services" data-nav="services">Services</a></li>
+          <li><a href="#film-start" data-nav="repairs">Repairs</a></li>
+          <li><a href="#accessories" data-nav="accessories">Accessories</a></li>
+          <li><a href="#about" data-nav="about">About</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="btn btn-primary btn-sm btn-desktop-book magnetic" data-open-modal="Repair Booking" type="button">
+          Book a Repair
+        </button>
+        <button class="menu-toggle" id="menuToggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobileDrawer">
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Navigation Drawer -->
+  <div class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
+    <ul class="mobile-nav-list">
+      <li><a href="#home" data-mobile-link>Home</a></li>
+      <li><a href="#services" data-mobile-link>Services</a></li>
+      <li><a href="#film-start" data-mobile-link>Repairs</a></li>
+      <li><a href="#accessories" data-mobile-link>Accessories</a></li>
+      <li><a href="#about" data-mobile-link>About</a></li>
+      <li><a href="#visit" data-mobile-link>Visit Store</a></li>
+    </ul>
+    <button class="btn btn-primary" data-open-modal="Repair Booking" type="button">Book a Repair</button>
+  </div>
+
+  <main>
+    <!-- =================================================================
+         HERO + PHOTOREALISTIC 5-SCENE CINEMA SCROLL FILM (460vh)
+    ================================================================== -->
+    <section id="home" class="film-track" aria-label="Cinematic Smartphone Repair Film">
+      <div id="film-start" style="position:absolute; top:12%; left:0; width:1px; height:1px;"></div>
+      <div class="film-sticky" id="filmSticky">
+        <!-- Seamless Multi-Layer Photographic Stage -->
+        <div class="cinema-stage" id="cinemaStage">
+          <!-- Hero & Scene 02: Photorealistic Exploded Flagship Smartphone -->
+          <div class="cinema-frame" id="frameHero">
+            <img id="imgHero" src="./assets/hero-exploded.jpg" alt="Exploded flagship smartphone showing precision internal components" />
+          </div>
+
+          <!-- Scene 01: Display Glass Close Approach -->
+          <div class="cinema-frame" id="frameDevice">
+            <img id="imgDevice" src="./assets/service-display.jpg" alt="Precision OLED smartphone display glass edge reflection" />
+          </div>
+
+          <!-- Scene 03: Logic Board & SoC Processor Macro -->
+          <div class="cinema-frame" id="frameDiagnosis">
+            <img id="imgDiagnosis" src="./assets/service-motherboard.jpg" alt="Smartphone logic board and processor die under precision tweezers" />
+          </div>
+
+          <!-- Scene 04: Microscope Repair Workstation -->
+          <div class="cinema-frame" id="frameRepair">
+            <img id="imgRepair" src="./assets/repair-film.jpg" alt="Technician working on opened smartphone under a digital microscope" />
+          </div>
+
+          <!-- Scene 05: Illuminated Restored Device -->
+          <div class="cinema-frame" id="frameRebirth">
+            <img id="imgRebirth" src="./assets/service-software.jpg" alt="Restored flagship smartphone illuminated on brushed dark pedestal" />
+          </div>
+        </div>
+
+        <div class="stage-vignette" aria-hidden="true"></div>
+
+        <!-- Optical Diagnostic Scanline Overlay (Scene 03–04) -->
+        <div class="diagnostic-hud" id="diagnosticHud" aria-hidden="true">
+          <div class="hud-bracket hud-tl"></div>
+          <div class="hud-bracket hud-tr"></div>
+          <div class="hud-bracket hud-bl"></div>
+          <div class="hud-bracket hud-br"></div>
+          <div class="diag-scan-glow" id="diagScanGlow"></div>
+          <div class="diag-scan-bar" id="diagScanBar"></div>
+        </div>
+
+        <!-- Calibrated Desktop Callout Pins (mapped directly to hero-exploded.jpg) -->
+        <div class="callouts-layer" id="calloutsLayer" aria-hidden="true">
+          <div class="callout-pin align-left" style="left:19%; top:46%;">
+            <span class="callout-dot"></span><span class="callout-line"></span><span class="callout-label">Display Glass</span>
+          </div>
+          <div class="callout-pin align-left" style="left:28%; top:31%;">
+            <span class="callout-dot"></span><span class="callout-line"></span><span class="callout-label">OLED Panel</span>
+          </div>
+          <div class="callout-pin" style="left:36%; top:24%;">
+            <span class="callout-dot"></span><span class="callout-line"></span><span class="callout-label">Camera Modules</span>
+          </div>
+          <div class="callout-pin align-left" style="left:45%; top:64%;">
+            <span class="callout-dot"></span><span class="callout-line"></span><span class="callout-label">Logic Board &amp; SoC</span>
+          </div>
+          <div class="callout-pin" style="left:57%; top:73%;">
+            <span class="callout-dot"></span><span class="callout-line"></span><span class="callout-label">Battery Cell</span>
+          </div>
+          <div class="callout-pin" style="left:65%; top:27%;">
+            <span class="callout-dot"></span><span class="callout-line"></span><span class="callout-label">Titanium Frame</span>
+          </div>
+          <div class="callout-pin" style="left:75%; top:56%;">
+            <span class="callout-dot"></span><span class="callout-line"></span><span class="callout-label">Speaker &amp; USB-C</span>
+          </div>
+          <div class="callout-pin" style="left:82%; top:22%;">
+            <span class="callout-dot"></span><span class="callout-line"></span><span class="callout-label">Rear Glass Panel</span>
+          </div>
+        </div>
+
+        <!-- Five Cinematic Scroll Text Beats -->
+        <div class="beats-layer" aria-hidden="true">
+          <div class="cinema-beat" id="beat1">
+            <h2>Your Phone.<br />Deserves Better.</h2>
+            <p class="beat-sub">Scene 01 — The Device</p>
+          </div>
+          <div class="cinema-beat" id="beat2">
+            <h2>Diagnose.<br />Repair.<br />Restore.</h2>
+            <p class="beat-sub">Scene 02 — The Teardown</p>
+          </div>
+          <div class="cinema-beat beat-left" id="beat3">
+            <h2>Precision Is<br />Our Promise.</h2>
+            <p class="beat-sub">Scene 03 — The Diagnosis</p>
+          </div>
+          <div class="cinema-beat beat-bottom" id="beat4">
+            <h2>Every Component.<br />Every Detail.</h2>
+            <p class="beat-sub">Scene 04 — The Repair</p>
+          </div>
+          <div class="cinema-beat" id="beat5">
+            <h2>Back To Life.<br />Back To You.</h2>
+            <p class="beat-sub">Scene 05 — The Rebirth</p>
+          </div>
+        </div>
+
+        <!-- Final Scene 05 Rebirth Statement -->
+        <div class="rebirth-overlay" id="rebirthOverlay" aria-hidden="true">
+          <span class="eyebrow">Restoration Complete</span>
+          <h3>Repaired With Precision.<br />Ready For What’s Next.</h3>
+        </div>
+
+        <!-- Hero Opening Content -->
+        <div class="hero-overlay" id="heroOverlay">
+          <div class="hero-scrim" aria-hidden="true"></div>
+          <div class="container">
+            <div class="hero-content">
+              <div class="hero-availability">
+                <span class="pulse-dot" aria-hidden="true"></span>
+                <span>Expert Technicians Available</span>
+              </div>
+              <span class="hero-eyebrow">Advanced Smartphone Repair Studio</span>
+              <h1 class="display-xl hero-heading">Your Device.<br />Our Expertise.</h1>
+              <p class="hero-copy">
+                From cracked displays to complex motherboard repairs, we bring your devices back to life with precision, care and expertise.
+              </p>
+              <div class="hero-ctas">
+                <button class="btn btn-primary magnetic" data-open-modal="Repair Booking" type="button">Book a Repair</button>
+                <a class="btn btn-secondary magnetic" href="#services">Explore Our Services</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Clean Corner Bar: Scroll Cue + Skip Film -->
+        <div class="hero-footer-bar" id="heroFooterBar">
+          <div class="scroll-cue" aria-hidden="true">
+            <div class="scroll-cue-line"></div>
+            <span>Scroll To Begin Teardown</span>
+          </div>
+          <a href="#services" class="skip-film-btn">Skip Film ↓</a>
+        </div>
+
+        <!-- Persistent Film Telemetry Strip -->
+        <div class="film-telemetry" id="filmTelemetry" aria-hidden="true">
+          <div class="telemetry-scene">
+            <span class="telemetry-num" id="telemetryNum">01</span>
+            <span id="telemetryTitle">The Device</span>
+          </div>
+          <div class="scene-dots">
+            <span class="scene-dot is-active" data-dot="0"></span>
+            <span class="scene-dot" data-dot="1"></span>
+            <span class="scene-dot" data-dot="2"></span>
+            <span class="scene-dot" data-dot="3"></span>
+            <span class="scene-dot" data-dot="4"></span>
+          </div>
+          <a href="#services" class="skip-film-btn">Skip Film ↓</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         SUPPORTED BRANDS STRIP
+    ================================================================== -->
+    <div class="brands-strip" aria-label="Smartphone brands we service">
+      <div class="container brands-inner">
+        <span class="brands-label">Devices We Service</span>
+        <ul class="brands-list">
+          <li>Apple</li>
+          <li>Samsung</li>
+          <li>OnePlus</li>
+          <li>Google Pixel</li>
+          <li>Xiaomi</li>
+          <li>Vivo</li>
+          <li>Oppo</li>
+          <li>Realme</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- =================================================================
+         SERVICES SECTION (No repetitive eyebrow — bare monumental type!)
+    ================================================================== -->
+    <section id="services" class="services-section">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <div class="section-head-left">
+            <h2 class="display-lg">We Fix What<br />Matters.</h2>
+          </div>
+          <p>Professional smartphone repair solutions, delivered with precision diagnostics and careful attention to every internal component.</p>
+        </div>
+
+        <div class="services-editorial">
+          <!-- 01 Display Replacement -->
+          <article class="service-row is-wide is-rhythm-a" data-svc="display" data-reveal>
+            <div class="service-media">
+              <span class="service-meta-tag">OLED &amp; Glass</span>
+              <img src="./assets/service-display.jpg" alt="Precision OLED smartphone display glass assembly in dark studio light" loading="lazy" data-fallback-label="DISPLAY ASSEMBLY" />
+            </div>
+            <div class="service-info">
+              <span class="service-num">01</span>
+              <h3 class="service-title">Display Replacement</h3>
+              <div class="service-rule"></div>
+              <p class="service-desc">Cracked screens, damaged glass and display issues.</p>
+              <ul class="service-checks">
+                <li>Touch responsiveness &amp; multi-touch inspection</li>
+                <li>Color uniformity, brightness &amp; pixel verification</li>
+              </ul>
+              <button class="btn btn-ghost service-action" data-open-modal="Display Replacement" type="button">Request Service →</button>
+            </div>
+          </article>
+
+          <!-- 02 Battery Replacement -->
+          <article class="service-row is-reverse is-rhythm-b" data-svc="battery" data-reveal>
+            <div class="service-media">
+              <span class="service-meta-tag">Power Cell</span>
+              <img src="./assets/service-battery.jpg" alt="Internal L-shaped smartphone battery cell with copper flex connector" loading="lazy" data-fallback-label="BATTERY CELL" />
+            </div>
+            <div class="service-info">
+              <span class="service-num">02</span>
+              <h3 class="service-title">Battery Replacement</h3>
+              <div class="service-rule"></div>
+              <p class="service-desc">Battery health, fast draining and charging-related issues.</p>
+              <ul class="service-checks">
+                <li>Power draw &amp; discharge behavior diagnostics</li>
+                <li>Connector seating &amp; safe thermal inspection</li>
+              </ul>
+              <button class="btn btn-ghost service-action" data-open-modal="Battery Replacement" type="button">Request Service →</button>
+            </div>
+          </article>
+
+          <!-- 03 Charging Repair -->
+          <article class="service-row is-rhythm-c" data-svc="charging" data-reveal>
+            <div class="service-media">
+              <span class="service-meta-tag">Port &amp; Power</span>
+              <img src="./assets/service-charging.jpg" alt="Machined titanium USB-C charging port module and gold flex connector" loading="lazy" data-fallback-label="CHARGING MODULE" />
+            </div>
+            <div class="service-info">
+              <span class="service-num">03</span>
+              <h3 class="service-title">Charging Repair</h3>
+              <div class="service-rule"></div>
+              <p class="service-desc">Charging ports, connector issues and power problems.</p>
+              <ul class="service-checks">
+                <li>Port pin alignment &amp; debris inspection</li>
+                <li>Charging stability &amp; power-delivery verification</li>
+              </ul>
+              <button class="btn btn-ghost service-action" data-open-modal="Charging Repair" type="button">Request Service →</button>
+            </div>
+          </article>
+
+          <!-- 04 Camera Repair -->
+          <article class="service-row is-narrow-left is-rhythm-d" data-svc="camera" data-reveal>
+            <div class="service-media">
+              <span class="service-meta-tag">Optical Systems</span>
+              <img src="./assets/service-camera.jpg" alt="Triple flagship sapphire smartphone camera module with dark titanium rings" loading="lazy" data-fallback-label="CAMERA MODULE" />
+            </div>
+            <div class="service-info">
+              <span class="service-num">04</span>
+              <h3 class="service-title">Camera Repair</h3>
+              <div class="service-rule"></div>
+              <p class="service-desc">Camera glass, focusing issues and camera module problems.</p>
+              <ul class="service-checks">
+                <li>Autofocus, lens clarity &amp; dust-free housing check</li>
+                <li>Wide, ultrawide &amp; front camera function testing</li>
+              </ul>
+              <button class="btn btn-ghost service-action" data-open-modal="Camera Repair" type="button">Request Service →</button>
+            </div>
+          </article>
+
+          <!-- 05 Motherboard Repair -->
+          <article class="service-row is-wide is-rhythm-e" data-svc="motherboard" data-reveal>
+            <div class="service-media">
+              <span class="service-meta-tag">Micro-Soldering</span>
+              <img src="./assets/service-motherboard.jpg" alt="Smartphone logic board motherboard and processor die under precision tweezers" loading="lazy" data-fallback-label="LOGIC BOARD" />
+            </div>
+            <div class="service-info">
+              <span class="service-num">05</span>
+              <h3 class="service-title">Motherboard Repair</h3>
+              <div class="service-rule"></div>
+              <p class="service-desc">Advanced diagnostics and complex board-level repairs.</p>
+              <ul class="service-checks">
+                <li>Short-circuit tracing &amp; microscopic inspection</li>
+                <li>Careful power rail &amp; IC-level troubleshooting</li>
+              </ul>
+              <button class="btn btn-ghost service-action" data-open-modal="Motherboard Repair" type="button">Request Service →</button>
+            </div>
+          </article>
+
+          <!-- 06 Software Solutions -->
+          <article class="service-row is-reverse is-rhythm-f" data-svc="software" data-reveal>
+            <div class="service-media">
+              <span class="service-meta-tag">System Diagnostics</span>
+              <img src="./assets/service-software.jpg" alt="Smartphone displaying minimal cyan calibration rings on titanium pedestal" loading="lazy" data-fallback-label="SOFTWARE DIAGNOSTICS" />
+            </div>
+            <div class="service-info">
+              <span class="service-num">06</span>
+              <h3 class="service-title">Software Solutions</h3>
+              <div class="service-rule"></div>
+              <p class="service-desc">Software troubleshooting, system issues and device optimisation.</p>
+              <ul class="service-checks">
+                <li>OS stability, boot loops &amp; update recovery</li>
+                <li>Storage, responsiveness &amp; system optimisation</li>
+              </ul>
+              <button class="btn btn-ghost service-action" data-open-modal="Software Solutions" type="button">Request Service →</button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         INTERACTIVE BEFORE / AFTER DISPLAY RESTORATION SLIDER
+    ================================================================== -->
+    <section class="compare-section" aria-label="Before and after display restoration comparison">
+      <div class="container">
+        <div class="compare-grid" data-reveal>
+          <div class="compare-copy">
+            <h2 class="display-lg">From Damaged<br />To Restored.</h2>
+            <p>Drag across the glass to compare a fractured display surface against a precision-restored OLED assembly.</p>
+            <div class="compare-hint">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/></svg>
+              <span>Drag Slider Left Or Right</span>
+            </div>
+            <button class="btn btn-secondary" data-open-modal="Display Replacement" type="button">Book Display Check</button>
+          </div>
+
+          <div class="compare-wrap" id="compareWrap" role="slider" tabindex="0" aria-label="Compare damaged and restored display" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">
+            <!-- AFTER: Flawless restored OLED -->
+            <div class="compare-layer">
+              <img class="compare-after-img" src="./assets/service-display.jpg" alt="Restored flawless smartphone OLED display" loading="lazy" />
+            </div>
+            <!-- BEFORE: Realistic cracked & dimmed glass simulation overlay -->
+            <div class="compare-layer compare-before" id="compareBefore">
+              <img src="./assets/service-display.jpg" alt="Simulated cracked smartphone display glass before repair" loading="lazy" />
+              <div class="compare-damage-tint" aria-hidden="true"></div>
+              <svg class="crack-overlay" viewBox="0 0 800 500" preserveAspectRatio="none" aria-hidden="true">
+                <g stroke="rgba(232,244,255,0.78)" stroke-width="1.35" fill="none" stroke-linecap="round">
+                  <!-- Primary radial fracture arms -->
+                  <path d="M335 256 L220 158 L142 96 L96 52"/>
+                  <path d="M335 256 L195 232 L92 248 L22 268"/>
+                  <path d="M335 256 L252 344 L182 426 L128 492"/>
+                  <path d="M335 256 L362 142 L386 64 L402 12"/>
+                  <path d="M335 256 L472 174 L588 94 L678 44"/>
+                  <path d="M335 256 L512 242 L652 212 L788 188"/>
+                  <path d="M335 256 L458 346 L556 438 L632 498"/>
+                  <path d="M335 256 L326 378 L314 486"/>
+                  <!-- Secondary stress splits -->
+                  <path d="M220 158 L178 198 L140 238 M220 158 L266 112 L288 46" stroke-opacity="0.62" stroke-width="0.95"/>
+                  <path d="M472 174 L438 118 L430 62 M472 174 L536 186 L618 172" stroke-opacity="0.58" stroke-width="0.95"/>
+                  <path d="M252 344 L298 378 L324 412 M252 344 L196 330 L118 358" stroke-opacity="0.55" stroke-width="0.9"/>
+                  <path d="M458 346 L404 374 L352 406 M458 346 L526 332 L612 348" stroke-opacity="0.52" stroke-width="0.9"/>
+                  <!-- Concentric shatter rings around impact point -->
+                  <path d="M308 238 L334 222 L364 234 L374 264 L352 288 L316 280 Z" stroke-opacity="0.72" stroke-width="1.05"/>
+                  <path d="M276 218 L326 188 L384 202 L404 256 L372 316 L302 308 L268 268 Z" stroke-opacity="0.46" stroke-width="0.85"/>
+                  <path d="M242 192 L318 156 L418 176 L446 254 L404 342 L288 336 L228 274 Z" stroke-opacity="0.28" stroke-width="0.75"/>
+                </g>
+                <!-- Subtle glass hairline glints -->
+                <g stroke="rgba(160,235,255,0.45)" stroke-width="0.7" fill="none">
+                  <path d="M335 256 L282 214 M335 256 L396 206 M335 256 L388 302 M335 256 L278 298"/>
+                </g>
+                <!-- Impact crush point -->
+                <circle cx="335" cy="256" r="22" fill="rgba(235,245,255,0.16)"/>
+                <circle cx="335" cy="256" r="10" fill="rgba(245,252,255,0.34)"/>
+                <circle cx="335" cy="256" r="4" fill="rgba(255,255,255,0.82)"/>
+              </svg>
+            </div>
+            <span class="compare-badge compare-badge-left">Damaged</span>
+            <span class="compare-badge compare-badge-right">Restored</span>
+            <div class="compare-handle" id="compareHandle">
+              <div class="compare-knob" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 18l-6-6 6-6M15 6l6 6-6 6"/></svg>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         5-STEP REPAIR JOURNEY
+    ================================================================== -->
+    <section class="process-section" aria-label="Our repair process">
+      <div class="container">
+        <div class="process-head" data-reveal>
+          <h2 class="display-lg">How It Works.</h2>
+          <p>A clear, structured repair journey so you always know what happens next with your device.</p>
+        </div>
+
+        <div class="process-track">
+          <div class="process-step" data-reveal>
+            <span class="process-num">01</span>
+            <h3 class="process-title">Device Inspection</h3>
+            <p class="process-desc">Share the issue with our team and log your device carefully at the studio desk.</p>
+          </div>
+          <div class="process-step" data-reveal>
+            <span class="process-num">02</span>
+            <h3 class="process-title">Advanced Diagnostics</h3>
+            <p class="process-desc">We inspect the hardware and software to identify the exact root cause before starting.</p>
+          </div>
+          <div class="process-step" data-reveal>
+            <span class="process-num">03</span>
+            <h3 class="process-title">Precision Repair</h3>
+            <p class="process-desc">Careful component installation and board-level attention using proper studio tools.</p>
+          </div>
+          <div class="process-step" data-reveal>
+            <span class="process-num">04</span>
+            <h3 class="process-title">Quality Testing</h3>
+            <p class="process-desc">Thorough functional checks so you inspect your restored device with confidence.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         THE REPAIR LAB — FULL-WIDTH IMMERSIVE FEATURE
+    ================================================================== -->
+    <section id="about" class="lab-section" aria-label="Inside Our Repair Lab">
+      <img class="lab-bg" id="labParallaxBg" src="./assets/store-interior.jpg" alt="Glass-walled smartphone repair laboratory with technician and precision microscope" loading="lazy" />
+      <div class="lab-scrim" aria-hidden="true"></div>
+      <div class="container lab-content">
+        <div class="lab-panel" data-reveal>
+          <span class="eyebrow">Inside Our Repair Lab</span>
+          <h2 class="display-lg">Precision Is In<br />Every Detail.</h2>
+          <p>
+            Every device receives careful attention, proper diagnostics and a repair approach focused on precision and reliability.
+          </p>
+          <div class="lab-highlights">
+            <div>
+              <div class="lab-highlight-num">01</div>
+              <div class="lab-highlight-label">Precise Diagnostics</div>
+            </div>
+            <div>
+              <div class="lab-highlight-num">02</div>
+              <div class="lab-highlight-label">Expert Repair Process</div>
+            </div>
+            <div>
+              <div class="lab-highlight-num">03</div>
+              <div class="lab-highlight-label">Quality Components</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         WHY CHOOSE US (Bare monumental type — cleaner rhythm)
+    ================================================================== -->
+    <section class="trust-section" aria-label="Why Choose CoreFix Studio">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <div class="section-head-left">
+            <h2 class="display-lg">More Than<br />Just A Repair.</h2>
+          </div>
+          <p>Every visit is built around technical care, clear communication and respect for the devices you rely on daily.</p>
+        </div>
+
+        <div class="trust-grid" data-reveal>
+          <div class="trust-item">
+            <div class="trust-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square">
+                <circle cx="12" cy="8" r="4"/>
+                <path d="M5 20v-1a7 7 0 0 1 14 0v1"/>
+              </svg>
+            </div>
+            <div class="trust-content">
+              <span class="trust-index">01</span>
+              <h3 class="trust-title">Expert Technicians</h3>
+              <p class="trust-desc">Professional attention to device repair.</p>
+            </div>
+          </div>
+
+          <div class="trust-item">
+            <div class="trust-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square">
+                <rect x="4" y="4" width="16" height="16"/>
+                <circle cx="12" cy="12" r="3"/>
+                <path d="M12 2v2M12 20v2M2 12h2M20 12h2"/>
+              </svg>
+            </div>
+            <div class="trust-content">
+              <span class="trust-index">02</span>
+              <h3 class="trust-title">Advanced Diagnostics</h3>
+              <p class="trust-desc">Identify problems before beginning repairs.</p>
+            </div>
+          </div>
+
+          <div class="trust-item">
+            <div class="trust-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square">
+                <path d="M4 12h16M4 6h10M4 18h13"/>
+                <circle cx="19" cy="6" r="1.5"/>
+              </svg>
+            </div>
+            <div class="trust-content">
+              <span class="trust-index">03</span>
+              <h3 class="trust-title">Transparent Process</h3>
+              <p class="trust-desc">Clear communication throughout the repair journey.</p>
+            </div>
+          </div>
+
+          <div class="trust-item">
+            <div class="trust-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square">
+                <path d="M12 3l7 4v5c0 4.5-3 7.8-7 9-4-1.2-7-4.5-7-9V7l7-4z"/>
+                <path d="M9 12l2 2 4-4"/>
+              </svg>
+            </div>
+            <div class="trust-content">
+              <span class="trust-index">04</span>
+              <h3 class="trust-title">Customer-First Service</h3>
+              <p class="trust-desc">Your device and experience matter.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         MOBILE ACCESSORIES — HORIZONTAL PRODUCT GALLERY
+         NOTE: Swap any data-acc-art placeholder with ./assets/accessories-*.jpg
+         when studio photography is added for 100% uniform photography.
+    ================================================================== -->
+    <section id="accessories" class="accessories-section" aria-label="Mobile Accessories">
+      <div class="container">
+        <div class="acc-header" data-reveal>
+          <div class="section-head-left">
+            <h2 class="display-lg">Upgrade Your<br />Everyday Tech.</h2>
+          </div>
+          <div class="acc-controls">
+            <button class="acc-arrow" id="accPrev" type="button" aria-label="Previous accessories">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M15 18l-6-6 6-6"/></svg>
+            </button>
+            <button class="acc-arrow" id="accNext" type="button" aria-label="Next accessories">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 6l6 6-6 6"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="acc-scroller" id="accScroller">
+        <article class="acc-card">
+          <div class="acc-media">
+            <img src="./assets/accessories-protectors.jpg" alt="Curved edge tempered glass screen protector over dark smartphone" loading="lazy" data-fallback-label="SCREEN PROTECTORS" />
+          </div>
+          <div class="acc-body">
+            <h3 class="acc-name">Screen Protectors</h3>
+            <p class="acc-desc">Edge-to-edge optical glass shields designed to preserve clarity and touch responsiveness.</p>
+            <button class="btn btn-secondary btn-sm" data-open-modal="Accessory Enquiry — Screen Protectors" type="button">Enquire</button>
+          </div>
+        </article>
+
+        <article class="acc-card">
+          <div class="acc-media">
+            <img src="./assets/accessories-charger.jpg" alt="Minimal matte black GaN fast wall charger adapter with titanium band" loading="lazy" data-fallback-label="FAST CHARGERS" />
+          </div>
+          <div class="acc-body">
+            <h3 class="acc-name">Fast Chargers</h3>
+            <p class="acc-desc">Compact wall adapters crafted for efficient, dependable charging at home or on the move.</p>
+            <button class="btn btn-secondary btn-sm" data-open-modal="Accessory Enquiry — Fast Chargers" type="button">Enquire</button>
+          </div>
+        </article>
+
+        <article class="acc-card">
+          <div class="acc-media">
+            <img data-acc-art="cases" alt="Minimal matte carbon and titanium protective phone cases" />
+          </div>
+          <div class="acc-body">
+            <h3 class="acc-name">Premium Phone Cases</h3>
+            <p class="acc-desc">Minimal protective silhouettes engineered with refined textures and crisp tactile fit.</p>
+            <button class="btn btn-secondary btn-sm" data-open-modal="Accessory Enquiry — Phone Cases" type="button">Enquire</button>
+          </div>
+        </article>
+
+        <article class="acc-card">
+          <div class="acc-media">
+            <img data-acc-art="cables" alt="Braided dark USB-C fast charging cable with metallic connector housings" />
+          </div>
+          <div class="acc-body">
+            <h3 class="acc-name">Charging Cables</h3>
+            <p class="acc-desc">Durable braided leads with reinforced metal connectors built for clean everyday power delivery.</p>
+            <button class="btn btn-secondary btn-sm" data-open-modal="Accessory Enquiry — Charging Cables" type="button">Enquire</button>
+          </div>
+        </article>
+
+        <article class="acc-card">
+          <div class="acc-media">
+            <img data-acc-art="earbuds" alt="Matte obsidian wireless earbuds inside sculpted magnetic charging case" />
+          </div>
+          <div class="acc-body">
+            <h3 class="acc-name">Wireless Earbuds</h3>
+            <p class="acc-desc">Clean pocket-ready audio companions pairing balanced sound with sleek minimalist cases.</p>
+            <button class="btn btn-secondary btn-sm" data-open-modal="Accessory Enquiry — Wireless Earbuds" type="button">Enquire</button>
+          </div>
+        </article>
+
+        <article class="acc-card">
+          <div class="acc-media">
+            <img data-acc-art="powerbank" alt="Slim anodized dark titanium magnetic portable power bank" />
+          </div>
+          <div class="acc-body">
+            <h3 class="acc-name">Power Banks</h3>
+            <p class="acc-desc">Slim portable battery packs engineered to keep your essentials powered through long days.</p>
+            <button class="btn btn-secondary btn-sm" data-open-modal="Accessory Enquiry — Power Banks" type="button">Enquire</button>
+          </div>
+        </article>
+
+        <article class="acc-card">
+          <div class="acc-media">
+            <img data-acc-art="holder" alt="CNC machined matte black aluminum magnetic smartphone desk holder" />
+          </div>
+          <div class="acc-body">
+            <h3 class="acc-name">Mobile Holders</h3>
+            <p class="acc-desc">Architectural desk and travel mounts built for secure, effortless hands-free positioning.</p>
+            <button class="btn btn-secondary btn-sm" data-open-modal="Accessory Enquiry — Mobile Holders" type="button">Enquire</button>
+          </div>
+        </article>
+      </div>
+
+      <div class="acc-progress-track" aria-hidden="true">
+        <div class="acc-progress-fill" id="accProgressFill"></div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         VISIT OUR STORE
+    ================================================================== -->
+    <section id="visit" class="store-section" aria-label="Visit CoreFix Studio Store">
+      <div class="container">
+        <div class="store-grid">
+          <div class="store-left" data-reveal>
+            <span class="eyebrow">Visit Our Store</span>
+            <h2 class="display-lg">Your Device<br />Is In Good Hands.</h2>
+            <p class="store-brand">CoreFix Studio</p>
+            <p class="store-desc">
+              Visit our store for smartphone repairs, accessories and professional device assistance.
+            </p>
+
+            <div class="store-details">
+              <div class="store-detail-row">
+                <span class="store-label">Store Location</span>
+                <span class="store-value"><span class="store-placeholder">[Insert verified shop address]</span></span>
+              </div>
+              <div class="store-detail-row">
+                <span class="store-label">Opening Hours</span>
+                <span class="store-value"><span class="store-placeholder">[Insert actual business timings]</span></span>
+              </div>
+              <div class="store-detail-row">
+                <span class="store-label">Contact</span>
+                <span class="store-value"><span class="store-placeholder">[Insert actual phone number]</span></span>
+              </div>
+            </div>
+
+            <div class="store-ctas">
+              <button class="btn btn-primary magnetic" id="directionsBtn" type="button">Get Directions</button>
+              <button class="btn btn-secondary magnetic" data-open-modal="Store Contact Enquiry" type="button">Contact Us</button>
+            </div>
+          </div>
+
+          <!-- Swap with actual storefront / counter photograph once available -->
+          <div class="store-visual" data-reveal>
+            <img src="./assets/repair-film.jpg" alt="CoreFix Studio precision smartphone repair bench and equipment" loading="lazy" data-fallback-label="COREFIX STUDIO INTERIOR" />
+            <span class="store-caption">CoreFix Studio — Repair Studio</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         FINAL CTA
+    ================================================================== -->
+    <section class="final-cta" aria-label="Book Your Repair">
+      <div class="final-cta-bg" aria-hidden="true">
+        <img class="final-cta-phone" src="./assets/hero-exploded.jpg" alt="" loading="lazy" />
+      </div>
+      <div class="container">
+        <div class="final-cta-inner" data-reveal>
+          <h2 class="display-xl">Let’s Bring<br />Your Phone Back.</h2>
+          <p>Need a repair? Talk to our team and find the right solution for your device.</p>
+          <div class="final-cta-buttons">
+            <button class="btn btn-primary magnetic" data-open-modal="Repair Booking" type="button">Book Your Repair</button>
+            <button class="btn btn-secondary magnetic" id="whatsappCtaBtn" type="button">WhatsApp Us</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =================================================================
+       FOOTER
+  ================================================================== -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div>
+          <p class="footer-tagline">Smart Repairs.<br />Better Connections.</p>
+          <p class="footer-note">Precision smartphone repair, diagnostics and curated everyday accessories.</p>
+        </div>
+
+        <div class="footer-col">
+          <h4>Explore</h4>
+          <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#services">Services</a></li>
+            <li><a href="#about">Repair Lab</a></li>
+            <li><a href="#accessories">Accessories</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Support</h4>
+          <ul>
+            <li><button type="button" data-open-modal="Repair Booking">Book a Repair</button></li>
+            <li><button type="button" data-open-modal="Store Contact Enquiry">Contact</button></li>
+            <li><a href="#visit">Visit Store</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Connect</h4>
+          <ul>
+            <li><button type="button" id="footerWhatsapp">WhatsApp</button></li>
+            <li><button type="button" id="footerInstagram">Instagram</button></li>
+            <li><button type="button" id="footerMaps">Google Maps</button></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-wordmark" aria-hidden="true">COREFIX STUDIO</div>
+
+      <div class="footer-bottom">
+        <span>© 2026 CoreFix Studio. All rights reserved.</span>
+        <span>Precision Smartphone Repair Studio</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Mobile Sticky Bottom Action Bar -->
+  <div class="mobile-sticky-bar" id="mobileStickyBar" aria-label="Quick contact actions">
+    <button class="msb-btn" id="msbCall" type="button">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.9.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+      <span>Call</span>
+    </button>
+    <button class="msb-btn" id="msbWa" type="button">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+      <span>WhatsApp</span>
+    </button>
+    <button class="msb-btn msb-btn-book" data-open-modal="Repair Booking" type="button">Book Repair</button>
+  </div>
+
+  <!-- Enhanced Booking & Enquiry Modal -->
+  <div class="modal-backdrop" id="bookingModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-hidden="true">
+    <div class="modal-panel">
+      <button class="modal-close" id="modalClose" type="button" aria-label="Close modal">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M18 6L6 18M6 6l12 12"/></svg>
+      </button>
+      <span class="eyebrow">Direct Studio Desk</span>
+      <h3 class="modal-title" id="modalTitle">Book a Repair</h3>
+      <p class="modal-sub">Pick a quick issue below or enter your device details to prepare an instant enquiry.</p>
+
+      <div class="quick-chips" id="quickChips" aria-label="Common issues">
+        <button type="button" class="chip-btn" data-chip-service="Display Replacement" data-chip-note="Cracked screen or display issue">Cracked Screen</button>
+        <button type="button" class="chip-btn" data-chip-service="Battery Replacement" data-chip-note="Battery draining quickly">Battery Drain</button>
+        <button type="button" class="chip-btn" data-chip-service="Charging Repair" data-chip-note="Charging port or cable connection issue">Not Charging</button>
+        <button type="button" class="chip-btn" data-chip-service="Camera Repair" data-chip-note="Camera glass or focus issue">Camera Issue</button>
+        <button type="button" class="chip-btn" data-chip-service="Motherboard Repair" data-chip-note="Device not powering on / board diagnosis needed">Not Turning On</button>
+        <button type="button" class="chip-btn" data-chip-service="Software Solutions" data-chip-note="Software glitch or system optimization">Software Issue</button>
+      </div>
+
+      <form id="bookingForm" novalidate>
+        <div class="form-grid">
+          <div class="form-row-2">
+            <div class="field">
+              <label for="fName">Your Name</label>
+              <input id="fName" name="name" type="text" placeholder="Full name" required />
+            </div>
+            <div class="field">
+              <label for="fPhone">Phone / WhatsApp</label>
+              <input id="fPhone" name="phone" type="tel" placeholder="Contact number" required />
+            </div>
+          </div>
+
+          <div class="form-row-2">
+            <div class="field">
+              <label for="fDevice">Device Model</label>
+              <input id="fDevice" name="device" type="text" placeholder="e.g. Brand &amp; model" required />
+            </div>
+            <div class="field">
+              <label for="fTime">Preferred Visit</label>
+              <select id="fTime" name="time">
+                <option value="Flexible / Walk-in">Flexible / Walk-in</option>
+                <option value="Morning">Morning</option>
+                <option value="Afternoon">Afternoon</option>
+                <option value="Evening">Evening</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="fService">Service / Enquiry</label>
+            <select id="fService" name="service">
+              <option value="Repair Booking">General Repair Booking</option>
+              <option value="Display Replacement">Display Replacement</option>
+              <option value="Battery Replacement">Battery Replacement</option>
+              <option value="Charging Repair">Charging Repair</option>
+              <option value="Camera Repair">Camera Repair</option>
+              <option value="Motherboard Repair">Motherboard Repair</option>
+              <option value="Software Solutions">Software Solutions</option>
+              <option value="Accessory Enquiry — Phone Cases">Accessory — Phone Cases</option>
+              <option value="Accessory Enquiry — Screen Protectors">Accessory — Screen Protectors</option>
+              <option value="Accessory Enquiry — Charging Cables">Accessory — Charging Cables</option>
+              <option value="Accessory Enquiry — Fast Chargers">Accessory — Fast Chargers</option>
+              <option value="Accessory Enquiry — Wireless Earbuds">Accessory — Wireless Earbuds</option>
+              <option value="Accessory Enquiry — Power Banks">Accessory — Power Banks</option>
+              <option value="Accessory Enquiry — Mobile Holders">Accessory — Mobile Holders</option>
+              <option value="Store Contact Enquiry">Store Contact Enquiry</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="fNotes">Issue or Request Details</label>
+            <textarea id="fNotes" name="notes" placeholder="Briefly describe what happened or which accessory you need..."></textarea>
+          </div>
+        </div>
+
+        <div class="modal-actions">
+          <button class="btn btn-primary" type="submit">Send / Prepare Enquiry</button>
+          <button class="btn btn-secondary" type="button" id="copyEnquiryBtn">Copy Summary</button>
+        </div>
+
+        <div class="modal-feedback" id="modalFeedback" role="status" aria-live="polite"></div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (() => {
+      'use strict';
+
+      const REDUCED_MOTION = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const IS_MOBILE = () => window.innerWidth <= 900;
+
+      // Plug in verified CoreFix Studio business details before publishing:
+      const STORE_PHONE = '';          // e.g. '9198XXXXXXXX' (digits with country code for WhatsApp/tel)
+      const STORE_MAPS_URL = '';       // e.g. 'https://maps.google.com/?q=...'
+      const STORE_INSTAGRAM_URL = '';  // e.g. 'https://instagram.com/...'
+
+      const clamp = (v, min, max) => Math.min(max, Math.max(min, v));
+      const lerp = (a, b, t) => a + (b - a) * t;
+      const invLerp = (a, b, v) => clamp((v - a) / (b - a), 0, 1);
+      const smooth = (t) => t * t * (3 - 2 * t);
+
+      let toastTimer = null;
+      function showToast(msg) {
+        const el = document.getElementById('toast');
+        if (!el) return;
+        el.textContent = msg;
+        el.classList.add('is-open');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => el.classList.remove('is-open'), 3200);
+      }
+
+      /* ---------------------------------------------------------------
+         Studio-Cohesive Dark Vector Plates for Accessory Slots
+         (Seamlessly replaceable with ./assets/accessories-*.jpg photos)
+      --------------------------------------------------------------- */
+      function buildStudioPlate(type, label) {
+        const safe = (label || 'COREFIX STUDIO').replace(/[<>&"]/g, '');
+        let art = '';
+        if (type === 'cases') {
+          art = `<g>
+            <ellipse cx="320" cy="690" rx="145" ry="20" fill="rgba(0,0,0,0.65)" filter="url(#blur)"/>
+            <rect x="190" y="138" width="260" height="516" rx="48" fill="url(#tiEdge)"/>
+            <rect x="198" y="146" width="244" height="500" rx="42" fill="url(#carbon)"/>
+            <rect x="198" y="146" width="244" height="500" rx="42" fill="url(#sheen)"/>
+            <rect x="220" y="168" width="104" height="114" rx="24" fill="#0A0D12" stroke="rgba(217,224,232,0.34)" stroke-width="2"/>
+            <circle cx="250" cy="204" r="17" fill="#05070B" stroke="url(#cyanRim)" stroke-width="1.8"/>
+            <circle cx="250" cy="248" r="17" fill="#05070B" stroke="rgba(217,224,232,0.32)" stroke-width="1.5"/>
+            <circle cx="294" cy="226" r="17" fill="#05070B" stroke="rgba(217,224,232,0.32)" stroke-width="1.5"/>
+            <circle cx="320" cy="404" r="64" fill="none" stroke="url(#magRing)" stroke-width="8"/>
+            <line x1="320" y1="486" x2="320" y2="526" stroke="url(#magRing)" stroke-width="8" stroke-linecap="round"/>
+          </g>`;
+        } else if (type === 'cables') {
+          art = `<g>
+            <ellipse cx="320" cy="672" rx="185" ry="24" fill="rgba(0,0,0,0.68)" filter="url(#blur)"/>
+            <ellipse cx="320" cy="390" rx="158" ry="158" fill="none" stroke="#191F28" stroke-width="28"/>
+            <ellipse cx="320" cy="390" rx="158" ry="158" fill="none" stroke="rgba(217,224,232,0.16)" stroke-width="2" stroke-dasharray="6 7"/>
+            <ellipse cx="320" cy="390" rx="126" ry="126" fill="none" stroke="#11161D" stroke-width="22"/>
+            <ellipse cx="320" cy="390" rx="126" ry="126" fill="none" stroke="url(#cyanRim)" stroke-width="1.6"/>
+            <g transform="translate(182,474) rotate(28)">
+              <rect x="-24" y="-42" width="48" height="84" rx="10" fill="url(#tiMetal)" stroke="rgba(255,255,255,0.2)" stroke-width="1"/>
+              <rect x="-24" y="-12" width="48" height="4" fill="#00E5FF"/>
+              <rect x="-12" y="-66" width="24" height="26" rx="4" fill="#9AA6B4"/>
+            </g>
+            <g transform="translate(458,474) rotate(-28)">
+              <rect x="-24" y="-42" width="48" height="84" rx="10" fill="url(#tiMetal)" stroke="rgba(255,255,255,0.2)" stroke-width="1"/>
+              <rect x="-24" y="-12" width="48" height="4" fill="#00E5FF"/>
+              <rect x="-12" y="-66" width="24" height="26" rx="4" fill="#9AA6B4"/>
+            </g>
+          </g>`;
+        } else if (type === 'earbuds') {
+          art = `<g>
+            <ellipse cx="320" cy="672" rx="168" ry="22" fill="rgba(0,0,0,0.68)" filter="url(#blur)"/>
+            <rect x="164" y="378" width="312" height="206" rx="82" fill="url(#obsidianBody)" stroke="rgba(217,224,232,0.28)" stroke-width="1.5"/>
+            <path d="M174 398 C174 282, 466 282, 466 398" fill="#0E131B" stroke="url(#cyanRim)" stroke-width="1.8"/>
+            <rect x="250" y="388" width="140" height="14" rx="7" fill="url(#tiMetal)"/>
+            <circle cx="320" cy="474" r="5" fill="#00E5FF"/>
+            <g transform="translate(244,238)">
+              <ellipse cx="0" cy="0" rx="38" ry="32" fill="url(#obsidianBody)" stroke="rgba(217,224,232,0.34)" stroke-width="1.5"/>
+              <rect x="-20" y="22" width="16" height="92" rx="8" fill="url(#tiMetal)"/>
+              <rect x="-20" y="100" width="16" height="5" fill="#00E5FF"/>
+            </g>
+            <g transform="translate(396,238)">
+              <ellipse cx="0" cy="0" rx="38" ry="32" fill="url(#obsidianBody)" stroke="rgba(217,224,232,0.34)" stroke-width="1.5"/>
+              <rect x="4" y="22" width="16" height="92" rx="8" fill="url(#tiMetal)"/>
+              <rect x="4" y="100" width="16" height="5" fill="#00E5FF"/>
+            </g>
+          </g>`;
+        } else if (type === 'powerbank') {
+          art = `<g>
+            <ellipse cx="320" cy="686" rx="142" ry="20" fill="rgba(0,0,0,0.68)" filter="url(#blur)"/>
+            <rect x="190" y="176" width="260" height="446" rx="32" fill="url(#tiEdge)"/>
+            <rect x="200" y="186" width="240" height="426" rx="25" fill="url(#carbon)"/>
+            <rect x="200" y="186" width="240" height="426" rx="25" fill="url(#sheen)"/>
+            <circle cx="320" cy="368" r="68" fill="none" stroke="url(#magRing)" stroke-width="9"/>
+            <circle cx="320" cy="368" r="68" fill="none" stroke="#00E5FF" stroke-opacity="0.38" stroke-width="1.5"/>
+            <rect x="288" y="544" width="64" height="5" rx="2.5" fill="#00E5FF"/>
+          </g>`;
+        } else if (type === 'holder') {
+          art = `<g>
+            <ellipse cx="320" cy="664" rx="158" ry="24" fill="rgba(0,0,0,0.72)" filter="url(#blur)"/>
+            <ellipse cx="320" cy="620" rx="134" ry="30" fill="url(#obsidianBody)" stroke="rgba(217,224,232,0.34)" stroke-width="1.5"/>
+            <path d="M312 612 L276 346 L318 346 L348 612 Z" fill="url(#tiMetal)" stroke="rgba(255,255,255,0.16)" stroke-width="1"/>
+            <ellipse cx="298" cy="302" rx="108" ry="104" fill="url(#obsidianBody)" stroke="rgba(217,224,232,0.42)" stroke-width="2"/>
+            <ellipse cx="298" cy="302" rx="74" ry="70" fill="none" stroke="url(#cyanRim)" stroke-width="4.5"/>
+            <ellipse cx="298" cy="302" rx="18" ry="17" fill="#07090D" stroke="rgba(217,224,232,0.22)" stroke-width="1"/>
+          </g>`;
+        } else {
+          art = `<rect x="210" y="180" width="220" height="440" rx="34" fill="url(#obsidianBody)" stroke="url(#cyanRim)" stroke-width="1.8"/>`;
+        }
+        const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 853" preserveAspectRatio="xMidYMid slice">
+          <defs>
+            <radialGradient id="bg" cx="52%" cy="38%" r="72%">
+              <stop offset="0%" stop-color="#1B2331"/>
+              <stop offset="52%" stop-color="#0B0F16"/>
+              <stop offset="100%" stop-color="#06080C"/>
+            </radialGradient>
+            <linearGradient id="tiEdge" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#6E7A89"/>
+              <stop offset="45%" stop-color="#222934"/>
+              <stop offset="100%" stop-color="#00E5FF" stop-opacity="0.55"/>
+            </linearGradient>
+            <linearGradient id="tiMetal" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stop-color="#3E4755"/>
+              <stop offset="50%" stop-color="#202630"/>
+              <stop offset="100%" stop-color="#4A5566"/>
+            </linearGradient>
+            <linearGradient id="obsidianBody" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#222A36"/>
+              <stop offset="55%" stop-color="#11161E"/>
+              <stop offset="100%" stop-color="#0B0E14"/>
+            </linearGradient>
+            <linearGradient id="magRing" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#C5CED8" stop-opacity="0.78"/>
+              <stop offset="100%" stop-color="#5B6675" stop-opacity="0.45"/>
+            </linearGradient>
+            <linearGradient id="cyanRim" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#00E5FF" stop-opacity="0.82"/>
+              <stop offset="100%" stop-color="#D9E0E8" stop-opacity="0.18"/>
+            </linearGradient>
+            <linearGradient id="sheen" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="rgba(255,255,255,0.09)"/>
+              <stop offset="42%" stop-color="rgba(255,255,255,0)"/>
+              <stop offset="100%" stop-color="rgba(0,229,255,0.05)"/>
+            </linearGradient>
+            <pattern id="carbon" width="12" height="12" patternUnits="userSpaceOnUse">
+              <rect width="12" height="12" fill="#0D1118"/>
+              <path d="M0 6h6v6H0zM6 0h6v6H6z" fill="#171E28"/>
+            </pattern>
+            <filter id="blur" x="-30%" y="-60%" width="160%" height="220%">
+              <feGaussianBlur stdDeviation="12"/>
+            </filter>
+          </defs>
+          <rect width="640" height="853" fill="url(#bg)"/>
+          <line x1="0" y1="670" x2="640" y2="670" stroke="rgba(255,255,255,0.05)" stroke-width="1"/>
+          ${art}
+          <text x="320" y="790" text-anchor="middle" fill="#6F7C8C" font-family="sans-serif" font-size="11" letter-spacing="4">${safe}</text>
+        </svg>`;
+        return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+      }
+
+      const accLabels = {
+        cases: 'STUDIO CONCEPT — CASE',
+        cables: 'STUDIO CONCEPT — CABLE',
+        earbuds: 'STUDIO CONCEPT — AUDIO',
+        powerbank: 'STUDIO CONCEPT — POWER',
+        holder: 'STUDIO CONCEPT — MOUNT'
+      };
+      document.querySelectorAll('img[data-acc-art]').forEach((img) => {
+        const k = img.dataset.accArt;
+        img.src = buildStudioPlate(k, accLabels[k] || 'ACCESSORY');
+      });
+      document.querySelectorAll('img[data-fallback-label]').forEach((img) => {
+        img.addEventListener('error', () => {
+          if (!img.dataset.fallbackApplied) {
+            img.dataset.fallbackApplied = '1';
+            img.src = buildStudioPlate('default', img.dataset.fallbackLabel);
+          }
+        });
+      });
+
+      /* ---------------------------------------------------------------
+         Navigation, Drawer, Modal, Quick Chips & Mobile Sticky Bar
+      --------------------------------------------------------------- */
+      const header = document.getElementById('siteHeader');
+      const menuToggle = document.getElementById('menuToggle');
+      const mobileDrawer = document.getElementById('mobileDrawer');
+      const modal = document.getElementById('bookingModal');
+      const modalTitle = document.getElementById('modalTitle');
+      const modalClose = document.getElementById('modalClose');
+      const bookingForm = document.getElementById('bookingForm');
+      const fService = document.getElementById('fService');
+      const fTime = document.getElementById('fTime');
+      const fNotes = document.getElementById('fNotes');
+      const modalFeedback = document.getElementById('modalFeedback');
+      const mobileStickyBar = document.getElementById('mobileStickyBar');
+
+      function setMenuOpen(open) {
+        menuToggle.classList.toggle('is-open', open);
+        menuToggle.setAttribute('aria-expanded', String(open));
+        mobileDrawer.classList.toggle('is-open', open);
+        mobileDrawer.setAttribute('aria-hidden', String(!open));
+        document.body.classList.toggle('menu-open', open);
+      }
+      menuToggle.addEventListener('click', () => setMenuOpen(!mobileDrawer.classList.contains('is-open')));
+      document.querySelectorAll('[data-mobile-link]').forEach((l) => l.addEventListener('click', () => setMenuOpen(false)));
+
+      function openModal(topic = 'Repair Booking') {
+        setMenuOpen(false);
+        modalFeedback.classList.remove('is-visible');
+        modalFeedback.textContent = '';
+        document.querySelectorAll('.chip-btn').forEach((c) => c.classList.toggle('is-selected', c.dataset.chipService === topic));
+        if (topic.includes('Accessory')) modalTitle.textContent = 'Accessory Enquiry';
+        else if (topic === 'Store Contact Enquiry') modalTitle.textContent = 'Contact Our Studio';
+        else if (topic === 'Repair Booking') modalTitle.textContent = 'Book a Repair';
+        else modalTitle.textContent = topic;
+        const match = Array.from(fService.options).find((o) => o.value === topic);
+        fService.value = match ? match.value : 'Repair Booking';
+        modal.classList.add('is-open');
+        modal.setAttribute('aria-hidden', 'false');
+        document.body.classList.add('modal-open');
+        setTimeout(() => document.getElementById('fName').focus(), 100);
+      }
+      function closeModal() {
+        modal.classList.remove('is-open');
+        modal.setAttribute('aria-hidden', 'true');
+        document.body.classList.remove('modal-open');
+      }
+
+      document.querySelectorAll('[data-open-modal]').forEach((btn) => btn.addEventListener('click', () => openModal(btn.dataset.openModal)));
+      modalClose.addEventListener('click', closeModal);
+      modal.addEventListener('click', (e) => { if (e.target === modal) closeModal(); });
+      window.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') { closeModal(); setMenuOpen(false); }
+      });
+
+      // Quick issue chips
+      document.querySelectorAll('.chip-btn').forEach((chip) => {
+        chip.addEventListener('click', () => {
+          document.querySelectorAll('.chip-btn').forEach((c) => c.classList.remove('is-selected'));
+          chip.classList.add('is-selected');
+          fService.value = chip.dataset.chipService;
+          if (!fNotes.value.trim()) fNotes.value = chip.dataset.chipNote;
+        });
+      });
+
+      function buildEnquirySummary() {
+        const name = document.getElementById('fName').value.trim() || '[Name]';
+        const phone = document.getElementById('fPhone').value.trim() || '[Contact Number]';
+        const device = document.getElementById('fDevice').value.trim() || '[Device Model]';
+        const service = fService.value;
+        const time = fTime.value;
+        const notes = fNotes.value.trim();
+        return `COREFIX STUDIO Enquiry\nName: ${name}\nContact: ${phone}\nDevice: ${device}\nRequest: ${service}\nPreferred Visit: ${time}${notes ? '\nDetails: ' + notes : ''}`;
+      }
+
+      bookingForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        if (!bookingForm.reportValidity()) return;
+        const summary = buildEnquirySummary();
+        if (STORE_PHONE) {
+          window.open(`https://wa.me/${STORE_PHONE}?text=${encodeURIComponent(summary)}`, '_blank', 'noopener');
+        }
+        modalFeedback.classList.add('is-visible');
+        modalFeedback.textContent = STORE_PHONE
+          ? 'Your enquiry has been opened in WhatsApp. Our team will assist you shortly.'
+          : 'Enquiry summary ready. Tap "Copy Summary" or add your verified phone number in index.html to launch WhatsApp directly.';
+        showToast('Enquiry summary prepared');
+      });
+
+      document.getElementById('copyEnquiryBtn').addEventListener('click', async () => {
+        try {
+          await navigator.clipboard.writeText(buildEnquirySummary());
+          showToast('Enquiry summary copied');
+        } catch {
+          showToast('Summary prepared — submit form to view');
+        }
+      });
+
+      const handleExt = (url, msg) => url ? window.open(url, '_blank', 'noopener') : showToast(msg);
+      document.getElementById('directionsBtn').addEventListener('click', () => handleExt(STORE_MAPS_URL, 'Add verified shop address & Google Maps URL in index.html'));
+      document.getElementById('whatsappCtaBtn').addEventListener('click', () => STORE_PHONE ? window.open(`https://wa.me/${STORE_PHONE}`, '_blank', 'noopener') : openModal('Repair Booking'));
+      document.getElementById('footerWhatsapp').addEventListener('click', () => handleExt(STORE_PHONE ? `https://wa.me/${STORE_PHONE}` : '', 'Add verified WhatsApp number in index.html'));
+      document.getElementById('footerInstagram').addEventListener('click', () => handleExt(STORE_INSTAGRAM_URL, 'Add verified Instagram URL in index.html'));
+      document.getElementById('footerMaps').addEventListener('click', () => handleExt(STORE_MAPS_URL, 'Add verified Google Maps URL in index.html'));
+      document.getElementById('msbCall').addEventListener('click', () => STORE_PHONE ? (window.location.href = `tel:+${STORE_PHONE}`) : showToast('Add verified phone number in index.html'));
+      document.getElementById('msbWa').addEventListener('click', () => STORE_PHONE ? window.open(`https://wa.me/${STORE_PHONE}`, '_blank', 'noopener') : openModal('Repair Booking'));
+
+      /* ---------------------------------------------------------------
+         INTERACTIVE BEFORE / AFTER DISPLAY SLIDER
+      --------------------------------------------------------------- */
+      const compareWrap = document.getElementById('compareWrap');
+      const compareBefore = document.getElementById('compareBefore');
+      const compareHandle = document.getElementById('compareHandle');
+      let comparePct = 50;
+      let draggingCompare = false;
+
+      const setCompare = (pct) => {
+        comparePct = clamp(pct, 4, 96);
+        compareBefore.style.clipPath = `inset(0 ${(100 - comparePct).toFixed(2)}% 0 0)`;
+        compareHandle.style.left = `${comparePct.toFixed(2)}%`;
+        compareWrap.setAttribute('aria-valuenow', String(Math.round(comparePct)));
+      };
+      const updateFromClientX = (clientX) => {
+        const rect = compareWrap.getBoundingClientRect();
+        setCompare(((clientX - rect.left) / Math.max(1, rect.width)) * 100);
+      };
+      compareWrap.addEventListener('pointerdown', (e) => {
+        draggingCompare = true;
+        compareWrap.setPointerCapture(e.pointerId);
+        updateFromClientX(e.clientX);
+      });
+      compareWrap.addEventListener('pointermove', (e) => { if (draggingCompare) updateFromClientX(e.clientX); });
+      compareWrap.addEventListener('pointerup', () => { draggingCompare = false; });
+      compareWrap.addEventListener('pointercancel', () => { draggingCompare = false; });
+      compareWrap.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowLeft') setCompare(comparePct - 5);
+        if (e.key === 'ArrowRight') setCompare(comparePct + 5);
+      });
+
+      /* ---------------------------------------------------------------
+         Accessories Horizontal Scroller
+      --------------------------------------------------------------- */
+      const accScroller = document.getElementById('accScroller');
+      const accProgressFill = document.getElementById('accProgressFill');
+      const accPrevBtn = document.getElementById('accPrev');
+      const accNextBtn = document.getElementById('accNext');
+      const updateAccProgress = () => {
+        const max = Math.max(1, accScroller.scrollWidth - accScroller.clientWidth);
+        const ratio = clamp(accScroller.scrollLeft / max, 0, 1);
+        const trackW = accProgressFill.parentElement.clientWidth || 1;
+        const barW = Math.max(48, trackW * 0.22);
+        accProgressFill.style.width = barW + 'px';
+        accProgressFill.style.transform = `translateX(${ratio * (trackW - barW)}px)`;
+        if (accPrevBtn) accPrevBtn.disabled = accScroller.scrollLeft <= 2;
+        if (accNextBtn) accNextBtn.disabled = accScroller.scrollLeft >= max - 2;
+      };
+      accScroller.addEventListener('scroll', updateAccProgress, { passive: true });
+      window.addEventListener('resize', updateAccProgress);
+      updateAccProgress();
+      accPrevBtn.addEventListener('click', () => accScroller.scrollBy({ left: -Math.min(420, accScroller.clientWidth * 0.78), behavior: 'smooth' }));
+      accNextBtn.addEventListener('click', () => accScroller.scrollBy({ left: Math.min(420, accScroller.clientWidth * 0.78), behavior: 'smooth' }));
+      let isDown = false, startX = 0, scrollStart = 0;
+      accScroller.addEventListener('mousedown', (e) => { if (!e.target.closest('button')) { isDown = true; startX = e.pageX; scrollStart = accScroller.scrollLeft; } });
+      window.addEventListener('mouseup', () => { isDown = false; });
+      accScroller.addEventListener('mousemove', (e) => { if (isDown) { e.preventDefault(); accScroller.scrollLeft = scrollStart - (e.pageX - startX) * 1.25; } });
+
+      /* ---------------------------------------------------------------
+         PHOTOREALISTIC SCROLL FILM CHOREOGRAPHY (60fps GPU Transforms)
+      --------------------------------------------------------------- */
+      const track = document.querySelector('.film-track');
+      const frameHero = document.getElementById('frameHero');
+      const imgHero = document.getElementById('imgHero');
+      const frameDevice = document.getElementById('frameDevice');
+      const imgDevice = document.getElementById('imgDevice');
+      const frameDiagnosis = document.getElementById('frameDiagnosis');
+      const imgDiagnosis = document.getElementById('imgDiagnosis');
+      const frameRepair = document.getElementById('frameRepair');
+      const imgRepair = document.getElementById('imgRepair');
+      const frameRebirth = document.getElementById('frameRebirth');
+      const imgRebirth = document.getElementById('imgRebirth');
+      const heroOverlay = document.getElementById('heroOverlay');
+      const heroFooterBar = document.getElementById('heroFooterBar');
+      const telemetry = document.getElementById('filmTelemetry');
+      const telemetryNum = document.getElementById('telemetryNum');
+      const telemetryTitle = document.getElementById('telemetryTitle');
+      const sceneDots = document.querySelectorAll('.scene-dot');
+      const calloutsLayer = document.getElementById('calloutsLayer');
+      const diagnosticHud = document.getElementById('diagnosticHud');
+      const diagScanBar = document.getElementById('diagScanBar');
+      const diagScanGlow = document.getElementById('diagScanGlow');
+      const rebirthOverlay = document.getElementById('rebirthOverlay');
+
+      const beats = [
+        { el: document.getElementById('beat1'), start: 0.08, peakIn: 0.125, peakOut: 0.185, end: 0.225 },
+        { el: document.getElementById('beat2'), start: 0.26, peakIn: 0.31,  peakOut: 0.38,  end: 0.43 },
+        { el: document.getElementById('beat3'), start: 0.46, peakIn: 0.505, peakOut: 0.57,  end: 0.615 },
+        { el: document.getElementById('beat4'), start: 0.65, peakIn: 0.695, peakOut: 0.76,  end: 0.805 },
+        { el: document.getElementById('beat5'), start: 0.835, peakIn: 0.88, peakOut: 0.92,  end: 0.95 }
+      ];
+      const sceneMeta = [
+        ['01', 'The Device'],
+        ['02', 'The Teardown'],
+        ['03', 'The Diagnosis'],
+        ['04', 'The Repair'],
+        ['05', 'The Rebirth']
+      ];
+
+      let scrollFilmProgress = 0;
+      let targetP = 0, currentP = 0;
+      let mx = 0, my = 0, smx = 0, smy = 0;
+      if (!REDUCED_MOTION) {
+        window.addEventListener('mousemove', (e) => {
+          mx = (e.clientX / window.innerWidth) * 2 - 1;
+          my = (e.clientY / window.innerHeight) * 2 - 1;
+        }, { passive: true });
+      }
+
+      const applyBeat = (cfg, p) => {
+        const { el, start, peakIn, peakOut, end } = cfg;
+        let o = 0, y = 30;
+        if (p >= start && p <= end) {
+          if (p < peakIn) {
+            const t = smooth(invLerp(start, peakIn, p));
+            o = t; y = lerp(30, 0, t);
+          } else if (p <= peakOut) {
+            o = 1; y = 0;
+          } else {
+            const t = smooth(invLerp(peakOut, end, p));
+            o = 1 - t; y = lerp(0, -24, t);
+          }
+        }
+        el.style.opacity = o.toFixed(3);
+        const leftMob = el.classList.contains('beat-left') && IS_MOBILE();
+        el.style.transform = leftMob ? `translate3d(-50%, ${y.toFixed(1)}px, 0)` : `translate3d(0, ${y.toFixed(1)}px, 0)`;
+      };
+
+      const startFilmLoop = () => {
+        const startT = performance.now();
+        const tick = (now) => {
+          requestAnimationFrame(tick);
+          const elapsed = (now - startT) * 0.001;
+          const rect = track.getBoundingClientRect();
+          const scrollable = Math.max(1, track.offsetHeight - window.innerHeight);
+          targetP = clamp(-rect.top / scrollable, 0, 1);
+          currentP = lerp(currentP, targetP, 0.1);
+          scrollFilmProgress = currentP;
+          smx = lerp(smx, mx, 0.06);
+          smy = lerp(smy, my, 0.06);
+
+          const p = currentP;
+          const mobile = IS_MOBILE();
+
+          // Hero content fade
+          const heroAlpha = 1 - smooth(invLerp(0.015, 0.08, p));
+          heroOverlay.style.opacity = heroAlpha.toFixed(3);
+          heroOverlay.style.transform = `translate3d(0, ${(-28 * (1 - heroAlpha)).toFixed(1)}px, 0)`;
+          heroOverlay.classList.toggle('is-inert', heroAlpha < 0.05);
+          heroFooterBar.style.opacity = heroAlpha.toFixed(3);
+          heroFooterBar.style.pointerEvents = heroAlpha > 0.1 ? 'auto' : 'none';
+
+          // Telemetry bar
+          const showTel = p > 0.06 && p < 0.995;
+          telemetry.classList.toggle('is-visible', showTel);
+          const activeIdx = p < 0.22 ? 0 : p < 0.44 ? 1 : p < 0.63 ? 2 : p < 0.81 ? 3 : 4;
+          telemetryNum.textContent = sceneMeta[activeIdx][0];
+          telemetryTitle.textContent = sceneMeta[activeIdx][1];
+          sceneDots.forEach((d, idx) => d.classList.toggle('is-active', idx === activeIdx));
+
+          // Beats
+          beats.forEach((b) => applyBeat(b, p));
+
+          // Scene 05 final rebirth line
+          const rbT = smooth(invLerp(0.93, 0.98, p));
+          rebirthOverlay.style.opacity = rbT.toFixed(3);
+          rebirthOverlay.style.transform = `translate3d(0, ${lerp(22, 0, rbT).toFixed(1)}px, 0)`;
+
+          // Subtle responsive right shift on Hero so text never fights the exploded phone
+          const heroShiftX = mobile ? 0 : lerp(12, 0, smooth(invLerp(0.0, 0.22, p)));
+          const heroScale = mobile ? lerp(1.02, 1.12, p) : lerp(0.96, 1.12, invLerp(0.18, 0.45, p));
+          const heroFadeOut = 1 - smooth(invLerp(0.07, 0.14, p));
+          const teardownIn = smooth(invLerp(0.20, 0.29, p));
+          const teardownOut = 1 - smooth(invLerp(0.41, 0.48, p));
+          frameHero.style.opacity = clamp(heroFadeOut + teardownIn * teardownOut, 0, 1).toFixed(3);
+          imgHero.style.transform = `translate3d(${(heroShiftX - smx * 1.4).toFixed(2)}%, ${(-smy * 1.1).toFixed(2)}%, 0) scale(${heroScale.toFixed(3)})`;
+
+          // Scene 01: Display Glass Approach
+          const s1Alpha = smooth(invLerp(0.06, 0.13, p)) * (1 - smooth(invLerp(0.19, 0.27, p)));
+          frameDevice.style.opacity = s1Alpha.toFixed(3);
+          if (s1Alpha > 0.01) {
+            const s1t = invLerp(0.06, 0.26, p);
+            imgDevice.style.transform = `scale(${lerp(1.03, 1.22, s1t).toFixed(3)}) translate3d(${(smx * 0.8).toFixed(2)}%, ${(smy * 0.6).toFixed(2)}%, 0)`;
+          }
+
+          // Callouts ONLY during centered full teardown (Scene 02)
+          const calloutAlpha = window.innerWidth > 1100 ? smooth(invLerp(0.28, 0.33, p)) * (1 - smooth(invLerp(0.39, 0.435, p))) : 0;
+          calloutsLayer.style.opacity = calloutAlpha.toFixed(3);
+
+          // Scene 03: Logic Board Diagnosis + Scanning Laser
+          const s3Alpha = smooth(invLerp(0.42, 0.49, p)) * (1 - smooth(invLerp(0.60, 0.67, p)));
+          frameDiagnosis.style.opacity = s3Alpha.toFixed(3);
+          if (s3Alpha > 0.01) {
+            const s3t = invLerp(0.42, 0.66, p);
+            imgDiagnosis.style.transform = `scale(${lerp(1.08, 1.26, s3t).toFixed(3)}) translate3d(${lerp(-1.2, 1.4, s3t).toFixed(2)}%, ${lerp(0.6, -1.0, s3t).toFixed(2)}%, 0)`;
+          }
+
+          // Optical HUD scanline during Scene 03 & subtle carry into 04
+          const hudAlpha = smooth(invLerp(0.45, 0.50, p)) * (1 - smooth(invLerp(0.74, 0.81, p)));
+          diagnosticHud.style.opacity = hudAlpha.toFixed(3);
+          const sweep = Math.sin(elapsed * 1.9) * (window.innerHeight * 0.24);
+          diagScanBar.style.transform = `translate3d(0, ${sweep.toFixed(1)}px, 0)`;
+          diagScanGlow.style.transform = `translate3d(0, calc(-50% + ${sweep.toFixed(1)}px), 0)`;
+
+          // Scene 04: Microscope Workstation Glide
+          const s4Alpha = smooth(invLerp(0.60, 0.67, p)) * (1 - smooth(invLerp(0.78, 0.84, p)));
+          frameRepair.style.opacity = s4Alpha.toFixed(3);
+          if (s4Alpha > 0.01) {
+            const s4t = invLerp(0.60, 0.84, p);
+            imgRepair.style.transform = `scale(${lerp(1.16, 1.03, s4t).toFixed(3)}) translate3d(${lerp(1.6, -1.4, s4t).toFixed(2)}%, ${(0.6 - s4t * 1.2).toFixed(2)}%, 0)`;
+          }
+
+          // Scene 05: Illuminated Restored Device
+          const s5Alpha = smooth(invLerp(0.79, 0.87, p));
+          frameRebirth.style.opacity = s5Alpha.toFixed(3);
+          if (s5Alpha > 0.01) {
+            const s5t = invLerp(0.79, 1.0, p);
+            const floatY = Math.sin(elapsed * 1.2) * 0.8;
+            imgRebirth.style.transform = `translate3d(${(-smx * 0.9).toFixed(2)}%, ${(floatY - smy * 0.6).toFixed(2)}%, 0) scale(${lerp(0.92, 1.04, s5t).toFixed(3)})`;
+          }
+        };
+        requestAnimationFrame(tick);
+      };
+
+      /* ---------------------------------------------------------------
+         Custom Cursor & Magnetic CTAs (Desktop Pointer Only)
+      --------------------------------------------------------------- */
+      if (window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches && !REDUCED_MOTION) {
+        const dot = document.getElementById('cursorDot');
+        const ring = document.getElementById('cursorRing');
+        let cx = -100, cy = -100, rx = -100, ry = -100, vis = false;
+        window.addEventListener('mousemove', (e) => {
+          cx = e.clientX; cy = e.clientY;
+          if (!vis) { vis = true; dot.style.opacity = '1'; ring.style.opacity = '1'; }
+          dot.style.transform = `translate3d(${cx}px, ${cy}px, 0) translate(-50%, -50%)`;
+        }, { passive: true });
+        const tickC = () => {
+          rx = lerp(rx, cx, 0.14); ry = lerp(ry, cy, 0.14);
+          ring.style.transform = `translate3d(${rx}px, ${ry}px, 0) translate(-50%, -50%)`;
+          requestAnimationFrame(tickC);
+        };
+        tickC();
+        document.querySelectorAll('a, button, .service-media, .acc-card, .compare-wrap').forEach((el) => {
+          el.addEventListener('mouseenter', () => ring.classList.add('is-hover'));
+          el.addEventListener('mouseleave', () => ring.classList.remove('is-hover'));
+        });
+        document.querySelectorAll('.magnetic').forEach((el) => {
+          el.addEventListener('mousemove', (e) => {
+            const r = el.getBoundingClientRect();
+            el.style.transform = `translate3d(${((e.clientX - (r.left + r.width / 2)) * 0.2).toFixed(1)}px, ${((e.clientY - (r.top + r.height / 2)) * 0.2).toFixed(1)}px, 0)`;
+          });
+          el.addEventListener('mouseleave', () => { el.style.transform = ''; });
+        });
+      }
+
+      /* ---------------------------------------------------------------
+         Reveals, Preloader, Lenis Smooth Scroll & GSAP Lab Parallax
+      --------------------------------------------------------------- */
+      const reveals = document.querySelectorAll('[data-reveal]');
+      if ('IntersectionObserver' in window && !REDUCED_MOTION) {
+        const io = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) { entry.target.classList.add('is-revealed'); io.unobserve(entry.target); }
+          });
+        }, { threshold: 0.1, rootMargin: '0px 0px -36px 0px' });
+        reveals.forEach((el) => io.observe(el));
+      } else {
+        reveals.forEach((el) => el.classList.add('is-revealed'));
+      }
+
+      const dismissPreloader = () => {
+        const fill = document.getElementById('preloaderFill');
+        if (fill) fill.style.transform = 'scaleX(1)';
+        setTimeout(() => {
+          const pre = document.getElementById('preloader');
+          if (pre) pre.classList.add('is-hidden');
+        }, 120);
+      };
+      const preSafety = setTimeout(dismissPreloader, 1400);
+
+      if (!REDUCED_MOTION) startFilmLoop();
+
+      window.addEventListener('load', () => {
+        clearTimeout(preSafety);
+        dismissPreloader();
+
+        // Optional Lenis smooth scrolling
+        let lenis = null;
+        if (typeof window.Lenis !== 'undefined' && !REDUCED_MOTION) {
+          lenis = new Lenis({ duration: 1.05, easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)), smoothWheel: true, touchMultiplier: 1.25 });
+          if (typeof window.ScrollTrigger !== 'undefined' && typeof window.gsap !== 'undefined') lenis.on('scroll', ScrollTrigger.update);
+          const raf = (t) => { lenis.raf(t); requestAnimationFrame(raf); };
+          requestAnimationFrame(raf);
+          document.querySelectorAll('a[href^="#"]').forEach((a) => {
+            a.addEventListener('click', (e) => {
+              const id = a.getAttribute('href');
+              const target = id && id !== '#' ? document.querySelector(id) : null;
+              if (target) { e.preventDefault(); lenis.scrollTo(target, { offset: id === '#home' ? 0 : -74, duration: 1.1 }); }
+            });
+          });
+        }
+
+        // Scroll progress bar, sticky nav, active link & mobile action bar
+        const progressBar = document.getElementById('scrollProgressBar');
+        const onScroll = () => {
+          const y = window.scrollY || document.documentElement.scrollTop;
+          const docH = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+          progressBar.style.width = `${(clamp(y / docH, 0, 1) * 100).toFixed(2)}%`;
+          header.classList.toggle('is-scrolled', y > 40);
+          mobileStickyBar.classList.toggle('is-visible', y > window.innerHeight * 0.72);
+
+          const sections = [
+            ['home', document.getElementById('home')],
+            ['services', document.getElementById('services')],
+            ['about', document.getElementById('about')],
+            ['accessories', document.getElementById('accessories')]
+          ];
+          let current = 'home';
+          sections.forEach(([k, s]) => { if (s && s.getBoundingClientRect().top <= window.innerHeight * 0.42) current = k; });
+          document.querySelectorAll('[data-nav]').forEach((a) => {
+            a.classList.toggle('is-active', a.dataset.nav === current || (a.dataset.nav === 'repairs' && current === 'home' && scrollFilmProgress > 0.08));
+          });
+        };
+        window.addEventListener('scroll', onScroll, { passive: true });
+        onScroll();
+
+        // Optional GSAP subtle Repair Lab parallax
+        const labBg = document.getElementById('labParallaxBg');
+        if (typeof window.gsap !== 'undefined' && typeof window.ScrollTrigger !== 'undefined' && !REDUCED_MOTION && labBg) {
+          gsap.registerPlugin(ScrollTrigger);
+          gsap.fromTo(labBg, { yPercent: -6, scale: 1.06 }, {
+            yPercent: 6, scale: 1.0, ease: 'none',
+            scrollTrigger: { trigger: '#about', start: 'top bottom', end: 'bottom top', scrub: true }
+          });
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

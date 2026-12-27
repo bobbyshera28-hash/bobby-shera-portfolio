@@ -1,0 +1,2532 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Forge Gym — Strength, Classes and Coaching</title>
+<meta name="description" content="Explore Forge Gym through a scroll-driven 3D floor tour. Squat racks, deadlift platforms, group classes and personal coaching. Concept portfolio demo.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Forge Gym — Stronger starts here">
+<meta property="og:description" content="Scroll-driven 3D gym fly-through concept featuring WebCodecs frame scrubbing, responsive plans carousel and accessible booking flows.">
+<meta property="og:image" content="https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261216_073007_fd088ed5-20f7-442a-bb2f-c7918a9896ce.png&w=1200&q=85">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Forge Gym — Stronger starts here">
+<meta name="twitter:description" content="Scroll-driven 3D gym fly-through concept built with WebCodecs, MP4Box and vanilla JS.">
+<meta name="theme-color" content="#090406">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%236D001A'/%3E%3Ctext x='32' y='44' text-anchor='middle' font-family='system-ui,sans-serif' font-weight='700' font-size='36' fill='%23fff'%3EF%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700&family=Outfit:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --stage:#090406;
+  --surface:#12080B;
+  --surface-raised:#1B0C11;
+  --border:#3A1922;
+  --burgundy:#6D001A;
+  --burgundy-hover:#8A0022;
+  --text:#FFFFFF;
+  --text-muted:rgba(255,255,255,.82);
+  --text-soft:rgba(255,255,255,.72);
+  --u:min(calc(100vw / 1440), calc(100vh / 900));
+  --s:max(calc(100vw / 1600), calc(100vh / 900));
+  --ease:cubic-bezier(.22,1,.36,1);
+  --film-filter:contrast(1.05) saturate(1.06) brightness(.94);
+  --plate:url("https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261216_073007_fd088ed5-20f7-442a-bb2f-c7918a9896ce.png&w=1920&q=85");
+  --ath:url("https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261216_073050_dd53c3b9-fb22-4501-baad-2df28fde9e1d.png&w=900&q=85");
+}
+
+*{box-sizing:border-box}
+html,body{
+  margin:0;
+  padding:0;
+  background:var(--stage);
+  color:var(--text);
+  font-family:"Outfit",system-ui,-apple-system,sans-serif;
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  overflow-x:hidden;
+}
+
+button,a,input,select,textarea{font:inherit;color:inherit}
+button{background:none;border:0;padding:0;cursor:pointer}
+a{text-decoration:none}
+[hidden]{display:none !important}
+
+:focus-visible{
+  outline:2px solid #FFFFFF;
+  outline-offset:3px;
+  border-radius:6px;
+}
+
+.sr-only{
+  position:absolute;
+  width:1px;
+  height:1px;
+  padding:0;
+  margin:-1px;
+  overflow:hidden;
+  clip:rect(0,0,0,0);
+  white-space:nowrap;
+  border:0;
+}
+
+.skip-link{
+  position:fixed;
+  top:-48px;
+  left:16px;
+  padding:10px 16px;
+  background:var(--burgundy);
+  color:#fff;
+  border-radius:8px;
+  font-size:14px;
+  font-weight:600;
+  z-index:100;
+  transition:top .15s ease;
+}
+.skip-link:focus{top:12px}
+
+/* Top scroll progress bar */
+#scrollProgress{
+  position:fixed;
+  top:0;
+  left:0;
+  height:2px;
+  width:100%;
+  background:var(--burgundy);
+  transform-origin:0 50%;
+  transform:scaleX(0);
+  z-index:40;
+  pointer-events:none;
+}
+
+/* Subtle film decoding progress indicator */
+#filmLoad{
+  position:fixed;
+  bottom:16px;
+  left:50%;
+  transform:translateX(-50%);
+  display:flex;
+  align-items:center;
+  gap:8px;
+  padding:6px 12px;
+  border-radius:8px;
+  background:rgba(18,8,11,.9);
+  border:1px solid var(--border);
+  font-size:12px;
+  color:var(--text-muted);
+  z-index:30;
+  pointer-events:none;
+  opacity:0;
+  transition:opacity .3s ease;
+}
+#filmLoad.visible{opacity:1}
+#filmLoad .bar{
+  width:64px;
+  height:3px;
+  border-radius:2px;
+  background:rgba(255,255,255,.16);
+  overflow:hidden;
+}
+#filmLoad .bar > i{
+  display:block;
+  height:100%;
+  width:0%;
+  background:var(--burgundy);
+  transition:width .15s linear;
+}
+
+/* Fixed viewport stage */
+.stage{
+  position:fixed;
+  inset:0;
+  overflow:hidden;
+  background:var(--stage);
+  z-index:1;
+}
+
+#plate,
+#film,
+#filmVideo{
+  position:fixed;
+  left:50%;
+  top:50%;
+  width:calc(1600 * var(--s));
+  height:calc(900 * var(--s));
+  transform:translate(-50%,-50%);
+  display:block;
+  pointer-events:none;
+  filter:var(--film-filter);
+}
+
+#plate{
+  background-image:var(--plate);
+  background-size:cover;
+  background-position:center;
+  background-repeat:no-repeat;
+  z-index:1;
+}
+
+#film,
+#filmVideo{
+  opacity:0;
+  transition:opacity .4s ease;
+  z-index:2;
+}
+#filmVideo{object-fit:cover}
+#film.ready,
+#filmVideo.ready{opacity:1}
+
+.vignette{
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  z-index:3;
+  background:
+    radial-gradient(ellipse 92% 72% at 50% 44%, transparent 44%, rgba(109,0,26,.22) 100%),
+    linear-gradient(180deg, rgba(8,2,4,.62) 0, transparent 18%),
+    linear-gradient(0deg, rgba(8,2,4,.58) 0, transparent 34%);
+}
+
+/* 1600x900 film-aligned scene layer */
+.scene{
+  position:fixed;
+  left:50%;
+  top:50%;
+  width:1600px;
+  height:900px;
+  transform-origin:0 0;
+  z-index:4;
+  pointer-events:none;
+}
+
+.scene > *{
+  position:absolute;
+  left:0;
+  top:0;
+  opacity:0;
+  visibility:hidden;
+  will-change:transform,opacity;
+}
+
+/* Hanging signs */
+.sign{
+  font-family:"Montserrat",system-ui,sans-serif;
+  font-weight:500;
+  letter-spacing:-.01em;
+  color:#fff;
+  text-align:center;
+  white-space:nowrap;
+  line-height:1.1;
+  transform-origin:50% 50%;
+  text-shadow:0 2px 24px rgba(0,0,0,.55);
+  pointer-events:none;
+}
+.sign small{
+  display:block;
+  font-size:.38em;
+  font-weight:500;
+  letter-spacing:.16em;
+  margin-top:8px;
+  opacity:.88;
+}
+
+/* Wall slogan */
+#wall{
+  font-family:"Montserrat",system-ui,sans-serif;
+  font-weight:600;
+  font-size:76px;
+  line-height:.96;
+  letter-spacing:-.02em;
+  color:rgba(255,255,255,.92);
+  transform-origin:0 0;
+  pointer-events:none;
+  white-space:nowrap;
+  text-shadow:0 4px 24px rgba(0,0,0,.45);
+}
+
+/* Solid obsidian-burgundy card surface */
+.card{
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:16px;
+  box-shadow:0 24px 48px rgba(0,0,0,.55);
+}
+
+/* Shared buttons (10px radius) */
+.btn{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  border-radius:10px;
+  font-family:"Outfit",system-ui,sans-serif;
+  font-weight:600;
+  white-space:nowrap;
+  transition:background .2s ease, border-color .2s ease, transform .2s var(--ease);
+}
+.btn:active{transform:scale(.98)}
+.btn-primary{
+  background:var(--burgundy);
+  color:#FFFFFF;
+}
+.btn-primary:hover{background:var(--burgundy-hover)}
+.btn-outline{
+  background:rgba(9,4,6,.68);
+  color:#FFFFFF;
+  border:1px solid rgba(255,255,255,.55);
+}
+.btn-outline:hover{
+  background:var(--surface-raised);
+  border-color:#FFFFFF;
+}
+
+/* Fixed header nav (before <main> in DOM for landmark semantics) */
+header.nav{
+  position:fixed;
+  top:0;
+  left:0;
+  right:0;
+  height:clamp(60px, calc(80 * var(--u)), 84px);
+  padding:0 clamp(16px, 2.4vw, 40px);
+  display:flex;
+  align-items:center;
+  z-index:25;
+}
+.logo{
+  font-family:"Montserrat",system-ui,sans-serif;
+  font-weight:600;
+  font-size:clamp(20px, calc(26 * var(--u)), 28px);
+  line-height:.94;
+  letter-spacing:-.02em;
+  color:#fff;
+  display:block;
+  flex-shrink:0;
+}
+.logo span{
+  display:block;
+  color:rgba(255,255,255,.84);
+}
+.nav-links{
+  margin-left:clamp(24px, 3.2vw, 48px);
+  display:flex;
+  align-items:center;
+  gap:clamp(16px, 2.2vw, 32px);
+  font-size:clamp(14px, calc(16 * var(--u)), 16px);
+  font-weight:500;
+  color:#fff;
+}
+.nav-links a,
+.nav-links button{
+  white-space:nowrap;
+  transition:opacity .2s ease;
+}
+.nav-links a:hover,
+.nav-links button:hover{opacity:.78}
+.nav-right{
+  margin-left:auto;
+  display:flex;
+  align-items:center;
+  gap:clamp(12px, 1.8vw, 24px);
+}
+.nav-login{
+  font-size:clamp(14px, calc(16 * var(--u)), 16px);
+  font-weight:500;
+  color:rgba(255,255,255,.92);
+  white-space:nowrap;
+  transition:opacity .2s ease;
+}
+.nav-login:hover{opacity:.78}
+.nav-search{
+  width:36px;
+  height:36px;
+  display:grid;
+  place-items:center;
+  color:#fff;
+  border-radius:8px;
+  transition:background .2s ease;
+}
+.nav-search:hover{background:rgba(255,255,255,.08)}
+.nav-search svg{width:20px;height:20px;display:block}
+.nav-cta{
+  height:clamp(38px, calc(44 * var(--u)), 44px);
+  padding:0 clamp(16px, 1.8vw, 24px);
+  font-size:clamp(14px, calc(15 * var(--u)), 16px);
+}
+#mobileMenuBtn{
+  display:none;
+  width:40px;
+  height:40px;
+  border-radius:10px;
+  border:1px solid rgba(255,255,255,.35);
+  background:rgba(9,4,6,.72);
+  color:#fff;
+  place-items:center;
+}
+#mobileMenuBtn svg{width:20px;height:20px;display:block}
+
+/* Strength zone card */
+#zone{
+  width:336px;
+  padding:24px;
+  transform-origin:0 50%;
+  pointer-events:none;
+}
+#zone h3{
+  margin:0;
+  font-family:"Montserrat",system-ui,sans-serif;
+  font-weight:600;
+  font-size:28px;
+  line-height:1.08;
+  letter-spacing:-.015em;
+}
+#zone p{
+  margin:8px 0 0;
+  font-size:14px;
+  line-height:1.45;
+  color:var(--text-muted);
+}
+#zone .zone-list{
+  margin:16px 0 0;
+  padding:0;
+  list-style:none;
+  display:grid;
+  gap:8px;
+  font-size:14px;
+  line-height:1.35;
+  color:rgba(255,255,255,.92);
+}
+#zone .zone-list li{
+  display:flex;
+  align-items:center;
+  gap:8px;
+}
+#zone .zone-list li::before{
+  content:"";
+  width:5px;
+  height:5px;
+  border-radius:50%;
+  background:var(--burgundy-hover);
+  flex-shrink:0;
+}
+#zone .more{
+  display:grid;
+  grid-template-rows:0fr;
+  transition:grid-template-rows .35s var(--ease);
+}
+#zone .more > div{overflow:hidden}
+#zone .more-label{
+  padding-top:16px;
+  font-size:13px;
+  font-weight:500;
+  color:var(--text-muted);
+}
+#zone.open .more{grid-template-rows:1fr}
+#zone .actions{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  margin-top:16px;
+}
+#zone .btn-explore{
+  height:40px;
+  padding:0 16px;
+  font-size:14px;
+  flex-shrink:0;
+}
+#zone .btn-coach{
+  height:40px;
+  padding:0;
+  font-size:14px;
+  max-width:0;
+  opacity:0;
+  border-width:0;
+  overflow:hidden;
+  transform:translateX(-4px);
+  pointer-events:none;
+  transition:opacity .3s var(--ease), transform .35s var(--ease), max-width .35s var(--ease), padding .35s var(--ease), border-width .2s ease;
+}
+#zone.open .btn-coach{
+  max-width:168px;
+  padding:0 16px;
+  opacity:1;
+  border-width:1px;
+  transform:translateX(0);
+  pointer-events:auto;
+}
+
+/* Membership cards fan */
+#plans{
+  display:flex;
+  align-items:flex-end;
+  gap:0;
+  perspective:1200px;
+  transform-origin:0 100%;
+  opacity:1;
+  visibility:visible;
+  pointer-events:none;
+}
+.plan{
+  position:relative;
+  width:248px;
+  flex:0 0 248px;
+  margin-right:-12px;
+  padding:16px;
+  transform-origin:50% 100%;
+  opacity:0;
+  visibility:hidden;
+  will-change:transform,opacity;
+}
+.plan:last-child{margin-right:0}
+.plan.elite{z-index:2}
+.plan.anim{transition:transform .4s var(--ease)}
+.plan.elite.lift{
+  transform:perspective(1200px) rotateY(-5deg) translateY(-12px) scale(1.06) !important;
+  transform-origin:30% 100%;
+  transition:transform .4s var(--ease);
+  z-index:5;
+}
+.plan .ph{
+  width:100%;
+  height:140px;
+  border-radius:8px;
+  background-image:var(--ath);
+  background-size:200% 200%;
+  background-repeat:no-repeat;
+  margin-bottom:12px;
+}
+.plan.core .ph{background-position:0 0}
+.plan.pro .ph{background-position:100% 0}
+.plan.elite .ph{background-position:0 100%}
+.plan .plan-head{
+  display:flex;
+  align-items:baseline;
+  justify-content:space-between;
+  gap:8px;
+}
+.plan h4{
+  margin:0;
+  font-family:"Montserrat",system-ui,sans-serif;
+  font-weight:600;
+  font-size:22px;
+  line-height:1.1;
+  letter-spacing:-.01em;
+}
+.plan .price{
+  font-size:15px;
+  font-weight:600;
+  color:#FFFFFF;
+  white-space:nowrap;
+}
+.plan .sub{
+  margin:4px 0 0;
+  font-size:12px;
+  font-weight:500;
+  color:var(--text-soft);
+}
+.plan .features{
+  margin:12px 0 16px;
+  padding:0;
+  list-style:none;
+  display:grid;
+  gap:4px;
+  font-size:13px;
+  line-height:1.38;
+  color:rgba(255,255,255,.9);
+}
+.plan .features li{
+  display:flex;
+  align-items:center;
+  gap:8px;
+}
+.plan .features li::before{
+  content:"";
+  width:4px;
+  height:4px;
+  border-radius:50%;
+  background:rgba(255,255,255,.65);
+  flex-shrink:0;
+}
+.plan .btn{
+  width:100%;
+  height:40px;
+  font-size:14px;
+}
+
+/* Mobile plans horizontal scroll-snap carousel */
+#plansMobile{
+  display:none;
+  position:fixed;
+  left:0;
+  right:0;
+  bottom:80px;
+  padding:0 16px 8px;
+  gap:12px;
+  overflow-x:auto;
+  scroll-snap-type:x mandatory;
+  -webkit-overflow-scrolling:touch;
+  z-index:16;
+  opacity:0;
+  visibility:hidden;
+  pointer-events:none;
+  transition:opacity .25s ease;
+}
+#plansMobile::-webkit-scrollbar{display:none}
+#plansMobile .plan-m{
+  flex:0 0 min(280px, 80vw);
+  scroll-snap-align:center;
+  padding:16px;
+}
+#plansMobile .ph{
+  width:100%;
+  height:128px;
+  border-radius:8px;
+  background-image:var(--ath);
+  background-size:200% 200%;
+  background-repeat:no-repeat;
+  margin-bottom:12px;
+}
+#plansMobile .plan-m.core .ph{background-position:0 0}
+#plansMobile .plan-m.pro .ph{background-position:100% 0}
+#plansMobile .plan-m.elite .ph{background-position:0 100%}
+#plansMobile .plan-head{
+  display:flex;
+  align-items:baseline;
+  justify-content:space-between;
+  gap:8px;
+}
+#plansMobile h4{
+  margin:0;
+  font-family:"Montserrat",system-ui,sans-serif;
+  font-weight:600;
+  font-size:20px;
+}
+#plansMobile .price{
+  font-size:15px;
+  font-weight:600;
+  color:#FFFFFF;
+}
+#plansMobile .sub{
+  margin:4px 0 0;
+  font-size:12px;
+  color:var(--text-soft);
+}
+#plansMobile .features{
+  margin:12px 0 16px;
+  padding:0;
+  list-style:none;
+  display:grid;
+  gap:4px;
+  font-size:13px;
+  color:rgba(255,255,255,.9);
+}
+#plansMobile .features li{
+  display:flex;
+  align-items:center;
+  gap:8px;
+}
+#plansMobile .features li::before{
+  content:"";
+  width:4px;
+  height:4px;
+  border-radius:50%;
+  background:rgba(255,255,255,.65);
+  flex-shrink:0;
+}
+#plansMobile .btn{
+  width:100%;
+  height:40px;
+  font-size:14px;
+}
+
+/* Mobile drawer menu */
+#mobileMenu{
+  position:fixed;
+  inset:0;
+  z-index:50;
+  background:rgba(9,4,6,.96);
+  display:flex;
+  flex-direction:column;
+  padding:20px 24px 32px;
+  opacity:0;
+  visibility:hidden;
+  pointer-events:none;
+  transition:opacity .25s ease, visibility .25s ease;
+}
+#mobileMenu.open{
+  opacity:1;
+  visibility:visible;
+  pointer-events:auto;
+}
+#mobileMenu .mm-head{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  margin-bottom:24px;
+}
+#mobileMenu .mm-close{
+  width:40px;
+  height:40px;
+  border-radius:10px;
+  border:1px solid var(--border);
+  background:var(--surface);
+  color:#fff;
+  display:grid;
+  place-items:center;
+  font-size:20px;
+}
+#mobileMenu nav{
+  display:grid;
+  gap:8px;
+}
+#mobileMenu nav a,
+#mobileMenu nav button{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:14px 16px;
+  border-radius:10px;
+  background:var(--surface);
+  border:1px solid var(--border);
+  font-size:16px;
+  font-weight:500;
+  text-align:left;
+}
+#mobileMenu .mm-cta{
+  margin-top:auto;
+  display:grid;
+  gap:12px;
+}
+#mobileMenu .mm-cta .btn{
+  height:48px;
+  width:100%;
+  font-size:16px;
+}
+
+/* Hero headline & direct CTAs */
+#hero{
+  position:fixed;
+  left:clamp(16px, 3vw, 40px);
+  bottom:clamp(24px, 4.5vh, 48px);
+  max-width:min(640px, calc(100vw - 88px));
+  transform-origin:0 100%;
+  z-index:15;
+  pointer-events:none;
+  will-change:transform,opacity;
+}
+#hero h1{
+  margin:0;
+  font-family:"Montserrat",system-ui,sans-serif;
+  font-weight:600;
+  font-size:clamp(38px, calc(80 * var(--u)), 84px);
+  line-height:.96;
+  letter-spacing:-.02em;
+  color:#fff;
+  transform:perspective(1400px) rotateY(10deg) rotateZ(-2deg);
+  transform-origin:0 100%;
+  text-shadow:0 4px 36px rgba(0,0,0,.45);
+}
+#hero .hero-meta{
+  margin:16px 0 0;
+  font-size:clamp(14px, calc(16 * var(--u)), 16px);
+  font-weight:400;
+  line-height:1.4;
+  color:rgba(255,255,255,.9);
+  text-shadow:0 2px 16px rgba(0,0,0,.6);
+}
+#hero .hero-actions{
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+  margin-top:16px;
+  pointer-events:auto;
+}
+#hero .hero-actions .btn{
+  height:44px;
+  padding:0 20px;
+  font-size:15px;
+}
+#scrollCue{
+  position:fixed;
+  left:50%;
+  bottom:24px;
+  transform:translateX(-50%);
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  font-size:13px;
+  font-weight:500;
+  color:rgba(255,255,255,.86);
+  text-shadow:0 2px 12px rgba(0,0,0,.7);
+  z-index:14;
+  pointer-events:none;
+  transition:opacity .25s ease;
+}
+#scrollCue svg{width:14px;height:14px;display:block}
+
+/* Overview slides */
+#over{
+  position:fixed;
+  left:50%;
+  top:50%;
+  transform:translate(-50%,-48%);
+  width:min(960px, calc(100vw - 112px));
+  text-align:center;
+  pointer-events:none;
+  z-index:16;
+}
+#s1,#s2{
+  position:absolute;
+  left:0;
+  right:0;
+  top:50%;
+  transform:translateY(-50%);
+  opacity:0;
+  visibility:hidden;
+  will-change:transform,opacity;
+}
+#s1 h2{
+  margin:0;
+  font-family:"Montserrat",system-ui,sans-serif;
+  font-weight:600;
+  font-size:clamp(36px, calc(84 * var(--u)), 88px);
+  line-height:.98;
+  letter-spacing:-.02em;
+  text-shadow:0 4px 32px rgba(0,0,0,.5);
+}
+#s1 .btn{
+  margin-top:24px;
+  height:48px;
+  padding:0 28px;
+  font-size:16px;
+}
+#s2 .lead{
+  margin:0;
+  font-weight:500;
+  font-size:clamp(16px, calc(26 * var(--u)), 28px);
+  line-height:1.25;
+  color:rgba(255,255,255,.94);
+  text-shadow:0 2px 20px rgba(0,0,0,.5);
+}
+#s2 h2{
+  margin:12px 0 0;
+  font-family:"Montserrat",system-ui,sans-serif;
+  font-weight:600;
+  font-size:clamp(30px, calc(60 * var(--u)), 64px);
+  line-height:1.02;
+  letter-spacing:-.02em;
+  text-shadow:0 4px 32px rgba(0,0,0,.5);
+}
+#s2 .tour-note{
+  margin:12px auto 0;
+  max-width:560px;
+  font-size:clamp(14px, calc(16 * var(--u)), 16px);
+  line-height:1.45;
+  color:rgba(255,255,255,.88);
+  text-shadow:0 2px 16px rgba(0,0,0,.6);
+}
+#s2 .btn{
+  margin-top:24px;
+  height:48px;
+  padding:0 28px;
+  font-size:16px;
+}
+
+/* Overview footer line with subtle Demo badge */
+footer#overFooter{
+  position:fixed;
+  left:50%;
+  bottom:44px;
+  transform:translateX(-50%);
+  width:min(960px, calc(100vw - 112px));
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  justify-content:center;
+  gap:8px 12px;
+  font-size:13.5px;
+  line-height:1.4;
+  color:rgba(255,255,255,.86);
+  text-shadow:0 2px 12px rgba(0,0,0,.7);
+  z-index:17;
+  opacity:0;
+  pointer-events:none;
+}
+.demo-badge{
+  display:inline-flex;
+  align-items:center;
+  padding:2px 8px;
+  border-radius:6px;
+  background:rgba(18,8,11,.82);
+  border:1px solid var(--border);
+  font-size:11px;
+  font-weight:500;
+  letter-spacing:.04em;
+  color:rgba(255,255,255,.78);
+}
+
+/* Overview arrows */
+#arrows{
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  z-index:18;
+  opacity:0;
+}
+#arrows button{
+  position:fixed;
+  top:50%;
+  transform:translateY(-50%);
+  width:44px;
+  height:44px;
+  border-radius:10px;
+  border:1px solid rgba(255,255,255,.5);
+  background:rgba(9,4,6,.76);
+  display:grid;
+  place-items:center;
+  color:#fff;
+  transition:background .2s ease, border-color .2s ease;
+}
+#arrows button:hover{
+  background:var(--surface-raised);
+  border-color:#fff;
+}
+#prev{left:clamp(12px, 2vw, 24px)}
+#next{right:clamp(12px, 2vw, 24px)}
+#arrows svg{width:16px;height:16px;display:block}
+
+/* Overview dots */
+#dots{
+  position:fixed;
+  left:50%;
+  bottom:20px;
+  transform:translateX(-50%);
+  display:flex;
+  align-items:center;
+  gap:8px;
+  z-index:18;
+  opacity:0;
+  pointer-events:none;
+}
+#dots button{
+  width:16px;
+  height:4px;
+  border-radius:4px;
+  background:rgba(255,255,255,.5);
+  transition:width .3s var(--ease), background .3s var(--ease);
+}
+#dots button[aria-selected="true"]{
+  width:36px;
+  background:#fff;
+}
+
+/* Bottom-right next-beat button */
+button#topDot{
+  position:fixed;
+  right:24px;
+  bottom:24px;
+  width:44px;
+  height:44px;
+  border-radius:50%;
+  background:var(--burgundy);
+  border:1px solid rgba(255,255,255,.22);
+  color:#fff;
+  display:grid;
+  place-items:center;
+  z-index:20;
+  box-shadow:0 4px 16px rgba(0,0,0,.5);
+  transition:transform .2s var(--ease), background .2s ease;
+}
+button#topDot:hover{
+  transform:scale(1.06);
+  background:var(--burgundy-hover);
+}
+button#topDot svg{
+  width:18px;
+  height:18px;
+  display:block;
+  transition:transform .3s var(--ease);
+}
+button#topDot.at-end svg{transform:rotate(180deg)}
+
+/* Modals (Booking / Visit / Login / Search) */
+.modal-backdrop{
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,.76);
+  display:grid;
+  place-items:center;
+  padding:16px;
+  z-index:60;
+  opacity:0;
+  visibility:hidden;
+  pointer-events:none;
+  transition:opacity .2s ease, visibility .2s ease;
+}
+.modal-backdrop.open{
+  opacity:1;
+  visibility:visible;
+  pointer-events:auto;
+}
+.modal{
+  width:100%;
+  max-width:440px;
+  max-height:calc(100vh - 32px);
+  overflow-y:auto;
+  padding:24px;
+  position:relative;
+}
+.modal-head{
+  display:flex;
+  align-items:flex-start;
+  justify-content:space-between;
+  gap:12px;
+  margin-bottom:16px;
+}
+.modal-head h2{
+  margin:0;
+  font-family:"Montserrat",system-ui,sans-serif;
+  font-weight:600;
+  font-size:24px;
+  line-height:1.15;
+}
+.modal-close{
+  width:36px;
+  height:36px;
+  border-radius:10px;
+  border:1px solid var(--border);
+  background:var(--surface-raised);
+  color:#fff;
+  display:grid;
+  place-items:center;
+  flex-shrink:0;
+  font-size:18px;
+}
+.modal-close:hover{border-color:rgba(255,255,255,.5)}
+.modal-sub{
+  margin:0 0 16px;
+  font-size:14px;
+  line-height:1.45;
+  color:var(--text-muted);
+}
+.form-grid{display:grid;gap:12px}
+.field label{
+  display:block;
+  margin-bottom:6px;
+  font-size:13px;
+  font-weight:500;
+  color:rgba(255,255,255,.92);
+}
+.field input,
+.field select{
+  width:100%;
+  min-height:44px;
+  padding:10px 12px;
+  border-radius:10px;
+  border:1px solid var(--border);
+  background:#090406;
+  color:#fff;
+  font-size:15px;
+}
+.field input:focus,
+.field select:focus{
+  border-color:var(--burgundy-hover);
+  outline:none;
+}
+.form-error{
+  min-height:18px;
+  font-size:13px;
+  color:#ff9bb0;
+}
+.modal-actions{
+  display:grid;
+  gap:8px;
+  margin-top:8px;
+}
+.modal-actions .btn{
+  height:44px;
+  width:100%;
+  font-size:15px;
+}
+.info-list{
+  display:grid;
+  gap:12px;
+  margin:0 0 20px;
+}
+.info-row{
+  padding:12px 14px;
+  border-radius:10px;
+  background:#090406;
+  border:1px solid var(--border);
+}
+.info-row small{
+  display:block;
+  font-size:12px;
+  color:var(--text-soft);
+  margin-bottom:2px;
+}
+.info-row span{
+  font-size:15px;
+  font-weight:500;
+  color:#fff;
+}
+.success-box{
+  padding:16px;
+  border-radius:12px;
+  background:var(--surface-raised);
+  border:1px solid var(--border);
+  font-size:14px;
+  line-height:1.5;
+  color:rgba(255,255,255,.94);
+}
+.success-box strong{display:block;margin-bottom:6px;font-size:15px}
+.search-results{
+  display:grid;
+  gap:8px;
+  margin-top:12px;
+}
+.search-item{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:12px 16px;
+  border-radius:10px;
+  border:1px solid var(--border);
+  background:#090406;
+  text-align:left;
+  font-size:14px;
+  transition:background .15s ease, border-color .15s ease;
+}
+.search-item:hover{
+  background:var(--surface-raised);
+  border-color:rgba(255,255,255,.35);
+}
+.search-item small{
+  color:var(--text-soft);
+  font-size:12px;
+}
+
+/* Scroll track */
+#track{
+  height:900vh;
+  width:100%;
+  position:relative;
+  z-index:0;
+  pointer-events:none;
+}
+
+/* Responsive: tablet & mobile */
+@media (max-width:960px){
+  .nav-links,.nav-login,.nav-search{display:none}
+  #mobileMenuBtn{display:grid}
+}
+
+@media (max-width:680px){
+  #plans{display:none !important}
+  #plansMobile{display:flex}
+  #hero{
+    left:16px;
+    right:16px;
+    max-width:none;
+    bottom:80px;
+  }
+  #hero h1{
+    transform:none;
+    font-size:clamp(36px, 11vw, 52px);
+  }
+  #scrollCue{
+    left:16px;
+    transform:none;
+    bottom:28px;
+  }
+  #over{width:calc(100vw - 32px)}
+  #arrows button{
+    width:38px;
+    height:38px;
+    top:auto;
+    bottom:20px;
+    transform:none;
+  }
+  #prev{left:16px}
+  #next{left:64px;right:auto}
+  #dots{bottom:37px}
+  footer#overFooter{
+    bottom:72px;
+    width:calc(100vw - 32px);
+    font-size:12.5px;
+  }
+  button#topDot{
+    right:16px;
+    bottom:20px;
+    width:40px;
+    height:40px;
+  }
+}
+
+/* Landscape short phones */
+@media (max-height:480px){
+  #hero{bottom:20px}
+  #hero h1{font-size:32px;transform:none}
+  #hero .hero-meta{margin-top:8px;font-size:13px}
+  #hero .hero-actions{margin-top:10px}
+  #hero .hero-actions .btn{height:36px;font-size:14px}
+  #scrollCue{display:none}
+}
+
+/* Full reduced motion support */
+@media (prefers-reduced-motion:reduce){
+  *{transition:none !important;animation:none !important}
+  #hero h1,#wall,#zone,.plan{transform:none !important}
+}
+</style>
+</head>
+<body>
+
+<a href="#hero" class="skip-link">Skip to content</a>
+<div id="scrollProgress" aria-hidden="true"></div>
+<div id="filmLoad" role="status" aria-live="polite">
+  <span>Loading tour</span>
+  <span class="bar"><i id="filmLoadBar"></i></span>
+</div>
+
+<header class="nav" id="siteHeader">
+  <a href="#top" class="logo" id="logoLink">Forge<span>Gym</span></a>
+  <nav class="nav-links" aria-label="Primary">
+    <a href="#top" data-jump="0">Home</a>
+    <a href="#strength" data-jump="4.6">Strength</a>
+    <a href="#plans" data-jump="7.0">Plans</a>
+    <button type="button" id="navTourBtn">Tour</button>
+    <button type="button" id="navVisitBtn">Visit</button>
+  </nav>
+  <div class="nav-right">
+    <button type="button" class="nav-login" id="navLoginBtn">Login</button>
+    <button type="button" class="nav-search" id="navSearchBtn" aria-label="Search site">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/>
+        <line x1="16" y1="16" x2="21" y2="21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+    </button>
+    <button type="button" class="btn btn-primary nav-cta" data-open-booking="trial">Start free trial</button>
+    <button type="button" id="mobileMenuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu">
+      <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="siteMain">
+  <div class="stage" id="top">
+    <div id="plate" aria-hidden="true"></div>
+    <canvas id="film" width="1280" height="720" aria-hidden="true"></canvas>
+    <video id="filmVideo" muted playsinline preload="metadata" aria-hidden="true"></video>
+    <div class="vignette" aria-hidden="true"></div>
+
+    <div class="scene" id="scene">
+      <div id="signA" class="sign">Forge Gym<small>Performance</small></div>
+      <div id="signB" class="sign">Earn<br>every rep</div>
+      <div id="wall">Every<br>rep</div>
+
+      <section id="zone" class="card" aria-label="Strength zone" inert>
+        <h3>Strength<br>zone</h3>
+        <p>Racks, platforms and coaches on the floor every hour.</p>
+        <ul class="zone-list">
+          <li>Squat and power racks</li>
+          <li>Deadlift platforms</li>
+          <li>Barbells, plates and dumbbells</li>
+        </ul>
+        <div class="more" id="zoneMore">
+          <div>
+            <div class="more-label">Start a program with a coach</div>
+          </div>
+        </div>
+        <div class="actions">
+          <button type="button" class="btn btn-primary btn-explore" id="zoneExplore" aria-expanded="false" aria-controls="zoneMore">Explore</button>
+          <button type="button" class="btn btn-outline btn-coach" data-open-booking="tour">Book a free tour</button>
+        </div>
+      </section>
+
+      <section id="plans" aria-label="Memberships" inert>
+        <div class="plan card core" data-plan="core">
+          <div class="ph" aria-hidden="true"></div>
+          <div class="plan-head">
+            <h4>Core</h4>
+            <span class="price">$49/mo</span>
+          </div>
+          <div class="sub">Gym floor access · Monthly / Annual</div>
+          <ul class="features">
+            <li>Full gym floor access</li>
+            <li>Locker rooms</li>
+            <li>Open 5 am to 11 pm</li>
+          </ul>
+          <button type="button" class="btn btn-outline" data-open-booking="trial" data-plan="Core">Start free trial</button>
+        </div>
+        <div class="plan card pro" data-plan="pro">
+          <div class="ph" aria-hidden="true"></div>
+          <div class="plan-head">
+            <h4>Pro</h4>
+            <span class="price">$79/mo</span>
+          </div>
+          <div class="sub">Classes and gym · Monthly / Annual</div>
+          <ul class="features">
+            <li>Everything in Core</li>
+            <li>Group classes</li>
+            <li>Floor coach guidance</li>
+          </ul>
+          <button type="button" class="btn btn-outline" data-open-booking="trial" data-plan="Pro">Start free trial</button>
+        </div>
+        <div class="plan card elite" id="elite" data-plan="elite">
+          <div class="ph" aria-hidden="true"></div>
+          <div class="plan-head">
+            <h4>Elite</h4>
+            <span class="price">$129/mo</span>
+          </div>
+          <div class="sub">Unlimited access · Monthly / Annual</div>
+          <ul class="features">
+            <li>Everything in Pro</li>
+            <li>Personal coaching</li>
+            <li>Recovery access</li>
+          </ul>
+          <button type="button" class="btn btn-primary" data-open-booking="trial" data-plan="Elite">Start free trial</button>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <!-- Mobile horizontal swipeable plans -->
+  <section id="plansMobile" aria-label="Memberships" inert>
+    <div class="plan-m card core">
+      <div class="ph" aria-hidden="true"></div>
+      <div class="plan-head">
+        <h4>Core</h4>
+        <span class="price">$49/mo</span>
+      </div>
+      <div class="sub">Gym floor access · Monthly / Annual</div>
+      <ul class="features">
+        <li>Full gym floor access</li>
+        <li>Locker rooms</li>
+        <li>Open 5 am to 11 pm</li>
+      </ul>
+      <button type="button" class="btn btn-outline" data-open-booking="trial" data-plan="Core">Start free trial</button>
+    </div>
+    <div class="plan-m card pro">
+      <div class="ph" aria-hidden="true"></div>
+      <div class="plan-head">
+        <h4>Pro</h4>
+        <span class="price">$79/mo</span>
+      </div>
+      <div class="sub">Classes and gym · Monthly / Annual</div>
+      <ul class="features">
+        <li>Everything in Core</li>
+        <li>Group classes</li>
+        <li>Floor coach guidance</li>
+      </ul>
+      <button type="button" class="btn btn-outline" data-open-booking="trial" data-plan="Pro">Start free trial</button>
+    </div>
+    <div class="plan-m card elite">
+      <div class="ph" aria-hidden="true"></div>
+      <div class="plan-head">
+        <h4>Elite</h4>
+        <span class="price">$129/mo</span>
+      </div>
+      <div class="sub">Unlimited access · Monthly / Annual</div>
+      <ul class="features">
+        <li>Everything in Pro</li>
+        <li>Personal coaching</li>
+        <li>Recovery access</li>
+      </ul>
+      <button type="button" class="btn btn-primary" data-open-booking="trial" data-plan="Elite">Start free trial</button>
+    </div>
+  </section>
+
+  <section id="hero" aria-label="Introduction">
+    <h1>Stronger<br>starts<br>here</h1>
+    <p class="hero-meta">Downtown Studio · Open 5 am to 11 pm</p>
+    <div class="hero-actions">
+      <button type="button" class="btn btn-primary" data-open-booking="trial">Start free trial</button>
+      <button type="button" class="btn btn-outline" data-open-booking="tour">Book a free tour</button>
+    </div>
+  </section>
+
+  <div id="scrollCue" aria-hidden="true">
+    <span>Scroll to explore</span>
+    <svg viewBox="0 0 16 16"><path d="M8 3v10m0 0-4-4m4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </div>
+
+  <section id="over" aria-label="Overview slides" inert>
+    <div id="s1" role="tabpanel" aria-labelledby="dot0">
+      <h2>Outwork<br>yesterday</h2>
+      <button type="button" class="btn btn-outline" data-open-booking="trial">Start free trial</button>
+    </div>
+    <div id="s2" role="tabpanel" aria-labelledby="dot1">
+      <p class="lead">See every zone before<br>your first visit</p>
+      <h2>Book a free tour</h2>
+      <p class="tour-note">Walk through the zones, meet the coaches and check the locker rooms</p>
+      <button type="button" class="btn btn-primary" data-open-booking="tour">Book a free tour</button>
+    </div>
+  </section>
+
+  <footer id="overFooter" aria-label="Location and contact">
+    <span>42 Mercer Street, Downtown Studio · hello@forgegym.example</span>
+    <span class="demo-badge">Concept design · Demo</span>
+  </footer>
+
+  <div id="arrows" aria-label="Overview slide controls" inert>
+    <button type="button" id="prev" aria-label="Previous slide">
+      <svg viewBox="0 0 18 18" aria-hidden="true"><path d="M11.5 3.5 6 9l5.5 5.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+    <button type="button" id="next" aria-label="Next slide">
+      <svg viewBox="0 0 18 18" aria-hidden="true"><path d="M6.5 3.5 12 9l-5.5 5.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+  </div>
+
+  <div id="dots" role="tablist" aria-label="Overview slides" inert>
+    <button type="button" id="dot0" role="tab" aria-selected="true" aria-controls="s1" data-slide="0" aria-label="Slide 1: Outwork yesterday"></button>
+    <button type="button" id="dot1" role="tab" aria-selected="false" aria-controls="s2" data-slide="1" aria-label="Slide 2: Book a free tour"></button>
+  </div>
+
+  <button type="button" id="topDot" aria-label="Scroll to next section" title="Next section">
+    <svg viewBox="0 0 18 18" aria-hidden="true"><path d="M4.5 6.5 9 11l4.5-4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </button>
+
+  <div id="track" aria-hidden="true"></div>
+</main>
+
+<!-- Mobile Drawer -->
+<div id="mobileMenu" role="dialog" aria-modal="true" aria-label="Navigation menu" inert>
+  <div class="mm-head">
+    <span class="logo">Forge<span>Gym</span></span>
+    <button type="button" class="mm-close" id="mobileMenuClose" aria-label="Close menu">&times;</button>
+  </div>
+  <nav aria-label="Mobile navigation">
+    <a href="#top" data-jump="0" data-close-menu>Home</a>
+    <a href="#strength" data-jump="4.6" data-close-menu>Strength zone</a>
+    <a href="#plans" data-jump="7.0" data-close-menu>Membership plans</a>
+    <button type="button" id="mobileTourBtn" data-close-menu>Book a free tour</button>
+    <button type="button" id="mobileVisitBtn" data-close-menu>Location &amp; hours</button>
+    <button type="button" data-open-search data-close-menu>Search</button>
+    <button type="button" data-open-login data-close-menu>Member login</button>
+  </nav>
+  <div class="mm-cta">
+    <button type="button" class="btn btn-primary" data-open-booking="trial" data-close-menu>Start free trial</button>
+    <button type="button" class="btn btn-outline" data-open-booking="tour" data-close-menu>Book a free tour</button>
+  </div>
+</div>
+
+<!-- Booking / Free Trial / Tour Modal -->
+<div class="modal-backdrop" id="bookingModal" role="dialog" aria-modal="true" aria-labelledby="bookingTitle" inert>
+  <div class="modal card">
+    <div class="modal-head">
+      <h2 id="bookingTitle">Start free trial</h2>
+      <button type="button" class="modal-close" data-close-modal aria-label="Close modal">&times;</button>
+    </div>
+    <p class="modal-sub" id="bookingSub">Pick a preferred window and we will hold your spot.</p>
+    <form id="bookingForm" class="form-grid" novalidate>
+      <div class="field">
+        <label for="bkType">Request</label>
+        <select id="bkType" name="type">
+          <option value="trial">Start free trial</option>
+          <option value="tour">Book a free tour</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="bkName">Full name</label>
+        <input id="bkName" name="name" type="text" autocomplete="name" placeholder="Alex Rivera" required>
+      </div>
+      <div class="field">
+        <label for="bkEmail">Email</label>
+        <input id="bkEmail" name="email" type="email" autocomplete="email" placeholder="alex@example.com" required>
+      </div>
+      <div class="field">
+        <label for="bkTime">Preferred time</label>
+        <select id="bkTime" name="time">
+          <option value="Morning (5 am – 9 am)">Morning (5 am – 9 am)</option>
+          <option value="Midday (9 am – 4 pm)">Midday (9 am – 4 pm)</option>
+          <option value="Evening (4 pm – 11 pm)">Evening (4 pm – 11 pm)</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="bkPlan">Plan interest</label>
+        <select id="bkPlan" name="plan">
+          <option value="Not sure yet">Not sure yet</option>
+          <option value="Core ($49/mo)">Core ($49/mo)</option>
+          <option value="Pro ($79/mo)">Pro ($79/mo)</option>
+          <option value="Elite ($129/mo)">Elite ($129/mo)</option>
+        </select>
+      </div>
+      <div class="form-error" id="bkError" role="alert"></div>
+      <div class="modal-actions">
+        <button type="submit" class="btn btn-primary" id="bkSubmit">Request free trial</button>
+      </div>
+    </form>
+    <div id="bookingDone" hidden>
+      <div class="success-box" id="bookingSummary"></div>
+      <div class="modal-actions" style="margin-top:16px">
+        <button type="button" class="btn btn-primary" data-close-modal>Back to tour</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Visit / Location & Hours Modal -->
+<div class="modal-backdrop" id="visitModal" role="dialog" aria-modal="true" aria-labelledby="visitTitle" inert>
+  <div class="modal card">
+    <div class="modal-head">
+      <h2 id="visitTitle">Visit Forge Gym</h2>
+      <button type="button" class="modal-close" data-close-modal aria-label="Close modal">&times;</button>
+    </div>
+    <p class="modal-sub">Stop by for a walkthrough of the strength floor, classes and locker rooms.</p>
+    <div class="info-list">
+      <div class="info-row">
+        <small>Location</small>
+        <span>42 Mercer Street, Downtown Studio</span>
+      </div>
+      <div class="info-row">
+        <small>Hours</small>
+        <span>Open daily · 5 am to 11 pm</span>
+      </div>
+      <div class="info-row">
+        <small>Contact</small>
+        <span>hello@forgegym.example</span>
+      </div>
+    </div>
+    <div class="modal-actions">
+      <button type="button" class="btn btn-primary" data-open-booking="tour">Book a free tour</button>
+      <button type="button" class="btn btn-outline" data-open-booking="trial">Start free trial</button>
+    </div>
+  </div>
+</div>
+
+<!-- Login Modal -->
+<div class="modal-backdrop" id="loginModal" role="dialog" aria-modal="true" aria-labelledby="loginTitle" inert>
+  <div class="modal card">
+    <div class="modal-head">
+      <h2 id="loginTitle">Member login</h2>
+      <button type="button" class="modal-close" data-close-modal aria-label="Close modal">&times;</button>
+    </div>
+    <p class="modal-sub">Sign in to view your schedule, coaching check-ins and plan details.</p>
+    <form id="loginForm" class="form-grid" novalidate>
+      <div class="field">
+        <label for="lgEmail">Email</label>
+        <input id="lgEmail" type="email" autocomplete="username" placeholder="member@forgegym.example" required>
+      </div>
+      <div class="field">
+        <label for="lgPass">Password</label>
+        <input id="lgPass" type="password" autocomplete="current-password" placeholder="Enter password" required>
+      </div>
+      <div class="form-error" id="lgError" role="alert"></div>
+      <div class="modal-actions">
+        <button type="submit" class="btn btn-primary">Sign in</button>
+        <button type="button" class="btn btn-outline" data-open-booking="trial">New here? Start free trial</button>
+      </div>
+    </form>
+    <div id="loginDone" hidden>
+      <div class="success-box">
+        <strong>Signed in — portfolio demo mode</strong>
+        Authentication is simulated for this concept preview. No credentials were sent.
+      </div>
+      <div class="modal-actions" style="margin-top:16px">
+        <button type="button" class="btn btn-primary" data-close-modal>Continue exploring</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Search Modal -->
+<div class="modal-backdrop" id="searchModal" role="dialog" aria-modal="true" aria-labelledby="searchTitle" inert>
+  <div class="modal card">
+    <div class="modal-head">
+      <h2 id="searchTitle">Jump to section</h2>
+      <button type="button" class="modal-close" data-close-modal aria-label="Close modal">&times;</button>
+    </div>
+    <div class="field">
+      <label for="searchInput" class="sr-only">Search sections</label>
+      <input id="searchInput" type="search" placeholder="Search strength, plans, tour, hours…">
+    </div>
+    <div class="search-results" id="searchResults"></div>
+  </div>
+</div>
+
+<script>
+(() => {
+  'use strict';
+
+  const FILM_URL = 'https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20261216_075950_92b83b6a-b2f5-4cc9-8670-b633e9ff612d.mp4';
+  const REEL = 9.8;
+  const KEYS = [[0,0],[4.3,3.62],[6.0,3.95],[7.0,4.3],[7.6,4.45],[8.6,5.96],[9.8,6.12]];
+  const VP = {x:800, y:455};
+
+  // Native 720p canvas backing resolution matching decoded frames (no wasteful upscaling)
+  const CANVAS_W = 1280;
+  const CANVAS_H = 720;
+
+  // Elements
+  const siteHeader = document.getElementById('siteHeader');
+  const siteMain = document.getElementById('siteMain');
+  const scrollProgress = document.getElementById('scrollProgress');
+  const filmLoad = document.getElementById('filmLoad');
+  const filmLoadBar = document.getElementById('filmLoadBar');
+  const plate = document.getElementById('plate');
+  const canvas = document.getElementById('film');
+  const ctx = canvas.getContext('2d', {alpha:false});
+  const video = document.getElementById('filmVideo');
+  const scene = document.getElementById('scene');
+  const signA = document.getElementById('signA');
+  const signB = document.getElementById('signB');
+  const wall = document.getElementById('wall');
+  const zone = document.getElementById('zone');
+  const zoneExplore = document.getElementById('zoneExplore');
+  const plans = document.getElementById('plans');
+  const plansMobile = document.getElementById('plansMobile');
+  const planCards = Array.from(plans.querySelectorAll('.plan'));
+  const eliteCard = document.getElementById('elite');
+  const hero = document.getElementById('hero');
+  const scrollCue = document.getElementById('scrollCue');
+  const over = document.getElementById('over');
+  const s1 = document.getElementById('s1');
+  const s2 = document.getElementById('s2');
+  const overFooter = document.getElementById('overFooter');
+  const arrows = document.getElementById('arrows');
+  const prevBtn = document.getElementById('prev');
+  const nextBtn = document.getElementById('next');
+  const dotsWrap = document.getElementById('dots');
+  const dots = Array.from(dotsWrap.querySelectorAll('button'));
+  const topDot = document.getElementById('topDot');
+
+  const reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+  let reducedMotion = reducedMotionQuery.matches;
+  reducedMotionQuery.addEventListener?.('change', e => {
+    reducedMotion = e.matches;
+    scheduleTick();
+  });
+
+  // Math helpers
+  const clamp = (v, a = 0, b = 1) => v < a ? a : (v > b ? b : v);
+  const lin = (t, a, b) => clamp((t - a) / (b - a));
+  const mix = (a, b, t) => a + (b - a) * t;
+  const easeOut = x => 1 - Math.pow(1 - x, 3);
+  const easeIn = x => x * x * x;
+  const easeIO = x => x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+
+  function show(el, op, tf){
+    op = clamp(op);
+    el.style.opacity = op.toFixed(4);
+    el.style.visibility = op < 0.01 ? 'hidden' : 'visible';
+    if (tf !== undefined) el.style.transform = tf;
+  }
+
+  function mapFilmTime(t){
+    if (t <= KEYS[0][0]) return KEYS[0][1];
+    for (let i = 1; i < KEYS.length; i++){
+      const [t1, f1] = KEYS[i];
+      if (t <= t1){
+        const [t0, f0] = KEYS[i - 1];
+        return mix(f0, f1, (t - t0) / (t1 - t0));
+      }
+    }
+    return KEYS[KEYS.length - 1][1];
+  }
+
+  function setInert(el, isHidden){
+    if (isHidden) el.setAttribute('inert', '');
+    else el.removeAttribute('inert');
+  }
+
+  // Viewport sizing
+  let S = 1, VW = 1600, VX0 = 0, isMobileLayout = false;
+  function measure(){
+    const iw = window.innerWidth;
+    const ih = window.innerHeight;
+    S = Math.max(iw / 1600, ih / 900);
+    VW = iw / S;
+    VX0 = 800 - VW / 2;
+    isMobileLayout = iw <= 680;
+    scene.style.transform = `translate(${(-800 * S).toFixed(2)}px, ${(-450 * S).toFixed(2)}px) scale(${S.toFixed(5)})`;
+  }
+  function fx(x, w, pad = 24){
+    return Math.min(Math.max(x, VX0 + pad), VX0 + VW - w - pad);
+  }
+  measure();
+
+  // Scroll state + idle-pausing rAF loop
+  let target = 0, p = 0, currentT = 0, lastScrollDir = 1;
+  let rafId = 0, lastTime = performance.now();
+  let slideManual = null;
+  let slideMix = 0;
+
+  function readScroll(){
+    const max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+    target = clamp(window.scrollY / max, 0, 1);
+  }
+
+  function scheduleTick(){
+    if (!rafId){
+      lastTime = performance.now();
+      rafId = requestAnimationFrame(tick);
+    }
+  }
+
+  readScroll();
+  p = target;
+  currentT = p * REEL;
+
+  window.addEventListener('scroll', () => {
+    readScroll();
+    scheduleTick();
+  }, {passive:true});
+
+  window.addEventListener('resize', () => {
+    measure();
+    readScroll();
+    render(currentT);
+    scheduleTick();
+  }, {passive:true});
+
+  function jumpToReel(t){
+    const max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+    const frac = clamp(t / REEL, 0, 1);
+    target = frac;
+    window.scrollTo({top: frac * max, behavior: reducedMotion ? 'auto' : 'smooth'});
+  }
+
+  function jumpToTour(){
+    slideManual = 1;
+    jumpToReel(9.4);
+    scheduleTick();
+  }
+
+  document.querySelectorAll('[data-jump]').forEach(el => {
+    el.addEventListener('click', e => {
+      e.preventDefault();
+      jumpToReel(parseFloat(el.getAttribute('data-jump')));
+    });
+  });
+  document.getElementById('logoLink').addEventListener('click', e => {
+    e.preventDefault();
+    jumpToReel(0);
+  });
+  document.getElementById('navTourBtn').addEventListener('click', jumpToTour);
+  document.getElementById('mobileTourBtn').addEventListener('click', jumpToTour);
+
+  const stops = [0, 4.6, 7.0, 9.4];
+  topDot.addEventListener('click', () => {
+    const next = stops.find(s => s > currentT + 0.45);
+    if (next === 9.4) slideManual = 1;
+    jumpToReel(next !== undefined ? next : 0);
+    scheduleTick();
+  });
+
+  // Zone card expand toggle (accessible aria-expanded + Explore / Less label)
+  let zonePinned = false;
+  function setZoneOpen(open){
+    zone.classList.toggle('open', open);
+    zoneExplore.setAttribute('aria-expanded', open ? 'true' : 'false');
+    zoneExplore.textContent = open ? 'Less' : 'Explore';
+  }
+  zone.addEventListener('mouseenter', () => {
+    if (zone.style.pointerEvents === 'auto') setZoneOpen(true);
+  });
+  zone.addEventListener('mouseleave', () => {
+    if (!zonePinned) setZoneOpen(false);
+  });
+  zoneExplore.addEventListener('click', () => {
+    zonePinned = !zonePinned;
+    setZoneOpen(zonePinned);
+  });
+
+  // Subtle Elite card hover lift
+  let eliteAnimTimer = 0;
+  function setEliteLift(on){
+    if (on && (reducedMotion || !(currentT > 6.4 && currentT < 7.4))) return;
+    if (on === eliteCard.classList.contains('lift')) return;
+    clearTimeout(eliteAnimTimer);
+    eliteCard.classList.add('anim');
+    eliteCard.classList.toggle('lift', on);
+    if (!on){
+      eliteAnimTimer = setTimeout(() => eliteCard.classList.remove('anim'), 420);
+    }
+  }
+  eliteCard.addEventListener('mouseenter', () => setEliteLift(true));
+  eliteCard.addEventListener('mouseleave', () => setEliteLift(false));
+
+  // Overview slide controls
+  function setManualSlide(idx){
+    slideManual = clamp(idx, 0, 1);
+    scheduleTick();
+  }
+  prevBtn.addEventListener('click', () => setManualSlide(0));
+  nextBtn.addEventListener('click', () => setManualSlide(1));
+  dots.forEach((d, idx) => {
+    d.addEventListener('click', () => setManualSlide(idx));
+    d.addEventListener('keydown', e => {
+      if (e.key === 'ArrowRight' || e.key === 'ArrowLeft'){
+        e.preventDefault();
+        const nextIdx = e.key === 'ArrowRight' ? 1 : 0;
+        setManualSlide(nextIdx);
+        dots[nextIdx].focus();
+      }
+    });
+  });
+
+  // Modals & Mobile Drawer (with background inert isolation)
+  let lastFocused = null;
+  const mobileMenu = document.getElementById('mobileMenu');
+  const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+  const mobileMenuClose = document.getElementById('mobileMenuClose');
+  const bookingModal = document.getElementById('bookingModal');
+  const bookingForm = document.getElementById('bookingForm');
+  const bookingDone = document.getElementById('bookingDone');
+  const bookingTitle = document.getElementById('bookingTitle');
+  const bookingSub = document.getElementById('bookingSub');
+  const bkType = document.getElementById('bkType');
+  const bkName = document.getElementById('bkName');
+  const bkEmail = document.getElementById('bkEmail');
+  const bkTime = document.getElementById('bkTime');
+  const bkPlan = document.getElementById('bkPlan');
+  const bkError = document.getElementById('bkError');
+  const bkSubmit = document.getElementById('bkSubmit');
+  const bookingSummary = document.getElementById('bookingSummary');
+  const visitModal = document.getElementById('visitModal');
+  const loginModal = document.getElementById('loginModal');
+  const loginForm = document.getElementById('loginForm');
+  const loginDone = document.getElementById('loginDone');
+  const lgEmail = document.getElementById('lgEmail');
+  const lgPass = document.getElementById('lgPass');
+  const lgError = document.getElementById('lgError');
+  const searchModal = document.getElementById('searchModal');
+  const searchInput = document.getElementById('searchInput');
+  const searchResults = document.getElementById('searchResults');
+  const allModals = [bookingModal, visitModal, loginModal, searchModal];
+
+  function setPageInert(lock){
+    setInert(siteHeader, lock);
+    setInert(siteMain, lock);
+  }
+
+  function closeAllModals(restoreFocus = true){
+    allModals.forEach(m => {
+      m.classList.remove('open');
+      setInert(m, true);
+    });
+    if (!mobileMenu.classList.contains('open')){
+      setPageInert(false);
+    }
+    if (restoreFocus && lastFocused && lastFocused.focus){
+      lastFocused.focus();
+      lastFocused = null;
+    }
+  }
+
+  function openModal(modal, focusEl){
+    if (!lastFocused) lastFocused = document.activeElement;
+    allModals.forEach(m => {
+      m.classList.remove('open');
+      setInert(m, true);
+    });
+    mobileMenu.classList.remove('open');
+    setInert(mobileMenu, true);
+    mobileMenuBtn.setAttribute('aria-expanded', 'false');
+
+    setPageInert(true);
+    setInert(modal, false);
+    modal.classList.add('open');
+    setTimeout(() => focusEl && focusEl.focus(), 40);
+  }
+
+  const PLAN_LABELS = {
+    Core: 'Core ($49/mo)',
+    Pro: 'Pro ($79/mo)',
+    Elite: 'Elite ($129/mo)'
+  };
+
+  function openBooking(mode = 'trial', plan = ''){
+    const isTour = mode === 'tour';
+    bkType.value = isTour ? 'tour' : 'trial';
+    bookingTitle.textContent = isTour ? 'Book a free tour' : 'Start free trial';
+    bookingSub.textContent = isTour
+      ? 'Walk through the zones, meet the coaches and check the locker rooms.'
+      : 'Pick a preferred window and we will hold your spot.';
+    bkSubmit.textContent = isTour ? 'Confirm tour request' : 'Request free trial';
+    bkPlan.value = PLAN_LABELS[plan] || 'Not sure yet';
+    bkError.textContent = '';
+    bookingForm.hidden = false;
+    bookingDone.hidden = true;
+    openModal(bookingModal, bkName);
+  }
+
+  function openMobileMenu(){
+    lastFocused = document.activeElement;
+    setPageInert(true);
+    setInert(mobileMenu, false);
+    mobileMenu.classList.add('open');
+    mobileMenuBtn.setAttribute('aria-expanded', 'true');
+    setTimeout(() => mobileMenuClose.focus(), 40);
+  }
+  function closeMobileMenu(restoreFocus = true){
+    if (!mobileMenu.classList.contains('open')) return;
+    mobileMenu.classList.remove('open');
+    setInert(mobileMenu, true);
+    mobileMenuBtn.setAttribute('aria-expanded', 'false');
+    if (!allModals.some(m => m.classList.contains('open'))){
+      setPageInert(false);
+    }
+    if (restoreFocus && lastFocused && lastFocused.focus){
+      lastFocused.focus();
+      lastFocused = null;
+    }
+  }
+
+  mobileMenuBtn.addEventListener('click', openMobileMenu);
+  mobileMenuClose.addEventListener('click', () => closeMobileMenu(true));
+  document.querySelectorAll('[data-close-menu]').forEach(el => {
+    el.addEventListener('click', () => closeMobileMenu(false));
+  });
+
+  document.querySelectorAll('[data-open-booking]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      openBooking(btn.getAttribute('data-open-booking'), btn.getAttribute('data-plan') || '');
+    });
+  });
+
+  function openVisit(){
+    openModal(visitModal, visitModal.querySelector('.modal-close'));
+  }
+  document.getElementById('navVisitBtn').addEventListener('click', openVisit);
+  document.getElementById('mobileVisitBtn').addEventListener('click', openVisit);
+
+  function openLogin(){
+    lgError.textContent = '';
+    loginForm.hidden = false;
+    loginDone.hidden = true;
+    openModal(loginModal, lgEmail);
+  }
+  document.getElementById('navLoginBtn').addEventListener('click', openLogin);
+  document.querySelectorAll('[data-open-login]').forEach(b => b.addEventListener('click', openLogin));
+
+  const searchItems = [
+    { label: 'Home', hint: 'Top hero', action: () => jumpToReel(0) },
+    { label: 'Strength zone', hint: 'Racks, platforms & dumbbells', action: () => jumpToReel(4.6) },
+    { label: 'Membership plans', hint: 'Core, Pro & Elite', action: () => jumpToReel(7.0) },
+    { label: 'Overview', hint: 'Full gym floor cutaway', action: () => { slideManual = 0; jumpToReel(8.3); scheduleTick(); } },
+    { label: 'Book a free tour', hint: 'Visit & walkthrough', action: () => openBooking('tour') },
+    { label: 'Start free trial', hint: 'Request a session', action: () => openBooking('trial') },
+    { label: 'Location & hours', hint: '42 Mercer Street · 5 am – 11 pm', action: openVisit }
+  ];
+
+  // Safe DOM rendering (no innerHTML)
+  function renderSearch(q){
+    const needle = (q || '').trim().toLowerCase();
+    const list = searchItems.filter(it => !needle || it.label.toLowerCase().includes(needle) || it.hint.toLowerCase().includes(needle));
+    searchResults.replaceChildren();
+    list.forEach(it => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'search-item';
+      const title = document.createElement('span');
+      title.textContent = it.label;
+      const hint = document.createElement('small');
+      hint.textContent = it.hint;
+      btn.append(title, hint);
+      btn.addEventListener('click', () => {
+        closeAllModals(false);
+        it.action();
+      });
+      searchResults.appendChild(btn);
+    });
+    if (!list.length){
+      const empty = document.createElement('p');
+      empty.className = 'modal-sub';
+      empty.textContent = 'No matching section found.';
+      searchResults.appendChild(empty);
+    }
+  }
+  function openSearch(){
+    searchInput.value = '';
+    renderSearch('');
+    openModal(searchModal, searchInput);
+  }
+  document.getElementById('navSearchBtn').addEventListener('click', openSearch);
+  document.querySelectorAll('[data-open-search]').forEach(b => b.addEventListener('click', openSearch));
+  searchInput.addEventListener('input', () => renderSearch(searchInput.value));
+
+  document.querySelectorAll('[data-close-modal]').forEach(btn => {
+    btn.addEventListener('click', () => closeAllModals(true));
+  });
+  allModals.forEach(backdrop => {
+    backdrop.addEventListener('click', e => {
+      if (e.target === backdrop) closeAllModals(true);
+    });
+  });
+
+  window.addEventListener('keydown', e => {
+    if (e.key === 'Escape'){
+      closeAllModals(true);
+      closeMobileMenu(true);
+      if (zonePinned){
+        zonePinned = false;
+        setZoneOpen(false);
+      }
+    }
+  });
+
+  bkType.addEventListener('change', () => {
+    const isTour = bkType.value === 'tour';
+    bookingTitle.textContent = isTour ? 'Book a free tour' : 'Start free trial';
+    bkSubmit.textContent = isTour ? 'Confirm tour request' : 'Request free trial';
+  });
+
+  bookingForm.addEventListener('submit', e => {
+    e.preventDefault();
+    const name = bkName.value.trim();
+    const email = bkEmail.value.trim();
+    if (!name){
+      bkError.textContent = 'Please enter your name.';
+      bkName.focus();
+      return;
+    }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){
+      bkError.textContent = 'Please enter a valid email address.';
+      bkEmail.focus();
+      return;
+    }
+    bkError.textContent = '';
+    const isTour = bkType.value === 'tour';
+    bookingSummary.replaceChildren();
+
+    const heading = document.createElement('strong');
+    heading.textContent = 'Request received — portfolio demo mode';
+    const detail = document.createElement('div');
+    detail.textContent = `${isTour ? 'Free tour' : 'Free trial'} · ${name} (${email})`;
+    const meta = document.createElement('div');
+    meta.style.marginTop = '4px';
+    meta.style.color = 'rgba(255,255,255,.76)';
+    meta.textContent = `${bkTime.value} · ${bkPlan.value}`;
+    bookingSummary.append(heading, detail, meta);
+
+    bookingForm.hidden = true;
+    bookingDone.hidden = false;
+  });
+
+  loginForm.addEventListener('submit', e => {
+    e.preventDefault();
+    const email = lgEmail.value.trim();
+    if (!email || !lgPass.value.trim()){
+      lgError.textContent = 'Please enter both email and password.';
+      return;
+    }
+    lgError.textContent = '';
+    loginForm.hidden = true;
+    loginDone.hidden = false;
+  });
+
+  /* =====================================================================
+     FILM SCRUBBING: Frame-exact Worker + Automatic <video> Fallback
+     ===================================================================== */
+  const frames = [];
+  const bitmaps = new Map();
+  const inFlight = new Set();
+  const lowMem = (navigator.deviceMemory && navigator.deviceMemory <= 4) || window.innerWidth <= 820;
+  const MAX_BMP = lowMem ? 20 : 36;
+  let totalFrames = 0;
+  let decodedCount = 0;
+  let fps = 25;
+  let lastDrawKey = '';
+  let lastI0 = 0;
+  let firstDrawn = false;
+  let usingVideoFallback = false;
+  let pendingSeekTime = null;
+  let videoSeeking = false;
+  let videoSeekGuard = 0;
+  let filmLoadTimer = 0;
+
+  function hideFilmLoad(){
+    clearTimeout(filmLoadTimer);
+    filmLoad.classList.remove('visible');
+  }
+
+  canvas.addEventListener('transitionend', e => {
+    if (e.propertyName === 'opacity' && canvas.classList.contains('ready')){
+      plate.style.display = 'none';
+    }
+  });
+
+  function enableVideoFallback(){
+    if (usingVideoFallback || firstDrawn) return;
+    usingVideoFallback = true;
+    hideFilmLoad();
+    video.src = FILM_URL;
+    video.addEventListener('loadeddata', () => {
+      video.classList.add('ready');
+      plate.style.display = 'none';
+      scrubVideo(mapFilmTime(currentT));
+    }, {once:true});
+    video.addEventListener('seeked', () => {
+      clearTimeout(videoSeekGuard);
+      videoSeeking = false;
+      if (pendingSeekTime !== null){
+        const t = pendingSeekTime;
+        pendingSeekTime = null;
+        scrubVideo(t);
+      }
+    });
+    video.load();
+  }
+
+  function scrubVideo(filmTime){
+    if (!video.duration) return;
+    const t = clamp(filmTime, 0, Math.max(0, video.duration - 0.04));
+    if (videoSeeking){
+      pendingSeekTime = t;
+      return;
+    }
+    if (Math.abs(video.currentTime - t) < 0.015) return;
+    videoSeeking = true;
+    clearTimeout(videoSeekGuard);
+    // Safety timeout so scrubbing never gets permanently stuck if a browser drops 'seeked'
+    videoSeekGuard = setTimeout(() => {
+      videoSeeking = false;
+      if (pendingSeekTime !== null){
+        const next = pendingSeekTime;
+        pendingSeekTime = null;
+        scrubVideo(next);
+      }
+    }, 350);
+    try { video.currentTime = t; } catch (_) { clearTimeout(videoSeekGuard); videoSeeking = false; }
+  }
+
+  function evictFar(center){
+    while (bitmaps.size > MAX_BMP){
+      let farKey = -1, farDist = -1;
+      for (const k of bitmaps.keys()){
+        const d = Math.abs(k - center);
+        if (d > farDist){ farDist = d; farKey = k; }
+      }
+      if (farKey === -1) break;
+      const bmp = bitmaps.get(farKey);
+      bitmaps.delete(farKey);
+      if (bmp && bmp.close) bmp.close();
+    }
+  }
+
+  function requestBitmap(i){
+    if (i < 0 || i >= totalFrames) return;
+    if (bitmaps.has(i) || inFlight.has(i) || !frames[i]) return;
+    inFlight.add(i);
+    createImageBitmap(frames[i]).then(bmp => {
+      inFlight.delete(i);
+      bitmaps.set(i, bmp);
+      evictFar(lastI0);
+      lastDrawKey = '';
+      scheduleTick();
+    }).catch(() => {
+      inFlight.delete(i);
+    });
+  }
+
+  function findNearestBitmap(targetIdx){
+    if (bitmaps.has(targetIdx)) return bitmaps.get(targetIdx);
+    let best = null, bestDist = Infinity;
+    for (const [k, bmp] of bitmaps.entries()){
+      const d = Math.abs(k - targetIdx);
+      if (d < bestDist){ bestDist = d; best = bmp; }
+    }
+    return best;
+  }
+
+  function drawFilm(filmTime){
+    if (usingVideoFallback){
+      scrubVideo(filmTime);
+      return;
+    }
+    if (!totalFrames || !frames.length) return;
+    const x = clamp(filmTime * fps, 0, Math.max(0, totalFrames - 1));
+    const i0 = Math.floor(x);
+    const i1 = Math.min(totalFrames - 1, i0 + 1);
+    const alpha = x - i0;
+    lastI0 = i0;
+
+    if (lastScrollDir >= 0){
+      for (let d = -2; d <= 5; d++) requestBitmap(i0 + d);
+    } else {
+      for (let d = 2; d >= -5; d--) requestBitmap(i0 + d);
+    }
+
+    const key = i0 + ':' + alpha.toFixed(3);
+    if (key === lastDrawKey) return;
+
+    const b0 = findNearestBitmap(i0);
+    if (!b0) return;
+    const b1 = bitmaps.get(i1);
+
+    ctx.globalAlpha = 1;
+    ctx.drawImage(b0, 0, 0, CANVAS_W, CANVAS_H);
+    if (b1 && b1 !== b0 && bitmaps.has(i0) && alpha > 0.005){
+      ctx.globalAlpha = alpha;
+      ctx.drawImage(b1, 0, 0, CANVAS_W, CANVAS_H);
+      ctx.globalAlpha = 1;
+    }
+    lastDrawKey = key;
+
+    if (!firstDrawn){
+      firstDrawn = true;
+      canvas.classList.add('ready');
+    }
+  }
+
+  function startWorker(){
+    if (reducedMotion) return;
+    if (typeof VideoDecoder !== 'function' || typeof OffscreenCanvas !== 'function'){
+      enableVideoFallback();
+      return;
+    }
+    filmLoad.classList.add('visible');
+    // Safety timeout: never leave the loading indicator stuck on screen on slow/stalled CDNs
+    filmLoadTimer = setTimeout(() => filmLoad.classList.remove('visible'), 15000);
+
+    const workerSrc = `
+      self.onmessage = async (ev) => {
+        const { url } = ev.data;
+        try {
+          importScripts('https://cdn.jsdelivr.net/npm/mp4box@0.5.2/dist/mp4box.all.min.js');
+          const res = await fetch(url, { mode: 'cors' });
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+          const buf = await res.arrayBuffer();
+          buf.fileStart = 0;
+
+          const mp4 = MP4Box.createFile();
+          const W = 1280, H = 720;
+          const off = new OffscreenCanvas(W, H);
+          const ctx = off.getContext('2d', { alpha: false });
+          let outType = 'image/webp';
+          try {
+            const probe = await off.convertToBlob({ type: 'image/webp', quality: 0.8 });
+            if (probe.type !== 'image/webp') outType = 'image/jpeg';
+          } catch (_) {
+            outType = 'image/jpeg';
+          }
+
+          let outIdx = 0;
+          let total = 0;
+          let chain = Promise.resolve();
+          let jobCount = 0;
+          let doneSent = false;
+          let trackInfo = null;
+          let trackDesc = null;
+          const sampleBatches = [];
+          let decoding = false;
+
+          function getDescription(file, trackId){
+            const trak = file.getTrackById(trackId);
+            const entries = trak && trak.mdia && trak.mdia.minf && trak.mdia.minf.stbl && trak.mdia.minf.stbl.stsd && trak.mdia.minf.stbl.stsd.entries;
+            if (!entries) return undefined;
+            for (const entry of entries){
+              const box = entry.avcC || entry.hvcC || entry.vpcC || entry.av1C;
+              if (box){
+                const stream = new DataStream(undefined, 0, DataStream.BIG_ENDIAN);
+                box.write(stream);
+                const len = stream.position > 8 ? stream.position - 8 : stream.buffer.byteLength - 8;
+                return new Uint8Array(stream.buffer, 8, len);
+              }
+            }
+            return undefined;
+          }
+
+          async function decodeAll(useSoftware){
+            outIdx = 0;
+            chain = Promise.resolve();
+            const baseConfig = {
+              codec: trackInfo.codec,
+              codedWidth: trackInfo.video ? trackInfo.video.width : 1920,
+              codedHeight: trackInfo.video ? trackInfo.video.height : 1080
+            };
+            if (trackDesc) baseConfig.description = trackDesc;
+            if (useSoftware) baseConfig.hardwareAcceleration = 'prefer-software';
+
+            let decErr = null;
+            const decoder = new VideoDecoder({
+              output: (frame) => {
+                const idx = outIdx++;
+                let bmpP;
+                try { bmpP = createImageBitmap(frame); } catch (_) { try { frame.close(); } catch (__) {} return; }
+                bmpP.then((bmp) => {
+                  try { frame.close(); } catch (_) {}
+                  chain = chain.then(async () => {
+                    ctx.drawImage(bmp, 0, 0, W, H);
+                    bmp.close();
+                    const blob = await off.convertToBlob({ type: outType, quality: 0.82 });
+                    self.postMessage({ type: 'frame', i: idx, blob });
+                  });
+                }).catch(() => { try { frame.close(); } catch (_) {} });
+              },
+              error: (err) => { decErr = err; }
+            });
+
+            decoder.configure(baseConfig);
+            const allSamples = sampleBatches.flat();
+            for (let k = 0; k < allSamples.length; k++){
+              if (decErr || decoder.state !== 'configured') break;
+              const s = allSamples[k];
+              if (k === 0 && !s.is_sync) continue;
+              decoder.decode(new EncodedVideoChunk({
+                type: s.is_sync ? 'key' : 'delta',
+                timestamp: Math.round(s.cts * 1e6 / s.timescale),
+                duration: Math.round(s.duration * 1e6 / s.timescale),
+                data: s.data
+              }));
+            }
+            if (!decErr && decoder.state === 'configured'){
+              await decoder.flush();
+            }
+            try { if (decoder.state !== 'closed') decoder.close(); } catch (_) {}
+            await chain;
+            if (decErr || outIdx === 0) throw decErr || new Error('Decoded 0 frames');
+          }
+
+          mp4.onError = (e) => self.postMessage({ type: 'error', message: String(e) });
+          mp4.onReady = (info) => {
+            const track = info.videoTracks && info.videoTracks[0];
+            if (!track){ self.postMessage({ type: 'error', message: 'No video track' }); return; }
+            trackInfo = track;
+            trackDesc = getDescription(mp4, track.id);
+            total = track.nb_samples || 0;
+            const durSec = track.duration && track.timescale ? (track.duration / track.timescale) : (total / 25);
+            const fps = durSec > 0 ? total / durSec : 25;
+            self.postMessage({ type: 'meta', n: total, fps });
+            mp4.setExtractionOptions(track.id, null, { nbSamples: 1e6 });
+            mp4.start();
+          };
+          mp4.onSamples = async (_id, _user, samples) => {
+            sampleBatches.push(samples);
+            jobCount += samples.length;
+            if (decoding || (total > 0 && jobCount < total)) return;
+            decoding = true;
+            try {
+              await decodeAll(false);
+            } catch (_) {
+              try {
+                await decodeAll(true);
+              } catch (swErr) {
+                self.postMessage({ type: 'error', message: swErr.message || String(swErr) });
+                return;
+              }
+            }
+            if (!doneSent){
+              doneSent = true;
+              self.postMessage({ type: 'done' });
+            }
+          };
+
+          mp4.appendBuffer(buf);
+          mp4.flush();
+        } catch (err) {
+          self.postMessage({ type: 'error', message: err.message || String(err) });
+        }
+      };
+    `;
+
+    let blobUrl = '';
+    try {
+      blobUrl = URL.createObjectURL(new Blob([workerSrc], {type: 'application/javascript'}));
+      const worker = new Worker(blobUrl);
+      worker.onmessage = (ev) => {
+        const msg = ev.data;
+        if (msg.type === 'meta'){
+          totalFrames = msg.n;
+          fps = msg.fps || 25;
+        } else if (msg.type === 'frame'){
+          frames[msg.i] = msg.blob;
+          decodedCount++;
+          if (totalFrames > 0){
+            filmLoadBar.style.width = `${Math.round((decodedCount / totalFrames) * 100)}%`;
+          }
+          if (msg.i === 0 || Math.abs(msg.i - lastI0) <= 5){
+            requestBitmap(msg.i);
+          }
+          lastDrawKey = '';
+          scheduleTick();
+        } else if (msg.type === 'done'){
+          filmLoadBar.style.width = '100%';
+          setTimeout(hideFilmLoad, 250);
+          URL.revokeObjectURL(blobUrl);
+        } else if (msg.type === 'error'){
+          URL.revokeObjectURL(blobUrl);
+          enableVideoFallback();
+        }
+      };
+      worker.onerror = () => {
+        if (blobUrl) URL.revokeObjectURL(blobUrl);
+        enableVideoFallback();
+      };
+      worker.postMessage({url: FILM_URL});
+    } catch (_) {
+      if (blobUrl) URL.revokeObjectURL(blobUrl);
+      enableVideoFallback();
+    }
+  }
+
+  // Render every UI beat from reel time T
+  function render(T){
+    scrollProgress.style.transform = `scaleX(${clamp(T / REEL).toFixed(4)})`;
+    scrollCue.style.opacity = (1 - lin(T, 0.15, 0.7)).toFixed(4);
+
+    // Hero
+    const hOut = easeIn(lin(T, 0.75, 1.9));
+    const hOp = 1 - hOut;
+    show(hero, hOp, reducedMotion ? 'none' : `translateX(${(-hOut * 28).toFixed(2)}px)`);
+    setInert(hero, hOp < 0.25);
+
+    // Hanging signs
+    const turn = easeIO(lin(T, 2.8, 4.3));
+    const placeSign = (el, q, off, basePx, fadeIn) => {
+      const s = 1 / Math.max(0.06, 1 - q);
+      const x = VP.x + turn * 900 + off.x * s;
+      const y = VP.y + off.y * s;
+      const op = clamp(fadeIn) * (1 - lin(s, 5.5, 9));
+      el.style.fontSize = basePx + 'px';
+      show(el, op, `translate(${x.toFixed(2)}px, ${y.toFixed(2)}px) translate(-50%, -50%) scale(${reducedMotion ? 1 : s.toFixed(4)})`);
+    };
+    placeSign(signA, easeIn(lin(T, 0, 1.65)) * 0.93, {x:0, y:-70}, 34, 1);
+    placeSign(signB, mix(-1.4, 0.93, easeIn(lin(T, 1.5, 3.4))), {x:0, y:-60}, 30, lin(T, 1.5, 1.9));
+
+    // Wall slogan
+    const wIn = easeOut(lin(T, 3.3, 4.2));
+    const wOut = easeIn(lin(T, 6.0, 6.6));
+    const wWidth = wall.offsetWidth || 240;
+    const wTf = reducedMotion
+      ? `translate(${fx(1040, wWidth).toFixed(2)}px, 175px)`
+      : `translate(${(fx(1040, wWidth) - wOut * 360 + (1 - wIn) * 200).toFixed(2)}px, 175px) perspective(900px) rotateY(-8deg)`;
+    show(wall, wIn * (1 - wOut) * 0.92, wTf);
+
+    // Strength zone card
+    const zIn = easeOut(lin(T, 3.95, 4.3));
+    const zOut = lin(T, 5.95, 6.3);
+    const zOp = zIn * (1 - zOut);
+    const zX = isMobileLayout ? fx(800 - 168, 336, 16) : fx(170, 336);
+    const zY = isMobileLayout ? 404 : 310;
+    const zTf = (reducedMotion || isMobileLayout)
+      ? `translate(${zX.toFixed(2)}px, ${zY}px) scale(${(0.96 + 0.04 * zIn).toFixed(4)})`
+      : `translate(${(zX - zOut * 120).toFixed(2)}px, ${zY}px) perspective(1000px) rotateY(10deg) scale(${(0.95 + 0.05 * zIn).toFixed(4)})`;
+    show(zone, zOp, zTf);
+    const zoneInteractive = zOp > 0.5;
+    zone.style.pointerEvents = zoneInteractive ? 'auto' : 'none';
+    setInert(zone, !zoneInteractive);
+    if (!zoneInteractive){
+      zonePinned = false;
+      setZoneOpen(false);
+    }
+
+    // Membership plans
+    const pActive = T > 6.4 && T < 7.45;
+    const pFade = 1 - lin(T, 7.55, 7.95);
+    const pIn = easeOut(lin(T, 6.15, 6.6));
+    const pOp = pIn * pFade;
+
+    if (isMobileLayout){
+      plansMobile.style.opacity = pOp.toFixed(4);
+      plansMobile.style.visibility = pOp < 0.01 ? 'hidden' : 'visible';
+      plansMobile.style.pointerEvents = pActive ? 'auto' : 'none';
+      setInert(plansMobile, !pActive);
+      setInert(plans, true);
+    } else {
+      plansMobile.style.opacity = '0';
+      plansMobile.style.visibility = 'hidden';
+      plansMobile.style.pointerEvents = 'none';
+      setInert(plansMobile, true);
+
+      const pOut = easeIn(lin(T, 7.35, 7.95));
+      const pw = 720;
+      const pfit = Math.min(1, (VW - 96) / pw);
+      plans.style.transform = `translate(${(fx(250, pw * pfit, 24) - pOut * 36).toFixed(2)}px, ${(240 + pOut * 48 + (1 - pfit) * 110).toFixed(2)}px) scale(${(pfit * (1 - pOut * 0.35)).toFixed(4)})`;
+
+      if (!pActive && eliteCard.classList.contains('lift')){
+        eliteCard.classList.remove('lift');
+        eliteCard.classList.remove('anim');
+      }
+      const t0s = [6.15, 6.35, 6.6];
+      const scs = [0.84, 0.92, 1];
+      for (let i = 0; i < 3; i++){
+        const card = planCards[i];
+        const k = easeOut(lin(T, t0s[i], t0s[i] + 0.3));
+        const skipTf = i === 2 && (card.classList.contains('lift') || card.classList.contains('anim'));
+        const tf = skipTf ? undefined : (
+          reducedMotion
+            ? `scale(${scs[i]})`
+            : `perspective(1200px) rotateY(-10deg) translateY(${((1 - k) * 24).toFixed(2)}px) scale(${scs[i]})`
+        );
+        show(card, k * pFade, tf);
+      }
+      plans.style.pointerEvents = pActive ? 'auto' : 'none';
+      setInert(plans, !pActive);
+    }
+
+    // Overview slides (check scroll target, not smoothed T, so jumping from top keeps manual slide)
+    const oIn = easeOut(lin(T, 7.7, 8.1));
+    const autoSlide = lin(T, 8.85, 9.3);
+    if (target * REEL < 7.5) slideManual = null;
+    const goal = slideManual === null ? autoSlide : slideManual;
+    if (reducedMotion || slideManual === null){
+      slideMix = goal;
+    } else {
+      slideMix += (goal - slideMix) * 0.16;
+      if (Math.abs(goal - slideMix) < 0.002) slideMix = goal;
+    }
+    const sm = clamp(slideMix);
+
+    const s1Op = oIn * (1 - sm);
+    const s2Op = oIn * sm;
+    show(s1, s1Op, reducedMotion ? 'translateY(-50%)' : `translateY(-50%) scale(${(1.08 - 0.08 * oIn).toFixed(4)})`);
+    show(s2, s2Op, 'translateY(-50%)');
+    setInert(over, oIn < 0.25);
+    setInert(s1, s1Op < 0.5);
+    setInert(s2, s2Op < 0.5);
+
+    arrows.style.opacity = oIn.toFixed(4);
+    arrows.style.pointerEvents = oIn > 0.25 ? 'auto' : 'none';
+    setInert(arrows, oIn < 0.25);
+
+    dotsWrap.style.opacity = oIn.toFixed(4);
+    dotsWrap.style.pointerEvents = oIn > 0.25 ? 'auto' : 'none';
+    setInert(dotsWrap, oIn < 0.25);
+
+    const activeDot = sm >= 0.5 ? 1 : 0;
+    dots[0].setAttribute('aria-selected', activeDot === 0 ? 'true' : 'false');
+    dots[1].setAttribute('aria-selected', activeDot === 1 ? 'true' : 'false');
+
+    overFooter.style.opacity = oIn.toFixed(4);
+
+    // Next-beat button flips upward at the final section
+    const atEnd = T >= 9.0;
+    topDot.classList.toggle('at-end', atEnd);
+    topDot.setAttribute('aria-label', atEnd ? 'Back to top' : 'Scroll to next section');
+    topDot.setAttribute('title', atEnd ? 'Back to top' : 'Next section');
+
+    // Scrub film
+    drawFilm(mapFilmTime(T));
+  }
+
+  // Idle-pausing rAF loop with exact slideMix convergence check
+  function tick(now){
+    rafId = 0;
+    const dt = Math.min(0.05, Math.max(0.001, (now - lastTime) / 1000));
+    lastTime = now;
+
+    const prevP = p;
+    if (reducedMotion){
+      p = target;
+    } else {
+      p += (target - p) * (1 - Math.exp(-dt * 7));
+      if (Math.abs(target - p) < 0.0001) p = target;
+    }
+    if (p !== prevP) lastScrollDir = p >= prevP ? 1 : -1;
+
+    currentT = p * REEL;
+    render(currentT);
+
+    const slidePending = slideManual !== null && Math.abs(slideMix - slideManual) > 0.001;
+    if (p !== target || slidePending) scheduleTick();
+  }
+
+  render(currentT);
+  startWorker();
+})();
+</script>
+</body>
+</html>

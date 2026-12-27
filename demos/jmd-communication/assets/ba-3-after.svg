@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" role="img" aria-label="Placeholder: the same motherboard cleaned and repaired">
+<defs><radialGradient id="g" cx="50%" cy="45%" r="70%"><stop offset="0" stop-color="#2b0d14"/><stop offset="1" stop-color="#09090b"/></radialGradient></defs>
+<rect width="800" height="500" fill="url(#g)"/><rect x="190" y="80" width="420" height="300" rx="26" fill="#171719" stroke="#4a1c24" stroke-width="3"/><rect x="230" y="120" width="110" height="90" rx="8" fill="#211417" stroke="#d95365" stroke-opacity="0.6" stroke-width="2"/>
+<rect x="380" y="150" width="90" height="70" rx="8" fill="#211417" stroke="#d95365" stroke-opacity="0.6" stroke-width="2"/>
+<rect x="500" y="110" width="70" height="110" rx="8" fill="#211417" stroke="#d95365" stroke-opacity="0.6" stroke-width="2"/>
+<rect x="260" y="250" width="160" height="60" rx="8" fill="#211417" stroke="#d95365" stroke-opacity="0.6" stroke-width="2"/>
+<rect x="450" y="260" width="120" height="80" rx="8" fill="#211417" stroke="#d95365" stroke-opacity="0.6" stroke-width="2"/><g fill="#d95365" opacity="0.5"><circle cx="285" cy="165" r="4"/><circle cx="425" cy="185" r="4"/><circle cx="535" cy="165" r="4"/><circle cx="335" cy="280" r="4"/><circle cx="505" cy="300" r="4"/></g>
+<text x="400" y="488" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" fill="#a1a1aa">PLACEHOLDER - replace with a real shop photo</text></svg>

@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" role="img" aria-label="Placeholder: the same iPhone with a new display after repair">
+<defs><radialGradient id="g" cx="50%" cy="45%" r="70%"><stop offset="0" stop-color="#2b0d14"/><stop offset="1" stop-color="#09090b"/></radialGradient></defs>
+<rect width="800" height="500" fill="url(#g)"/><rect x="290" y="40" width="220" height="420" rx="34" fill="#1b1b20" stroke="#34343c" stroke-width="3"/>
+<rect x="302" y="54" width="196" height="392" rx="24" fill="#0c0c0f"/><defs><linearGradient id="s" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d95365" stop-opacity="0.9"/><stop offset="1" stop-color="#4a121b"/></linearGradient></defs>
+<rect x="302" y="54" width="196" height="392" rx="24" fill="url(#s)"/>
+<rect x="326" y="110" width="148" height="14" rx="7" fill="#09090b" opacity="0.35"/>
+<rect x="326" y="140" width="96" height="10" rx="5" fill="#09090b" opacity="0.25"/>
+<g fill="#09090b" opacity="0.28"><rect x="326" y="190" width="64" height="64" rx="16"/><rect x="410" y="190" width="64" height="64" rx="16"/><rect x="326" y="274" width="64" height="64" rx="16"/><rect x="410" y="274" width="64" height="64" rx="16"/></g>
+<rect x="372" y="62" width="56" height="9" rx="4.5" fill="#1b1b20"/>
+<text x="400" y="488" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" fill="#a1a1aa">PLACEHOLDER - replace with a real shop photo</text></svg>

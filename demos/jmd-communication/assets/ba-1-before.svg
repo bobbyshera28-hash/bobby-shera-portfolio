@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" role="img" aria-label="Placeholder: iPhone with a shattered display before repair">
+<defs><radialGradient id="g" cx="50%" cy="45%" r="70%"><stop offset="0" stop-color="#16222a"/><stop offset="1" stop-color="#09090b"/></radialGradient></defs>
+<rect width="800" height="500" fill="url(#g)"/><rect x="290" y="40" width="220" height="420" rx="34" fill="#1b1b20" stroke="#34343c" stroke-width="3"/>
+<rect x="302" y="54" width="196" height="392" rx="24" fill="#0c0c0f"/><g stroke="#e8e8ee" stroke-width="1.6" fill="none" opacity="0.75" stroke-linecap="round">
+<polyline points="400,200 360,150 330,110 318,70"/><polyline points="400,200 440,140 470,100 480,66"/>
+<polyline points="400,200 350,240 322,300 310,380"/><polyline points="400,200 460,260 480,320 488,400"/>
+<polyline points="400,200 330,205 304,198"/><polyline points="400,200 480,196 498,210"/>
+<polyline points="360,150 392,122"/><polyline points="350,240 380,270"/><polyline points="440,140 420,110"/></g>
+<g fill="#e8e8ee" opacity="0.18"><polygon points="400,200 360,150 392,122"/><polygon points="400,200 350,240 380,270"/></g>
+<rect x="372" y="62" width="56" height="9" rx="4.5" fill="#1b1b20"/>
+<text x="400" y="488" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" fill="#a1a1aa">PLACEHOLDER - replace with a real shop photo</text></svg>
